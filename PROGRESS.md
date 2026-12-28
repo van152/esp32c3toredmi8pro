@@ -441,3 +441,11 @@ cis-19：idf.py build 后同句柄无 stub load_ram。直接 C，未完成的耳
 - 23:31:42 起流双耳 Streaming：板端持续 50 s+ 无 0x08；`0040 failed 4/4696 (0.09%)`、`0041 failed 87/4679 (1.9%)`，first_ack ~95–97%，retry1 找回收余；`valid_rx 4765/4679`，`skipped=5/0`。
 - 仍存在：主机每 ~6–10 s 裁剪一次（`stood 9–12 → 5–8 SDU left out`），late 17–48/10 s，SDUs/s 95–97 —— 主机侧延迟/完成估算触发的丢帧还在；0041 失败率比 0040 高 20 倍待查（信道/相位/耳机位置）。
 - 结论：2M PHY 是今晚抖动的真正主因（灵敏度差不能解释 30–40 dB，疑似 2M 收发配置或耳机 2M 性能），1M 后空气质量已可用；下一步消除主机裁剪（credit/完成估计或 pacing）并查 0041。
+
+### 2026-12-29 00:00 — 1M/NSE2 定型继续调：建立超时 400 ms、瞬时还 credit+队列≥3 丢新帧、job 回调 5 ms 看门狗
+- 23:46 起：`establish` 超时 60→400 ms（`!established && now-started_at>=400000`）后，弱耳（F8:F7 RSSI −64）也能建立；23:46:18–23:47:40 双耳流 82 s 稳定：主机 99.8 SDUs/s、0 late、completion 20 ms、queue 2/2，但每 ~10–16 s 仍出现 `stood 8–9 → 4–5 left out`；板端 failed 0040 82/8167 (1.0%)、0041 163/8161 (2.0%)。
+- 试验 `ISO_CREDITS=2`：主机 `queue 1 of 1`、completion p50 10 ms，但 `late 84–101/10s`、SDUs/s 90–95、裁剪更密（stood 12→8 ×3）→ 放弃，回到 4。
+- 试验“混合还 credit”（深度≤2 瞬时还，>2 推迟）：completion p50 22 ms、pending 峰值 4，仍裁剪 2 次/40 s → 放弃。
+- 最终改为：入队即还 credit（`q->credits=0; returned+=fragments; hci_credit`），队列深度≥3 时丢弃新到 SDU（`dropped++`，无损伤地还 credit）、队列上限 16；另加 `iso_service` 看门狗：`busy` 超过 5 ms 未回调视为 posted job 丢失（`expired++`，清 busy/in_flight，继续下一 attempt），不再拖到 `hci_lost(8)`（之前 23:52:26 的 `ISO_LOSS cause=1` 丢回调导致 30 s 后 0x08 掉线）。
+- 实测 23:53:46–23:54:19（当时只扫到一只 9B:D1:00，F8:F7 未广播）：主机 **0 late、completion p50 2 ms、queue 4/4、stood/裁剪 0**（裁剪问题消失）；板端 queue 丢帧 `dropped 5/788 (0.6%)`、`pending≤2`；之后 23:54:0x 耳机停止回包（valid_rx 冻在 376）而 23:54:19 F8:F7 的 ACL 以 0x08 超时断开，像是耳机被收回盒/关机。
+- 待办：两只耳机常态在近场时复测 1M 版（预期：建立一次成功、0 裁剪、空口 failed ~0.1–2%、dropped ~0.5%/min 级）；若仍需更好，可在 1M 下试 NSE=2 的 retry 余量/相位或调 `dropped` 阈值。

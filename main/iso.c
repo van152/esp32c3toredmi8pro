@@ -42,7 +42,7 @@ typedef struct {
     unsigned attempts[3],success[3],expired,min_lead,failed,run,longest;
     unsigned f_rx,f_no;
     unsigned ft,sdu_seq,cur_sn,rq_left,rtx_ev,rtx_ok,rtx_drop;
-    unsigned pw_idx;
+    unsigned pw_idx,dropped;
     bool sdu_started,resending;
     unsigned total[3],miss[3],lost[3];
     bool active,in_flight;
@@ -69,10 +69,17 @@ int iso_data(unsigned i,const uint8_t *p,unsigned n,unsigned fragments,unsigned 
     }
     s->seq=seq;s->accepted++;
     q->arrived=(uint32_t)esp_timer_get_time();
-    q->len=n;q->credits=fragments;
+    {
+        unsigned depth=s->write-s->read;
+        if(depth>=3){s->dropped++;s->returned+=fragments;hci_credit(i,fragments);return 0;}
+    }
+    q->len=n;q->credits=0;
     memcpy(q->data,p,n);s->write++;
-    unsigned depth=s->write-s->read+(s->held!=0);
-    if(s->peak<depth)s->peak=depth;
+    s->returned+=fragments;hci_credit(i,fragments);
+    {
+        unsigned depth=s->write-s->read+(s->held!=0);
+        if(s->peak<depth)s->peak=depth;
+    }
     return 0;
 }
 void iso_flush(unsigned i){
@@ -406,13 +413,18 @@ void iso_service(void){
         channel *s=chans+i;
         if(!s->armed || !s->active)continue;
         if(s->busy){
-            if(esp_timer_get_time()-s->posted_at>(int64_t)s->supervision*10000){
+            int64_t el=esp_timer_get_time()-s->posted_at;
+            if(el>5000){
+                s->expired++;
+                s->busy=false;s->in_flight=false;s->posted=false;
+            }else if(el>(int64_t)s->supervision*10000){
                 hci_trace(i,9,1,s->job.hs,s->last_rx,s->last_status);
                 hci_lost(i,8);
                 return;
+            }else{
+                if(s->posted && s->attempt+1==s->nse)continue;
+                return;
             }
-            if(s->posted && s->attempt+1==s->nse)continue;
-            return;
         }
         __sync_synchronize();
         if(s->in_flight){
@@ -455,7 +467,7 @@ void iso_service(void){
         // Establishment is measured from the first anchor, not IND CFM.
         // Once established, only a full supervision interval without valid
         // CIS RX is loss; missing host data and a late scheduler tick are not.
-        if(!s->established && s->started_at && now-s->started_at>=60000){
+        if(!s->established && s->started_at && now-s->started_at>=400000){
             hci_trace(i,9,2,n,s->last_rx,s->last_status);
             hci_lost(i,0x3e);continue;
         }
@@ -464,11 +476,7 @@ void iso_service(void){
             hci_lost(i,8);continue;
         }
         if(n-s->reported>=200){s->reported=n;stats(s);
-            static const unsigned lvs[5]={ESP_PWR_LVL_P20,ESP_PWR_LVL_P18,ESP_PWR_LVL_P15,ESP_PWR_LVL_P12,ESP_PWR_LVL_P9};
-            s->pw_idx=(s->pw_idx+1)%5;
-            esp_ble_tx_power_set(ESP_BLE_PWR_TYPE_CONN_HDL1,lvs[s->pw_idx]);
-            esp_ble_tx_power_set(ESP_BLE_PWR_TYPE_CONN_HDL2,lvs[s->pw_idx]);
-            hci_trace(s->index,25,s->pw_idx,s->failed,s->sent,s->acks);
+            hci_trace(s->index,25,s->dropped,s->failed,s->sent,s->acks);
         }
         if(left<soon){next=s;soon=left;}
     }
