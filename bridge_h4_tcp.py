@@ -122,6 +122,7 @@ def telemetry(packet):
         22: 'FAILRX with_rx no_rx valid_rx data_rx',
         23: 'TXPOWER before after conn0 x',
         24: 'RTX resend_ev recovered dropped failed',
+        25: 'PWRSCAN level failed sent acks',
     }.get(tag, 'OTHER a b c d').split()
     logging.info('CIS %04x %s %s', handle, fields[0],
                  ' '.join(f'{k}={v}' for k, v in zip(fields[1:], values)))

@@ -42,6 +42,7 @@ typedef struct {
     unsigned attempts[3],success[3],expired,min_lead,failed,run,longest;
     unsigned f_rx,f_no;
     unsigned ft,sdu_seq,cur_sn,rq_left,rtx_ev,rtx_ok,rtx_drop;
+    unsigned pw_idx;
     bool sdu_started,resending;
     unsigned total[3],miss[3],lost[3];
     bool active,in_flight;
@@ -232,7 +233,7 @@ int iso_start(unsigned i,const cis_cfg *cfg,const program_t *anchor,unsigned off
     hci_trace(i,20,s->nse,s->sub,s->used,offset%10000);
     __sync_synchronize();s->armed=true;
     {
-        static const esp_power_level_t lv[5]={ESP_PWR_LVL_P9,ESP_PWR_LVL_P12,ESP_PWR_LVL_P15,ESP_PWR_LVL_P18,ESP_PWR_LVL_P20};
+        static const esp_power_level_t lv[5]={ESP_PWR_LVL_P20,ESP_PWR_LVL_P18,ESP_PWR_LVL_P15,ESP_PWR_LVL_P12,ESP_PWR_LVL_P9};
         int r1=-1,r2=-1,used=3;
         for(int k=0;k<5;k++){
             r1=esp_ble_tx_power_set(ESP_BLE_PWR_TYPE_CONN_HDL1,lv[k]);
@@ -462,7 +463,13 @@ void iso_service(void){
             hci_trace(i,9,3,n,s->last_rx,s->last_status);
             hci_lost(i,8);continue;
         }
-        if(n-s->reported>=200){s->reported=n;stats(s);}
+        if(n-s->reported>=200){s->reported=n;stats(s);
+            static const unsigned lvs[5]={ESP_PWR_LVL_P20,ESP_PWR_LVL_P18,ESP_PWR_LVL_P15,ESP_PWR_LVL_P12,ESP_PWR_LVL_P9};
+            s->pw_idx=(s->pw_idx+1)%5;
+            esp_ble_tx_power_set(ESP_BLE_PWR_TYPE_CONN_HDL1,lvs[s->pw_idx]);
+            esp_ble_tx_power_set(ESP_BLE_PWR_TYPE_CONN_HDL2,lvs[s->pw_idx]);
+            hci_trace(s->index,25,s->pw_idx,s->failed,s->sent,s->acks);
+        }
         if(left<soon){next=s;soon=left;}
     }
     if(next){

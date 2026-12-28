@@ -356,18 +356,20 @@ static void pump(void){
 }
 void app_main(void){
     esp_chip_info_t chip;esp_chip_info(&chip);
-    if(chip.revision!=3)return;
+    if(chip.revision<3)return;
     usb_serial_jtag_driver_config_t usb_cfg={.tx_buffer_size=4096,.rx_buffer_size=4096};
     if(usb_serial_jtag_driver_install(&usb_cfg)!=ESP_OK)return;
     incoming=xQueueCreate(32,sizeof(packet));
+    // Keep the chip-specific Bluetooth address supplied by ESP-IDF.
     esp_bt_controller_config_t cfg=BT_CONTROLLER_INIT_CONFIG_DEFAULT();
     unsigned pwr0=0;
     if(!incoming || esp_bt_controller_init(&cfg) || esp_bt_controller_enable(ESP_BT_MODE_BLE) ||
        esp_vhci_host_register_callback(&cb))return;
     pwr0=(unsigned)esp_ble_tx_power_get(ESP_BLE_PWR_TYPE_DEFAULT);
-    esp_ble_tx_power_set(ESP_BLE_PWR_TYPE_DEFAULT,ESP_PWR_LVL_P18);
-    esp_ble_tx_power_set(ESP_BLE_PWR_TYPE_ADV,ESP_PWR_LVL_P18);
-    esp_ble_tx_power_set(ESP_BLE_PWR_TYPE_SCAN,ESP_PWR_LVL_P18);
+    esp_ble_tx_power_set(ESP_BLE_PWR_TYPE_DEFAULT,ESP_PWR_LVL_P20);
+    esp_ble_tx_power_set(ESP_BLE_PWR_TYPE_ADV,ESP_PWR_LVL_P20);
+    esp_ble_tx_power_set(ESP_BLE_PWR_TYPE_SCAN,ESP_PWR_LVL_P20);
+    esp_ble_tx_power_set_enhanced(ESP_BLE_ENHANCED_PWR_TYPE_INIT,0xffff,ESP_PWR_LVL_P20);
     unsigned pwr1=(unsigned)esp_ble_tx_power_get(ESP_BLE_PWR_TYPE_DEFAULT);
     if(radio_init())return;
     hci_trace(0,23,pwr0,pwr1,(unsigned)esp_ble_tx_power_get(ESP_BLE_PWR_TYPE_CONN_HDL0),0);
