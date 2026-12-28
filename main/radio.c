@@ -357,7 +357,7 @@ int radio_begin(unsigned mask,const cis_cfg cfg[STREAMS]){
             int start=sync-2*(int)cfg[i].sync_us;
             int period=cfg[i].interval*2500;
             int delay=mod_time(start-rel[i],period);
-            if(delay<1000 || delay+2*(int)cfg[i].sync_us+300>=period){score=-1;break;}
+            if(delay<1000 || delay+800>=period){score=-1;break;}
             for(unsigned j=0;j<STREAMS;j++)if((mask&(1u<<j)) || links[j].phase==LIVE){
                 int gap=mod_time(start-rel[j],20000);
                 // Every subevent occupies the same radio, including retries
