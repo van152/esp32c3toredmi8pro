@@ -463,3 +463,5 @@ Hypothesis B: 00:55:32 Read RSSI succeeded after loss; 2042 CC then surviving CI
 
 ### 2026-12-29 Allow 15s local CIS RX recovery while parent ACL survives
 A: 218767-218267=500 events. Keep anchored events running through transient fades; no change to peer timeout or establishment. Wear test pending.
+
+d5eac11 build 289328 B verified at 0x10000 on 02:00:00:00:00:04. Both Streaming 01:07:07; first 10s 100.2/100.1 SDUs/s late 0 p50 3 ms queue 2/2. 01:07:28 failed 3/1990 and 30/1989 all no_rx, pending 2/1, 1405 CC OK. No induced blackout or concurrent scan test yet. Backup build-h4/baseline-38ceb7c.bin.
