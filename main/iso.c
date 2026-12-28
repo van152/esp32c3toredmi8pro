@@ -218,7 +218,8 @@ int iso_start(unsigned i,const cis_cfg *cfg,const program_t *anchor,unsigned off
     unsigned fine=anchor->hus+2*offset;
     s->anchor.hs=(anchor->hs+fine/625)&MASK;
     s->anchor.hus=fine%625;
-    s->supervision=cfg->timeout ? cfg->timeout : 400;
+    // Local RX grace only. Parent ACL loss still tears down immediately.
+    s->supervision=cfg->timeout<1500 ? 1500 : cfg->timeout;
     s->payload=r_emi_get_mem_addr_by_offset(s->off);
     ring=r_emi_get_mem_addr_by_offset(0x1000);
     volatile uint16_t *all=r_emi_get_mem_addr_by_offset(0x400);

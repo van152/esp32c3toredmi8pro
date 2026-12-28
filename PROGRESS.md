@@ -460,3 +460,6 @@ cis-19：idf.py build 后同句柄无 stub load_ram。直接 C，未完成的耳
 
 ### 2026-12-29 Disallow starting native scans during private CIS scheduling
 Hypothesis B: 00:55:32 Read RSSI succeeded after loss; 2042 CC then surviving CIS stats and HCI stopped. Reject concurrent scan enable, not disable. Reconnect scanning must wait for remaining CIS teardown. Not proven; test pending.
+
+### 2026-12-29 Allow 15s local CIS RX recovery while parent ACL survives
+A: 218767-218267=500 events. Keep anchored events running through transient fades; no change to peer timeout or establishment. Wear test pending.
