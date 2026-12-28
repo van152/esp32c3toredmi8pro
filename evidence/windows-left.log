@@ -1,0 +1,44 @@
+exit 0
+Transport: H4 over TCP to 192.0.2.10:9000 (development / testing)
+
+[LE Audio, experimental] Initializing BTstack (H4 over TCP transport)...
+
+Connecting 1 LE Audio device(s)...
+02:00:00:00:00:01 not seen advertising, connecting with a public address
+
+2026-12-28 18:55:05.797  INFO bluecaster-core 3.1.6 (x86_64) starting: pid 27380, Windows build 26300, %USERPROFILE%\AppData\Local\Temp\opencode\BlueCaster-3.1.6\portable\BlueCaster-3.1.6\bluecaster-core.exe
+2026-12-28 18:55:05.802  INFO LE Audio is on: BTstack starts with LE
+2026-12-28 18:55:05.802  INFO MMCSS Pro Audio Critical: bt-runloop (thread 19628)
+2026-12-28 18:55:05.802  INFO BTstack thread: MMCSS Pro Audio (task 1223)
+2026-12-28 18:55:05.803  INFO no Realtek PID configured, skipping the Realtek chipset init
+2026-12-28 18:55:05.805  INFO A2DP media: the controller drops audio it could not deliver within 100 ms
+2026-12-28 18:55:05.805  INFO LE Audio: initializing (SM, GATT client / server, ISO)
+2026-12-28 18:55:05.806  INFO LE Audio: 0 bond(s) loaded
+2026-12-28 18:55:05.806  INFO CSIP: crypto self-check passed (sih, sef against the CSIS sample data)
+2026-12-28 18:55:05.806  INFO MCP: dry run: simulated player, media commands are only logged
+2026-12-28 18:55:05.806  INFO MCP: media player "BlueCaster test player": paused
+2026-12-28 18:55:05.806  INFO MCP: GMCS on the PC (CCID 1), dry run: media commands are only logged
+2026-12-28 18:55:05.806  INFO LE Audio: CCP: GTBS handles 0x002d-0x0059, CCID 2, call state 0x004a, control point 0x004d
+2026-12-28 18:55:05.806  INFO LE Audio: TMAS: TMAP Role CG+UMS; GMAS: GMAP Role UGG, UGG Features 0x07
+2026-12-28 18:55:05.806  INFO LE Audio: GATT server started (56 attributes with callbacks, 1023 bytes DB)
+2026-12-28 18:55:05.806  INFO hci_init done, powering on
+2026-12-28 18:55:05.814  INFO H4 over TCP connected to 192.0.2.10:9000
+2026-12-28 18:55:05.816  INFO controller: company 0x02E5 (Espressif), HCI version 11, LMP subversion 0x0016
+2026-12-28 18:55:05.817  INFO link details: the controller does not list [PiconetClock, FailedContacts, LinkQuality, SupervisionTimeout, PacketTypes, SniffOff, SniffOn], not sent
+2026-12-28 18:55:05.820  INFO LE Audio: 0 bond(s) loaded
+2026-12-28 18:55:05.820  INFO LE Audio: the bonds of this adapter, its own file
+2026-12-28 18:55:05.831  INFO HCI ready (took 24 ms)
+2026-12-28 18:55:05.831  INFO controller: LE Audio isochronous channels supported
+2026-12-28 18:55:05.831  INFO LE Audio: ready (controller ISO buffers: 8 x 251 bytes)
+2026-12-28 18:55:05.831  INFO HCI ready after 28 ms
+2026-12-28 18:55:11.865  INFO LE Audio: connecting to 02:00:00:00:00:01 (address type 0)
+2026-12-28 18:55:41.874  WARN LE Audio: connecting to 02:00:00:00:00:01 failed: no answer (timeout)
+2026-12-28 18:55:41.874  INFO LE Audio: 02:00:00:00:00:01: the connection setup stopped at the link went down
+LE Audio: cannot connect 02:00:00:00:00:01: no answer (timeout)
+2026-12-28 18:55:41.874  INFO powering off HCI
+2026-12-28 18:55:42.131 ERROR HCI transport failed: the virtual controller closed the connection
+2026-12-28 18:55:42.131  INFO HCI state OFF
+2026-12-28 18:55:42.131  INFO HCI powered off
+2026-12-28 18:55:42.131  INFO LE Audio: stopped
+2026-12-28 18:55:42.131  INFO BTstack run loop exited
+2026-12-28 18:55:42.152  INFO BTstack shut down

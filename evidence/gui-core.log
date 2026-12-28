@@ -1,0 +1,24 @@
+2026-12-28 19:24:26.794  INFO bluecaster_core::server: IPC: bluecaster-ui/3.1.6 connected
+2026-12-28 19:25:44.030  INFO bluecaster_core::adapter: adapter: 303A:F0C3 (chosen) is opened first
+2026-12-28 19:25:44.047  INFO hci: USB: opened 303A:F0C3 USB\VID_303A&PID_F0C3\C3AIR020000000005 (event 0x81, ACL 0x82/0x02)
+2026-12-28 19:25:44.052  INFO bt_host::app: controller: company 0x02E5 (Espressif), HCI version 11, LMP subversion 0x0016
+2026-12-28 19:25:44.107  INFO bt_host::app: controller: LE Audio isochronous channels supported
+2026-12-28 19:25:44.107  INFO bt_host::le::core: LE Audio: ready (controller ISO buffers: 8 x 251 bytes)
+2026-12-28 19:28:31.704 ERROR hci: HCI transport failed: HCI event read: device disconnected
+2026-12-28 19:29:19.705  INFO bluecaster_core::service: restarting Bluetooth (Adapters page): session running false, nothing to reconnect
+2026-12-28 19:29:44.212  INFO bluecaster_core::adapter: adapter: 303A:F0C3 (chosen) is opened first
+2026-12-28 19:29:44.218  INFO hci: USB: opened 303A:F0C3 USB\VID_303A&PID_F0C3\C3AIR020000000005 (event 0x81, ACL 0x82/0x02)
+2026-12-28 19:29:44.230  INFO bt_host::app: controller: company 0x02E5 (Espressif), HCI version 11, LMP subversion 0x0016
+2026-12-28 19:29:44.298  INFO bt_host::app: controller: LE Audio isochronous channels supported
+2026-12-28 19:29:44.298  INFO bt_host::le::core: LE Audio: ready (controller ISO buffers: 8 x 251 bytes)
+2026-12-28 19:30:11.548  WARN bt_host: inquiry timed out
+2026-12-28 19:30:11.569  INFO bluecaster_core::service: LE scan: 17 advertiser(s) in 15.3 s, 0 LE Audio, 0 listed
+2026-12-28 19:31:28.275 ERROR hci: HCI transport failed: HCI event read: device disconnected
+2026-12-28 19:31:36.059  INFO bluecaster_core::service: restarting Bluetooth (Adapters page): session running false, nothing to reconnect
+2026-12-28 19:31:37.071  WARN hci: USB: HCI Reset on close failed: device disconnected
+2026-12-28 19:31:41.642  INFO bluecaster_core::adapter: adapter: 303A:F0C3 (chosen) is opened first
+2026-12-28 19:31:41.648  INFO hci: USB: opened 303A:F0C3 USB\VID_303A&PID_F0C3\C3AIR020000000005 (event 0x81, ACL 0x82/0x02)
+2026-12-28 19:31:41.657  INFO bt_host::app: controller: company 0x02E5 (Espressif), HCI version 11, LMP subversion 0x0016
+2026-12-28 19:31:41.715  INFO bt_host::app: controller: LE Audio isochronous channels supported
+2026-12-28 19:31:41.715  INFO bt_host::le::core: LE Audio: ready (controller ISO buffers: 8 x 251 bytes)
+2026-12-28 19:31:41.715  INFO bt_host: HCI ready after 72 ms

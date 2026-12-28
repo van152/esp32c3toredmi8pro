@@ -1,0 +1,377 @@
+--- Ubuntu evidence/usbip-h4.log ---
+2026-12-28 19:38:38,455 CMD 2062 len=33
+2026-12-28 19:38:38,456 CC 2062 00010240004100
+2026-12-28 19:38:38,683 CMD 2064 len=9
+2026-12-28 19:38:41,499 CMD 206e len=13
+2026-12-28 19:39:10,966 CMD 2062 len=33
+2026-12-28 19:39:10,966 CC 2062 070200
+2026-12-28 19:50:29,957 CMD 2065 len=1
+2026-12-28 20:00:23,666 CMD 2065 len=1
+2026-12-28 20:08:28,840 CMD 2062 len=33
+2026-12-28 20:08:28,840 CC 2062 00010240004100
+2026-12-28 20:08:29,171 CMD 2064 len=9
+2026-12-28 20:08:29,726 CMD 206e len=13
+2026-12-28 20:08:29,728 CMD 206e len=13
+2026-12-28 20:08:42,162 CMD 2065 len=1
+2026-12-28 20:08:43,873 CMD 2062 len=33
+2026-12-28 20:08:43,873 CC 2062 00010240004100
+2026-12-28 20:08:44,143 CMD 2064 len=9
+2026-12-28 20:08:44,669 CMD 206e len=13
+2026-12-28 20:08:44,670 CMD 206e len=13
+2026-12-28 20:10:25,861 CMD 2065 len=1
+2026-12-28 20:10:54,615 H4 reset complete
+2026-12-28 20:10:54,615 import 1-3 from 192.0.2.20
+2026-12-28 20:11:11,737 CMD 2062 len=33
+2026-12-28 20:11:11,738 CC 2062 00010240004100
+2026-12-28 20:11:11,977 CMD 2064 len=9
+2026-12-28 20:11:12,530 CMD 206e len=13
+2026-12-28 20:11:12,531 CMD 206e len=13
+--- Ubuntu evidence/h4-bridge.log ---
+2026-12-28 19:38:38,455 CMD 2062 n=33 011027001027000000006400640002009b00000002020d0d019b00000002020d0d
+2026-12-28 19:38:38,456 CC 2062 status=00 010240004100
+2026-12-28 19:38:38,684 CMD 2064 n=9 024000020041000100
+2026-12-28 19:38:38,684 CS 2064 status=00
+2026-12-28 19:38:39,115 LE 19 first=00
+2026-12-28 19:38:39,160 disconnect 0040 reason=3e
+2026-12-28 19:38:41,491 LE 19 first=3e
+2026-12-28 19:38:41,499 CMD 206e n=13 40000000
+2026-12-28 19:38:41,500 CC 206e status=0c 
+2026-12-28 19:38:42,701 disconnect 0001 reason=16
+2026-12-28 19:38:42,762 disconnect 0002 reason=16
+2026-12-28 19:39:01,871 disconnect 0001 reason=08
+2026-12-28 19:39:01,873 disconnect 0001 reason=13
+2026-12-28 19:39:10,966 CMD 2062 n=33 021027001027000000006400640002009b00000002020d0d019b00000002020d0d
+2026-12-28 19:39:10,966 CC 2062 status=07 0200
+2026-12-28 19:39:11,022 disconnect 0002 reason=16
+2026-12-28 19:39:11,111 disconnect 0001 reason=16
+2026-12-28 19:50:29,438 CIS 0040 FLOW sdu=0 null=12000 ack=0 last_rx=12000
+2026-12-28 19:50:29,438 CIS 0040 TIME late=0 skipped=0 max_ccm_us=0 tx_irq=11295
+2026-12-28 19:50:29,471 CIS 0041 FLOW sdu=0 null=12000 ack=0 last_rx=12000
+2026-12-28 19:50:29,471 CIS 0041 TIME late=0 skipped=0 max_ccm_us=0 tx_irq=11321
+2026-12-28 19:50:29,773 CIS 0040 FLOW sdu=0 null=12033 ack=0 last_rx=12033
+2026-12-28 19:50:29,773 CIS 0040 TIME late=0 skipped=0 max_ccm_us=0 tx_irq=11324
+2026-12-28 19:50:29,773 disconnect 0040 reason=16
+2026-12-28 19:50:29,955 CIS 0041 FLOW sdu=0 null=12048 ack=0 last_rx=12042
+2026-12-28 19:50:29,955 CIS 0041 TIME late=0 skipped=0 max_ccm_us=0 tx_irq=11361
+2026-12-28 19:50:29,955 disconnect 0041 reason=13
+2026-12-28 19:50:29,957 CMD 2065 n=1 01
+2026-12-28 19:50:29,957 CC 2065 status=00 
+2026-12-28 19:50:30,015 disconnect 0002 reason=16
+2026-12-28 19:50:30,073 disconnect 0001 reason=16
+2026-12-28 19:51:31,346 CIS 0041 FLOW sdu=175 null=25 ack=0 last_rx=25
+2026-12-28 19:51:31,346 CIS 0041 TIME late=0 skipped=175 max_ccm_us=1522 tx_irq=22
+2026-12-28 19:51:31,371 CIS 0040 FLOW sdu=178 null=22 ack=0 last_rx=93
+2026-12-28 19:51:31,371 CIS 0040 TIME late=0 skipped=177 max_ccm_us=1703 tx_irq=22
+2026-12-28 19:55:12,447 CIS 0040 FLOW sdu=6383 null=17 ack=3107 last_rx=6400
+2026-12-28 19:55:12,447 CIS 0040 TIME late=0 skipped=0 max_ccm_us=116 tx_irq=6143
+2026-12-28 19:55:12,481 CIS 0041 FLOW sdu=6386 null=14 ack=2750 last_rx=6400
+2026-12-28 19:55:12,481 CIS 0041 TIME late=0 skipped=0 max_ccm_us=180 tx_irq=6202
+2026-12-28 19:59:35,010 CIS 0040 FLOW sdu=3381 null=19 ack=1706 last_rx=3400
+2026-12-28 19:59:35,010 CIS 0040 TIME late=0 skipped=0 max_ccm_us=184 tx_irq=3268
+2026-12-28 19:59:35,010 CIS 0040 RECEPTION valid=3268 data_rx=3253 status_hdr=2097216 state=0
+2026-12-28 19:59:35,014 CIS 0041 FLOW sdu=3381 null=19 ack=1501 last_rx=3400
+2026-12-28 19:59:35,014 CIS 0041 TIME late=0 skipped=0 max_ccm_us=118 tx_irq=3278
+2026-12-28 19:59:35,014 CIS 0041 RECEPTION valid=3278 data_rx=3268 status_hdr=2097216 state=0
+2026-12-28 20:00:23,306 CIS 0040 ISO_LOSS cause=2 event=7 last_rx=0 status_hdr=8454208
+2026-12-28 20:00:23,307 LE 19 first=3e cis=0040
+2026-12-28 20:00:23,310 CIS 0041 ISO_LOSS cause=2 event=7 last_rx=0 status_hdr=8454208
+2026-12-28 20:00:23,311 LE 19 first=3e cis=0041
+2026-12-28 20:00:23,666 CMD 2065 n=1 01
+2026-12-28 20:00:23,667 CC 2065 status=00 
+2026-12-28 20:00:23,752 disconnect 0001 reason=16
+2026-12-28 20:00:23,784 disconnect 0002 reason=16
+2026-12-28 20:02:37,872 CIS 0040 FLOW sdu=5380 null=20 ack=5206 last_rx=5400
+2026-12-28 20:02:37,872 CIS 0040 TIME late=0 skipped=0 max_ccm_us=109 tx_irq=5217
+2026-12-28 20:02:37,872 CIS 0040 RECEPTION valid=5217 data_rx=5206 status_hdr=2097216 state=0
+2026-12-28 20:02:37,876 CIS 0041 FLOW sdu=5373 null=27 ack=5160 last_rx=5400
+2026-12-28 20:02:37,876 CIS 0041 TIME late=0 skipped=0 max_ccm_us=182 tx_irq=5172
+2026-12-28 20:02:37,876 CIS 0041 RECEPTION valid=5172 data_rx=5160 status_hdr=2097216 state=0
+2026-12-28 20:02:49,307 CIS 0041 FLOW sdu=6508 null=35 ack=6250 last_rx=6542
+2026-12-28 20:02:49,307 CIS 0041 TIME late=0 skipped=0 max_ccm_us=182 tx_irq=6265
+2026-12-28 20:02:49,307 CIS 0041 RECEPTION valid=6265 data_rx=6250 status_hdr=65604 state=0
+2026-12-28 20:02:49,872 CIS 0040 FLOW sdu=6571 null=29 ack=6350 last_rx=6600
+2026-12-28 20:02:49,872 CIS 0040 TIME late=0 skipped=0 max_ccm_us=109 tx_irq=6364
+2026-12-28 20:02:49,872 CIS 0040 RECEPTION valid=6364 data_rx=6350 status_hdr=2097216 state=0
+2026-12-28 20:08:28,840 CMD 2062 n=33 011027001027000000006400640002009b00000002020d0d019b00000002020d0d
+2026-12-28 20:08:28,840 CC 2062 status=00 010240004100
+2026-12-28 20:08:29,172 CMD 2064 n=9 024000020041000100
+2026-12-28 20:08:29,172 CS 2064 status=00
+2026-12-28 20:08:29,172 CIS 0040 REQ acl=2 ref=227 offset_us=2875 anchor_hs=187588
+2026-12-28 20:08:29,172 CIS 0041 REQ acl=1 ref=316 offset_us=7875 anchor_hs=187584
+2026-12-28 20:08:29,258 CIS 0041 RSP min_us=7875 max_us=7875 ref=305 now=301
+2026-12-28 20:08:29,290 CIS 0040 RSP min_us=2875 max_us=2875 ref=217 now=213
+2026-12-28 20:08:29,318 CIS 0041 IND_CFM acl=1 ref=316 offset_us=7875 iso_rc=0
+2026-12-28 20:08:29,350 CIS 0040 IND_CFM acl=2 ref=227 offset_us=2875 iso_rc=0
+2026-12-28 20:08:29,723 CIS 0040 RX anchor_hs=187597 fine_hus=125 last_rx=2 status_hdr=2097220
+2026-12-28 20:08:29,723 LE 19 first=00 cis=0040
+2026-12-28 20:08:29,726 CIS 0041 RX anchor_hs=187609 fine_hus=125 last_rx=2 status_hdr=2097220
+2026-12-28 20:08:29,726 LE 19 first=00 cis=0041
+2026-12-28 20:08:29,727 CMD 206e n=13 40000000
+2026-12-28 20:08:29,727 CC 206e status=00 
+2026-12-28 20:08:29,728 CMD 206e n=13 41000000
+2026-12-28 20:08:29,728 CC 206e status=00 
+2026-12-28 20:08:29,799 ISO packets=1 handle=0040 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:08:33,703 CIS 0040 FLOW sdu=387 null=13 ack=362 last_rx=400
+2026-12-28 20:08:33,703 CIS 0040 TIME late=0 skipped=0 max_ccm_us=107 tx_irq=372
+2026-12-28 20:08:33,703 CIS 0040 RECEPTION valid=372 data_rx=362 status_hdr=2097216 state=0
+2026-12-28 20:08:33,703 CIS 0040 ACL age_hs=13 apto_10ms=1000 ping_tx=0 pong_rx=0
+2026-12-28 20:08:33,703 CIS 0040 PARENT acl=2 evt=360 valid_evt=360 ll_rx_opcode=32
+2026-12-28 20:08:33,706 CIS 0041 FLOW sdu=387 null=13 ack=376 last_rx=400
+2026-12-28 20:08:33,706 CIS 0041 TIME late=0 skipped=0 max_ccm_us=180 tx_irq=384
+2026-12-28 20:08:33,707 CIS 0041 RECEPTION valid=384 data_rx=376 status_hdr=2097216 state=0
+2026-12-28 20:08:33,707 CIS 0041 ACL age_hs=12510 apto_10ms=1000 ping_tx=0 pong_rx=0
+2026-12-28 20:08:33,707 CIS 0041 PARENT acl=1 evt=448 valid_evt=319 ll_rx_opcode=32
+2026-12-28 20:08:34,748 disconnect 0041 reason=08
+2026-12-28 20:08:34,748 disconnect 0001 reason=08
+2026-12-28 20:08:42,100 disconnect 0040 reason=16
+2026-12-28 20:08:42,162 CMD 2065 n=1 01
+2026-12-28 20:08:42,163 CC 2065 status=00 
+2026-12-28 20:08:43,873 CMD 2062 n=33 011027001027000000006400640002009b00000002020d0d019b00000002020d0d
+2026-12-28 20:08:43,873 CC 2062 status=00 010240004100
+2026-12-28 20:08:44,143 CMD 2064 n=9 024000020041000100
+2026-12-28 20:08:44,143 CS 2064 status=00
+2026-12-28 20:08:44,144 CIS 0040 REQ acl=2 ref=725 offset_us=4125 anchor_hs=235396
+2026-12-28 20:08:44,144 CIS 0041 REQ acl=1 ref=216 offset_us=6625 anchor_hs=235400
+2026-12-28 20:08:44,230 CIS 0040 RSP min_us=4125 max_us=4125 ref=715 now=711
+2026-12-28 20:08:44,261 CIS 0041 RSP min_us=6625 max_us=6625 ref=207 now=203
+2026-12-28 20:08:44,290 CIS 0040 IND_CFM acl=2 ref=725 offset_us=4125 iso_rc=0
+2026-12-28 20:08:44,351 CIS 0041 IND_CFM acl=1 ref=216 offset_us=6625 iso_rc=0
+2026-12-28 20:08:44,664 CIS 0040 RX anchor_hs=235409 fine_hus=125 last_rx=2 status_hdr=2097220
+2026-12-28 20:08:44,664 LE 19 first=00 cis=0040
+2026-12-28 20:08:44,668 CIS 0041 RX anchor_hs=235421 fine_hus=125 last_rx=2 status_hdr=2097220
+2026-12-28 20:08:44,668 LE 19 first=00 cis=0041
+2026-12-28 20:08:44,669 CMD 206e n=13 40000000
+2026-12-28 20:08:44,669 CC 206e status=00 
+2026-12-28 20:08:44,670 CMD 206e n=13 41000000
+2026-12-28 20:08:44,670 CC 206e status=00 
+2026-12-28 20:09:54,645 CIS 0040 FLOW sdu=6947 null=53 ack=6483 last_rx=7000
+2026-12-28 20:09:54,645 CIS 0040 TIME late=0 skipped=0 max_ccm_us=117 tx_irq=6514
+2026-12-28 20:09:54,645 CIS 0040 RECEPTION valid=6514 data_rx=6483 status_hdr=2097216 state=0
+2026-12-28 20:09:54,645 CIS 0040 ACL age_hs=112 apto_10ms=1000 ping_tx=6 pong_rx=6
+2026-12-28 20:09:54,645 CIS 0040 PARENT acl=2 evt=3057 valid_evt=3057 ll_rx_opcode=19
+2026-12-28 20:09:54,649 CIS 0041 FLOW sdu=6944 null=56 ack=6515 last_rx=7000
+2026-12-28 20:09:54,649 CIS 0041 TIME late=0 skipped=0 max_ccm_us=142 tx_irq=6545
+2026-12-28 20:09:54,649 CIS 0041 RECEPTION valid=6545 data_rx=6515 status_hdr=2097216 state=0
+2026-12-28 20:09:54,649 CIS 0041 ACL age_hs=25 apto_10ms=1000 ping_tx=6 pong_rx=6
+2026-12-28 20:09:54,649 CIS 0041 PARENT acl=1 evt=2549 valid_evt=2549 ll_rx_opcode=19
+2026-12-28 20:10:25,662 disconnect 0040 reason=16
+2026-12-28 20:10:25,753 disconnect 0041 reason=13
+2026-12-28 20:10:25,861 CMD 2065 n=1 01
+2026-12-28 20:10:25,862 CC 2065 status=00 
+2026-12-28 20:10:25,873 disconnect 0001 reason=16
+2026-12-28 20:10:25,902 disconnect 0002 reason=16
+2026-12-28 20:10:51,823 CMD 2062 n=33 011027001027000000006400640002009b00000002020d0d019b00000002020d0d
+2026-12-28 20:10:51,823 CC 2062 status=00 010240004100
+2026-12-28 20:10:51,825 CMD 2064 n=9 024000020041000100
+2026-12-28 20:10:51,825 CS 2064 status=02
+2026-12-28 20:10:51,827 CMD 2062 n=33 021027001027000000006400640002009b00000002020d0d019b00000002020d0d
+2026-12-28 20:10:51,827 CC 2062 status=00 020240004100
+2026-12-28 20:10:51,828 CMD 2065 n=1 02
+2026-12-28 20:10:51,828 CC 2065 status=00 
+2026-12-28 20:10:51,830 CMD 2065 n=1 02
+2026-12-28 20:10:51,830 CC 2065 status=02 
+2026-12-28 20:10:51,832 CMD 2065 n=0 
+2026-12-28 20:10:51,832 CC 2065 status=12 
+2026-12-28 20:10:51,833 CMD 2062 n=33 011027001027000000006400640002009b00000002020d0d019b00000002020d0d
+2026-12-28 20:10:51,834 CC 2062 status=00 010240004100
+2026-12-28 20:10:51,835 CMD 2065 n=1 01
+2026-12-28 20:10:51,836 CC 2065 status=00 
+2026-12-28 20:11:11,737 CMD 2062 n=33 011027001027000000006400640002009b00000002020d0d019b00000002020d0d
+2026-12-28 20:11:11,738 CC 2062 status=00 010240004100
+2026-12-28 20:11:11,977 CMD 2064 n=9 024000020041000100
+2026-12-28 20:11:11,978 CS 2064 status=00
+2026-12-28 20:11:11,978 CIS 0040 REQ acl=2 ref=225 offset_us=1000 anchor_hs=98500
+2026-12-28 20:11:11,978 CIS 0041 REQ acl=1 ref=312 offset_us=6000 anchor_hs=98496
+2026-12-28 20:11:12,123 CIS 0041 RSP min_us=6000 max_us=6000 ref=302 now=299
+2026-12-28 20:11:12,155 CIS 0040 RSP min_us=1000 max_us=1000 ref=217 now=213
+2026-12-28 20:11:12,184 CIS 0041 IND_CFM acl=1 ref=312 offset_us=6000 iso_rc=0
+2026-12-28 20:11:12,216 CIS 0040 IND_CFM acl=2 ref=225 offset_us=1000 iso_rc=0
+2026-12-28 20:11:12,527 CIS 0040 RX anchor_hs=98503 fine_hus=125 last_rx=2 status_hdr=2097220
+2026-12-28 20:11:12,527 LE 19 first=00 cis=0040
+2026-12-28 20:11:12,529 CIS 0041 RX anchor_hs=98515 fine_hus=125 last_rx=2 status_hdr=2097220
+2026-12-28 20:11:12,530 LE 19 first=00 cis=0041
+2026-12-28 20:11:12,530 CMD 206e n=13 40000000
+2026-12-28 20:11:12,531 CC 206e status=00 
+2026-12-28 20:11:12,531 CMD 206e n=13 41000000
+2026-12-28 20:11:12,532 CC 206e status=00 
+2026-12-28 20:11:12,577 ISO packets=1 handle=0040 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:11:14,506 CIS 0040 FLOW sdu=193 null=7 ack=185 last_rx=200
+2026-12-28 20:11:14,506 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=191
+2026-12-28 20:11:14,506 CIS 0040 RECEPTION valid=191 data_rx=185 status_hdr=2097216 state=0
+2026-12-28 20:11:14,506 CIS 0040 ACL age_hs=38 apto_10ms=1000 ping_tx=0 pong_rx=0
+2026-12-28 20:11:14,506 CIS 0040 PARENT acl=2 evt=291 valid_evt=291 ll_rx_opcode=32
+2026-12-28 20:11:14,510 CIS 0041 FLOW sdu=192 null=8 ack=186 last_rx=200
+2026-12-28 20:11:14,510 CIS 0041 TIME late=0 skipped=0 max_ccm_us=118 tx_irq=192
+2026-12-28 20:11:14,510 CIS 0041 RECEPTION valid=192 data_rx=186 status_hdr=2097216 state=0
+2026-12-28 20:11:14,510 CIS 0041 ACL age_hs=151 apto_10ms=1000 ping_tx=0 pong_rx=0
+2026-12-28 20:11:14,510 CIS 0041 PARENT acl=1 evt=377 valid_evt=377 ll_rx_opcode=32
+2026-12-28 20:11:17,567 ISO packets=1000 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:11:22,506 CIS 0040 FLOW sdu=992 null=8 ack=940 last_rx=1000
+2026-12-28 20:11:22,506 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=946
+2026-12-28 20:11:22,506 CIS 0040 RECEPTION valid=946 data_rx=940 status_hdr=2097216 state=0
+2026-12-28 20:11:22,506 CIS 0040 ACL age_hs=102 apto_10ms=1000 ping_tx=0 pong_rx=0
+2026-12-28 20:11:22,507 CIS 0040 PARENT acl=2 evt=557 valid_evt=557 ll_rx_opcode=32
+2026-12-28 20:11:22,510 CIS 0041 FLOW sdu=992 null=8 ack=959 last_rx=1000
+2026-12-28 20:11:22,510 CIS 0041 TIME late=0 skipped=0 max_ccm_us=118 tx_irq=965
+2026-12-28 20:11:22,510 CIS 0041 RECEPTION valid=965 data_rx=959 status_hdr=2097216 state=0
+2026-12-28 20:11:22,511 CIS 0041 ACL age_hs=23 apto_10ms=1000 ping_tx=0 pong_rx=0
+2026-12-28 20:11:22,511 CIS 0041 PARENT acl=1 evt=645 valid_evt=645 ll_rx_opcode=32
+2026-12-28 20:11:22,567 ISO packets=2000 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:11:27,568 ISO packets=3000 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:11:32,507 CIS 0040 FLOW sdu=1986 null=14 ack=1880 last_rx=2000
+2026-12-28 20:11:32,507 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=1887
+2026-12-28 20:11:32,507 CIS 0040 RECEPTION valid=1887 data_rx=1880 status_hdr=2097216 state=0
+2026-12-28 20:11:32,507 CIS 0040 ACL age_hs=38 apto_10ms=1000 ping_tx=1 pong_rx=1
+2026-12-28 20:11:32,507 CIS 0040 PARENT acl=2 evt=891 valid_evt=891 ll_rx_opcode=19
+2026-12-28 20:11:32,511 CIS 0041 FLOW sdu=1986 null=14 ack=1916 last_rx=2000
+2026-12-28 20:11:32,511 CIS 0041 TIME late=0 skipped=0 max_ccm_us=118 tx_irq=1923
+2026-12-28 20:11:32,511 CIS 0041 RECEPTION valid=1923 data_rx=1916 status_hdr=2097216 state=0
+2026-12-28 20:11:32,511 CIS 0041 ACL age_hs=151 apto_10ms=1000 ping_tx=2 pong_rx=1
+2026-12-28 20:11:32,511 CIS 0041 PARENT acl=1 evt=977 valid_evt=977 ll_rx_opcode=19
+2026-12-28 20:11:32,608 ISO packets=4000 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:11:37,608 ISO packets=5000 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:11:42,507 CIS 0040 FLOW sdu=2986 null=14 ack=2829 last_rx=3000
+2026-12-28 20:11:42,507 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=2836
+2026-12-28 20:11:42,507 CIS 0040 RECEPTION valid=2836 data_rx=2829 status_hdr=2097216 state=0
+2026-12-28 20:11:42,507 CIS 0040 ACL age_hs=166 apto_10ms=1000 ping_tx=2 pong_rx=2
+2026-12-28 20:11:42,507 CIS 0040 PARENT acl=2 evt=1223 valid_evt=1223 ll_rx_opcode=19
+2026-12-28 20:11:42,511 CIS 0041 FLOW sdu=2986 null=14 ack=2873 last_rx=3000
+2026-12-28 20:11:42,511 CIS 0041 TIME late=0 skipped=0 max_ccm_us=118 tx_irq=2880
+2026-12-28 20:11:42,511 CIS 0041 RECEPTION valid=2880 data_rx=2873 status_hdr=2097216 state=0
+2026-12-28 20:11:42,511 CIS 0041 ACL age_hs=87 apto_10ms=1000 ping_tx=2 pong_rx=2
+2026-12-28 20:11:42,511 CIS 0041 PARENT acl=1 evt=1311 valid_evt=1311 ll_rx_opcode=19
+2026-12-28 20:11:42,608 ISO packets=6000 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:11:47,609 ISO packets=7000 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:11:52,507 CIS 0040 FLOW sdu=3983 null=17 ack=3778 last_rx=4000
+2026-12-28 20:11:52,507 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=3786
+2026-12-28 20:11:52,507 CIS 0040 RECEPTION valid=3786 data_rx=3778 status_hdr=2097216 state=0
+2026-12-28 20:11:52,507 CIS 0040 ACL age_hs=102 apto_10ms=1000 ping_tx=3 pong_rx=3
+2026-12-28 20:11:52,507 CIS 0040 PARENT acl=2 evt=1557 valid_evt=1557 ll_rx_opcode=19
+2026-12-28 20:11:52,511 CIS 0041 FLOW sdu=3981 null=19 ack=3833 last_rx=4000
+2026-12-28 20:11:52,511 CIS 0041 TIME late=0 skipped=0 max_ccm_us=118 tx_irq=3841
+2026-12-28 20:11:52,511 CIS 0041 RECEPTION valid=3841 data_rx=3833 status_hdr=2097216 state=0
+2026-12-28 20:11:52,511 CIS 0041 ACL age_hs=23 apto_10ms=1000 ping_tx=3 pong_rx=3
+2026-12-28 20:11:52,511 CIS 0041 PARENT acl=1 evt=1645 valid_evt=1645 ll_rx_opcode=19
+2026-12-28 20:11:52,649 ISO packets=8000 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:11:57,649 ISO packets=9000 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:12:02,507 CIS 0040 FLOW sdu=4983 null=17 ack=4728 last_rx=5000
+2026-12-28 20:12:02,507 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=4736
+2026-12-28 20:12:02,507 CIS 0040 RECEPTION valid=4736 data_rx=4728 status_hdr=2097216 state=0
+2026-12-28 20:12:02,507 CIS 0040 ACL age_hs=38 apto_10ms=1000 ping_tx=4 pong_rx=4
+2026-12-28 20:12:02,507 CIS 0040 PARENT acl=2 evt=1891 valid_evt=1891 ll_rx_opcode=19
+2026-12-28 20:12:02,511 CIS 0041 FLOW sdu=4981 null=19 ack=4804 last_rx=5000
+2026-12-28 20:12:02,511 CIS 0041 TIME late=0 skipped=0 max_ccm_us=118 tx_irq=4812
+2026-12-28 20:12:02,511 CIS 0041 RECEPTION valid=4812 data_rx=4804 status_hdr=2097216 state=0
+2026-12-28 20:12:02,511 CIS 0041 ACL age_hs=151 apto_10ms=1000 ping_tx=4 pong_rx=4
+2026-12-28 20:12:02,511 CIS 0041 PARENT acl=1 evt=1977 valid_evt=1977 ll_rx_opcode=19
+2026-12-28 20:12:02,649 ISO packets=10000 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:12:07,649 ISO packets=11000 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:12:12,507 CIS 0040 FLOW sdu=5983 null=17 ack=5681 last_rx=6000
+2026-12-28 20:12:12,507 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=5689
+2026-12-28 20:12:12,507 CIS 0040 RECEPTION valid=5689 data_rx=5681 status_hdr=2097216 state=0
+2026-12-28 20:12:12,507 CIS 0040 ACL age_hs=166 apto_10ms=1000 ping_tx=5 pong_rx=5
+2026-12-28 20:12:12,508 CIS 0040 PARENT acl=2 evt=2223 valid_evt=2223 ll_rx_opcode=19
+2026-12-28 20:12:12,511 CIS 0041 FLOW sdu=5981 null=19 ack=5775 last_rx=6000
+2026-12-28 20:12:12,511 CIS 0041 TIME late=0 skipped=0 max_ccm_us=118 tx_irq=5783
+2026-12-28 20:12:12,512 CIS 0041 RECEPTION valid=5783 data_rx=5775 status_hdr=2097216 state=0
+2026-12-28 20:12:12,512 CIS 0041 ACL age_hs=87 apto_10ms=1000 ping_tx=5 pong_rx=5
+2026-12-28 20:12:12,512 CIS 0041 PARENT acl=1 evt=2311 valid_evt=2311 ll_rx_opcode=19
+2026-12-28 20:12:12,649 ISO packets=12000 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:12:17,675 ISO packets=13000 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:12:22,508 CIS 0040 FLOW sdu=6982 null=18 ack=6631 last_rx=7000
+2026-12-28 20:12:22,508 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=6639
+2026-12-28 20:12:22,508 CIS 0040 RECEPTION valid=6639 data_rx=6631 status_hdr=2097216 state=0
+2026-12-28 20:12:22,508 CIS 0040 ACL age_hs=102 apto_10ms=1000 ping_tx=6 pong_rx=6
+2026-12-28 20:12:22,508 CIS 0040 PARENT acl=2 evt=2557 valid_evt=2557 ll_rx_opcode=19
+2026-12-28 20:12:22,512 CIS 0041 FLOW sdu=6980 null=20 ack=6731 last_rx=7000
+2026-12-28 20:12:22,512 CIS 0041 TIME late=0 skipped=0 max_ccm_us=118 tx_irq=6739
+2026-12-28 20:12:22,512 CIS 0041 RECEPTION valid=6739 data_rx=6731 status_hdr=2097216 state=0
+2026-12-28 20:12:22,512 CIS 0041 ACL age_hs=23 apto_10ms=1000 ping_tx=6 pong_rx=6
+2026-12-28 20:12:22,512 CIS 0041 PARENT acl=1 evt=2645 valid_evt=2645 ll_rx_opcode=19
+2026-12-28 20:12:22,660 ISO packets=14000 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:12:27,680 ISO packets=15000 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:12:32,508 CIS 0040 FLOW sdu=7980 null=20 ack=7557 last_rx=8000
+2026-12-28 20:12:32,508 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=7566
+2026-12-28 20:12:32,508 CIS 0040 RECEPTION valid=7566 data_rx=7557 status_hdr=2097216 state=0
+2026-12-28 20:12:32,508 CIS 0040 ACL age_hs=38 apto_10ms=1000 ping_tx=7 pong_rx=7
+2026-12-28 20:12:32,508 CIS 0040 PARENT acl=2 evt=2891 valid_evt=2891 ll_rx_opcode=19
+2026-12-28 20:12:32,512 CIS 0041 FLOW sdu=7978 null=22 ack=7698 last_rx=8000
+2026-12-28 20:12:32,512 CIS 0041 TIME late=0 skipped=0 max_ccm_us=128 tx_irq=7706
+2026-12-28 20:12:32,512 CIS 0041 RECEPTION valid=7706 data_rx=7698 status_hdr=2097216 state=0
+2026-12-28 20:12:32,512 CIS 0041 ACL age_hs=151 apto_10ms=1000 ping_tx=7 pong_rx=7
+2026-12-28 20:12:32,512 CIS 0041 PARENT acl=1 evt=2977 valid_evt=2977 ll_rx_opcode=19
+2026-12-28 20:12:32,679 ISO packets=16000 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:12:37,680 ISO packets=17000 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:12:42,508 CIS 0040 FLOW sdu=8979 null=21 ack=8508 last_rx=9000
+2026-12-28 20:12:42,508 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=8517
+2026-12-28 20:12:42,508 CIS 0040 RECEPTION valid=8517 data_rx=8508 status_hdr=2097216 state=0
+2026-12-28 20:12:42,508 CIS 0040 ACL age_hs=166 apto_10ms=1000 ping_tx=8 pong_rx=8
+2026-12-28 20:12:42,508 CIS 0040 PARENT acl=2 evt=3223 valid_evt=3223 ll_rx_opcode=19
+2026-12-28 20:12:42,512 CIS 0041 FLOW sdu=8976 null=24 ack=8662 last_rx=9000
+2026-12-28 20:12:42,512 CIS 0041 TIME late=0 skipped=0 max_ccm_us=128 tx_irq=8670
+2026-12-28 20:12:42,512 CIS 0041 RECEPTION valid=8670 data_rx=8662 status_hdr=2097216 state=0
+2026-12-28 20:12:42,512 CIS 0041 ACL age_hs=87 apto_10ms=1000 ping_tx=8 pong_rx=8
+2026-12-28 20:12:42,512 CIS 0041 PARENT acl=1 evt=3311 valid_evt=3311 ll_rx_opcode=19
+2026-12-28 20:12:42,697 ISO packets=18000 handle=0040 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:12:47,697 ISO packets=19000 handle=0040 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:12:52,508 CIS 0040 FLOW sdu=9979 null=21 ack=9444 last_rx=10000
+2026-12-28 20:12:52,508 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=9453
+2026-12-28 20:12:52,508 CIS 0040 RECEPTION valid=9453 data_rx=9444 status_hdr=2097216 state=0
+2026-12-28 20:12:52,508 CIS 0040 ACL age_hs=102 apto_10ms=1000 ping_tx=9 pong_rx=9
+2026-12-28 20:12:52,508 CIS 0040 PARENT acl=2 evt=3557 valid_evt=3557 ll_rx_opcode=19
+2026-12-28 20:12:52,512 CIS 0041 FLOW sdu=9976 null=24 ack=9628 last_rx=10000
+2026-12-28 20:12:52,512 CIS 0041 TIME late=0 skipped=0 max_ccm_us=128 tx_irq=9636
+2026-12-28 20:12:52,512 CIS 0041 RECEPTION valid=9636 data_rx=9628 status_hdr=2097216 state=0
+2026-12-28 20:12:52,512 CIS 0041 ACL age_hs=23 apto_10ms=1000 ping_tx=9 pong_rx=9
+2026-12-28 20:12:52,512 CIS 0041 PARENT acl=1 evt=3645 valid_evt=3645 ll_rx_opcode=19
+2026-12-28 20:12:52,810 ISO packets=20000 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:12:57,850 ISO packets=21000 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:13:02,508 CIS 0040 FLOW sdu=10961 null=39 ack=10378 last_rx=11000
+2026-12-28 20:13:02,508 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=10398
+2026-12-28 20:13:02,508 CIS 0040 RECEPTION valid=10398 data_rx=10378 status_hdr=2097216 state=0
+2026-12-28 20:13:02,508 CIS 0040 ACL age_hs=38 apto_10ms=1000 ping_tx=10 pong_rx=10
+2026-12-28 20:13:02,508 CIS 0040 PARENT acl=2 evt=3891 valid_evt=3891 ll_rx_opcode=19
+2026-12-28 20:13:02,512 CIS 0041 FLOW sdu=10957 null=43 ack=10575 last_rx=11000
+2026-12-28 20:13:02,512 CIS 0041 TIME late=0 skipped=0 max_ccm_us=128 tx_irq=10593
+2026-12-28 20:13:02,512 CIS 0041 RECEPTION valid=10593 data_rx=10575 status_hdr=2097216 state=0
+2026-12-28 20:13:02,512 CIS 0041 ACL age_hs=151 apto_10ms=1000 ping_tx=10 pong_rx=10
+2026-12-28 20:13:02,512 CIS 0041 PARENT acl=1 evt=3977 valid_evt=3977 ll_rx_opcode=19
+2026-12-28 20:13:02,880 ISO packets=22000 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:13:07,880 ISO packets=23000 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:13:12,509 CIS 0040 FLOW sdu=11961 null=39 ack=11328 last_rx=12000
+2026-12-28 20:13:12,509 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=11348
+2026-12-28 20:13:12,509 CIS 0040 RECEPTION valid=11348 data_rx=11328 status_hdr=2097216 state=0
+2026-12-28 20:13:12,509 CIS 0040 ACL age_hs=166 apto_10ms=1000 ping_tx=11 pong_rx=11
+2026-12-28 20:13:12,509 CIS 0040 PARENT acl=2 evt=4223 valid_evt=4223 ll_rx_opcode=19
+2026-12-28 20:13:12,513 CIS 0041 FLOW sdu=11957 null=43 ack=11528 last_rx=12000
+2026-12-28 20:13:12,513 CIS 0041 TIME late=0 skipped=0 max_ccm_us=128 tx_irq=11546
+2026-12-28 20:13:12,513 CIS 0041 RECEPTION valid=11546 data_rx=11528 status_hdr=2097216 state=0
+2026-12-28 20:13:12,513 CIS 0041 ACL age_hs=87 apto_10ms=1000 ping_tx=11 pong_rx=11
+2026-12-28 20:13:12,513 CIS 0041 PARENT acl=1 evt=4311 valid_evt=4311 ll_rx_opcode=19
+2026-12-28 20:13:12,880 ISO packets=24000 handle=0041 HCI_len=159 pb=2 sdu_len=155
+--- Windows BlueCaster core.log ---
+2026-12-28 20:11:02.548  INFO bt_host::le::core: LE Audio: ready (controller ISO buffers: 8 x 251 bytes)
+2026-12-28 20:11:11.249  INFO bt_host::le::bap: LE Audio: CIG 1 created, 2 CIS
+2026-12-28 20:11:12.038  INFO bt_host::le::iso_send: LE Audio: CIS 0x0040 parameters: NSE 3, BN 1 / 0, FT 1 / 1, max PDU 155 / 0, ISO interval 10.00 ms, transport latency 7.5 / 7.5 ms, PHY 2M / 2M (C->P / P->C)
+2026-12-28 20:11:12.040  INFO bt_host::le::iso_send: LE Audio: CIS 0x0041 parameters: NSE 3, BN 1 / 0, FT 1 / 1, max PDU 155 / 0, ISO interval 10.00 ms, transport latency 7.5 / 7.5 ms, PHY 2M / 2M (C->P / P->C)
+2026-12-28 20:11:12.041  INFO bt_host::le::bap: LE Audio: CIS 0x0040 established (ISO interval 8 x 1.25 ms)
+2026-12-28 20:11:12.042  INFO bt_host::le::bap: LE Audio: CIS 0x0041 established (ISO interval 8 x 1.25 ms)
+2026-12-28 20:11:12.054  INFO bt_host::le::bap: LE Audio: 02:00:00:00:00:01 ASE 1 (sink): Streaming
+2026-12-28 20:11:12.087  INFO bt_host::le::bap: LE Audio: 02:00:00:00:00:02 ASE 1 (sink): Streaming
+2026-12-28 20:11:12.106  INFO audio_capture::loopback: audio capture: loopback of “CABLE Input (VB-Audio Virtual Cable)”: mix 48000 Hz 2 ch 32 bit, capturing 48000 Hz F32
+2026-12-28 20:11:12.109  INFO bluecaster_core::service: state Streaming: Connected: both
+2026-12-28 20:11:12.110  INFO bluecaster_core::le_stream: LE Audio streaming: LC3 48 kHz 10 ms 155 octets (124 kbps/ch), 2 ch over 2 CIS, 48_6_2
+2026-12-28 20:11:14.087  INFO bt_host::le::iso_send: LE Audio: CIS 0x0041 plays 1 frame(s) behind the others (completion 31 vs 18 ms, p10, 9.2 ms later than in line): 1 SDU(s) left out to bring it in line (correction #1)
+2026-12-28 20:11:20.646  INFO bt_host::le::iso_send: LE Audio: CIS 0x0040 plays 1 frame(s) behind the others (completion 28 vs 21 ms, p10, 10.8 ms later than in line): 1 SDU(s) left out to bring it in line (correction #2)
+2026-12-28 20:11:22.088  INFO bt_host::le::iso_send: LE stream health: CIS 0x0040: 100.1 SDUs/s, 0 late, completion p50 19 ms p90 29 ms, queue peak 4 of 4 | CIS 0x0041: 100.0 SDUs/s, 0 late, completion p50 22 ms p90 31 ms, queue peak 4 of 4 | 10 silence set(s), 0 underrun(s), 0 jitter buffer overflow(s), 0 send error(s)
+2026-12-28 20:11:32.088  INFO bt_host::le::iso_send: LE stream health: CIS 0x0040: 99.6 SDUs/s, 0 late, completion p50 29 ms p90 29 ms, queue peak 4 of 4 | CIS 0x0041: 99.6 SDUs/s, 0 late, completion p50 32 ms p90 33 ms, queue peak 4 of 4 | 10 silence set(s), 0 underrun(s), 0 jitter buffer overflow(s), 0 send error(s)
+2026-12-28 20:11:42.096  INFO bt_host::le::iso_send: LE stream health: CIS 0x0040: 100.0 SDUs/s, 0 late, completion p50 40 ms p90 40 ms, queue peak 4 of 4 | CIS 0x0041: 100.0 SDUs/s, 0 late, completion p50 40 ms p90 40 ms, queue peak 4 of 4 | 10 silence set(s), 0 underrun(s), 0 jitter buffer overflow(s), 0 send error(s)
+2026-12-28 20:11:52.097  INFO bt_host::le::iso_send: LE stream health: CIS 0x0040: 99.6 SDUs/s, 0 late, completion p50 40 ms p90 41 ms, queue peak 4 of 4 | CIS 0x0041: 99.5 SDUs/s, 0 late, completion p50 40 ms p90 40 ms, queue peak 4 of 4 | 10 silence set(s), 0 underrun(s), 0 jitter buffer overflow(s), 0 send error(s)
+2026-12-28 20:12:02.096  INFO bt_host::le::iso_send: LE stream health: CIS 0x0040: 100.1 SDUs/s, 0 late, completion p50 40 ms p90 40 ms, queue peak 4 of 4 | CIS 0x0041: 100.0 SDUs/s, 0 late, completion p50 40 ms p90 40 ms, queue peak 4 of 4 | 10 silence set(s), 0 underrun(s), 0 jitter buffer overflow(s), 0 send error(s)
+2026-12-28 20:12:12.097  INFO bt_host::le::iso_send: LE stream health: CIS 0x0040: 100.0 SDUs/s, 0 late, completion p50 40 ms p90 41 ms, queue peak 4 of 4 | CIS 0x0041: 100.0 SDUs/s, 0 late, completion p50 40 ms p90 41 ms, queue peak 4 of 4 | 10 silence set(s), 0 underrun(s), 0 jitter buffer overflow(s), 0 send error(s)
+2026-12-28 20:12:22.106  INFO bt_host::le::iso_send: LE stream health: CIS 0x0040: 99.9 SDUs/s, 0 late, completion p50 40 ms p90 41 ms, queue peak 4 of 4 | CIS 0x0041: 99.9 SDUs/s, 0 late, completion p50 40 ms p90 41 ms, queue peak 4 of 4 | 10 silence set(s), 0 underrun(s), 0 jitter buffer overflow(s), 0 send error(s)
+2026-12-28 20:12:32.106  INFO bt_host::le::iso_send: LE stream health: CIS 0x0040: 99.8 SDUs/s, 0 late, completion p50 40 ms p90 41 ms, queue peak 4 of 4 | CIS 0x0041: 99.8 SDUs/s, 0 late, completion p50 40 ms p90 41 ms, queue peak 4 of 4 | 10 silence set(s), 0 underrun(s), 0 jitter buffer overflow(s), 0 send error(s)
+2026-12-28 20:12:42.108  INFO bt_host::le::iso_send: LE stream health: CIS 0x0040: 99.9 SDUs/s, 0 late, completion p50 40 ms p90 41 ms, queue peak 4 of 4 | CIS 0x0041: 99.8 SDUs/s, 0 late, completion p50 40 ms p90 41 ms, queue peak 4 of 4 | 10 silence set(s), 0 underrun(s), 0 jitter buffer overflow(s), 0 send error(s)
+2026-12-28 20:12:52.116  INFO bt_host::le::iso_send: LE stream health: CIS 0x0040: 99.7 SDUs/s, 0 late, completion p50 40 ms p90 41 ms, queue peak 4 of 4 | CIS 0x0041: 99.7 SDUs/s, 0 late, completion p50 40 ms p90 41 ms, queue peak 4 of 4 | 10 silence set(s), 0 underrun(s), 0 jitter buffer overflow(s), 0 send error(s)
+2026-12-28 20:13:02.116  INFO bt_host::le::iso_send: LE stream health: CIS 0x0040: 98.5 SDUs/s, 7 late, completion p50 40 ms p90 40 ms, queue peak 4 of 4 | CIS 0x0041: 98.4 SDUs/s, 1 late, completion p50 40 ms p90 40 ms, queue peak 4 of 4 | 10 silence set(s), 0 underrun(s), 0 jitter buffer overflow(s), 0 send error(s)
+2026-12-28 20:13:12.117  INFO bt_host::le::iso_send: LE stream health: CIS 0x0040: 100.0 SDUs/s, 0 late, completion p50 40 ms p90 40 ms, queue peak 4 of 4 | CIS 0x0041: 100.0 SDUs/s, 0 late, completion p50 40 ms p90 40 ms, queue peak 4 of 4 | 10 silence set(s), 0 underrun(s), 0 jitter buffer overflow(s), 0 send error(s)

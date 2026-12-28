@@ -1,0 +1,274 @@
+2026-12-28 20:44:56,072 ready 127.0.0.1:3240 busid=1-3 H4=192.0.2.10:9000
+2026-12-28 20:44:58,216 H4 reset complete
+2026-12-28 20:44:58,217 import 1-3 from 127.0.0.1
+2026-12-28 20:45:02,200 CMD 0c03 len=0
+2026-12-28 20:45:02,216 CMD 1001 len=0
+2026-12-28 20:45:02,227 CC 1001 000b16000be5021600
+2026-12-28 20:45:02,228 CMD 0c14 len=0
+2026-12-28 20:45:02,230 CMD 1002 len=0
+2026-12-28 20:45:02,233 CMD 1009 len=0
+2026-12-28 20:45:02,237 CMD 1003 len=0
+2026-12-28 20:45:02,240 CMD 0c01 len=8
+2026-12-28 20:45:02,242 CMD 0c63 len=8
+2026-12-28 20:45:02,244 CMD 2060 len=0
+2026-12-28 20:45:02,245 CC 2060 00fb000cfb0006
+2026-12-28 20:45:02,246 CMD 2001 len=8
+2026-12-28 20:45:02,248 CMD 202f len=0
+2026-12-28 20:45:02,250 CMD 2024 len=4
+2026-12-28 20:45:02,252 CMD 200f len=0
+2026-12-28 20:45:02,254 CMD 203a len=0
+2026-12-28 20:45:02,256 CMD 2074 len=2
+2026-12-28 20:45:02,257 CMD 2074 len=2
+2026-12-28 20:45:02,259 CMD 2041 len=8
+2026-12-28 20:45:02,260 CMD 2018 len=0
+2026-12-28 20:45:02,262 CMD 2018 len=0
+2026-12-28 20:45:02,264 CMD 2018 len=0
+2026-12-28 20:45:02,266 CMD 2018 len=0
+2026-12-28 20:45:02,270 CMD 2018 len=0
+2026-12-28 20:45:02,272 CMD 2018 len=0
+2026-12-28 20:45:02,274 CMD 2018 len=0
+2026-12-28 20:45:02,276 CMD 2018 len=0
+2026-12-28 20:45:02,279 CMD 2041 len=8
+2026-12-28 20:45:02,281 CMD 2042 len=6
+2026-12-28 20:45:02,363 CMD 2042 len=6
+2026-12-28 20:45:02,367 CMD 2043 len=26
+2026-12-28 20:45:02,385 CMD 041d len=2
+2026-12-28 20:45:02,387 CMD 2019 len=28
+2026-12-28 20:45:02,389 CMD 2016 len=2
+2026-12-28 20:45:02,648 CMD 2018 len=0
+2026-12-28 20:45:02,660 CMD 2018 len=0
+2026-12-28 20:45:02,662 CMD 2018 len=0
+2026-12-28 20:45:02,664 CMD 2018 len=0
+2026-12-28 20:45:02,667 CMD 2018 len=0
+2026-12-28 20:45:02,668 CMD 2018 len=0
+2026-12-28 20:45:02,670 CMD 2018 len=0
+2026-12-28 20:45:02,673 CMD 2018 len=0
+2026-12-28 20:45:05,019 CMD 2041 len=8
+2026-12-28 20:45:05,034 CMD 2042 len=6
+2026-12-28 20:45:05,120 CMD 2042 len=6
+2026-12-28 20:45:05,135 CMD 2043 len=26
+2026-12-28 20:45:05,156 CMD 041d len=2
+2026-12-28 20:45:05,161 CMD 2019 len=28
+2026-12-28 20:45:05,164 CMD 2016 len=2
+2026-12-28 20:45:05,530 CMD 2018 len=0
+2026-12-28 20:45:05,535 CMD 2018 len=0
+2026-12-28 20:45:05,538 CMD 2018 len=0
+2026-12-28 20:45:05,544 CMD 2018 len=0
+2026-12-28 20:45:05,548 CMD 2018 len=0
+2026-12-28 20:45:05,552 CMD 2018 len=0
+2026-12-28 20:45:05,555 CMD 2018 len=0
+2026-12-28 20:45:05,559 CMD 2018 len=0
+2026-12-28 20:45:11,111 CMD 2062 len=33
+2026-12-28 20:45:11,123 CC 2062 00010240004100
+2026-12-28 20:45:11,351 CMD 2064 len=9
+2026-12-28 20:45:11,903 CMD 206e len=13
+2026-12-28 20:45:11,915 CMD 206e len=13
+2026-12-28 20:45:12,496 CMD 1405 len=2
+2026-12-28 20:45:13,990 LAT us out_gap=12354 credit_gap=19421 in_wait=56 stalls=0 refill=10903 slow=13
+2026-12-28 20:45:14,996 CMD 1405 len=2
+2026-12-28 20:45:15,991 LAT us out_gap=15349 credit_gap=24361 in_wait=185 stalls=2 refill=10475 slow=11
+2026-12-28 20:45:17,496 CMD 1405 len=2
+2026-12-28 20:45:17,990 LAT us out_gap=16683 credit_gap=22983 in_wait=96 stalls=2 refill=10634 slow=10
+2026-12-28 20:45:19,991 LAT us out_gap=16262 credit_gap=24220 in_wait=497 stalls=3 refill=10567 slow=21
+2026-12-28 20:45:20,002 CMD 1405 len=2
+2026-12-28 20:45:21,990 LAT us out_gap=23105 credit_gap=29728 in_wait=333 stalls=3 refill=12906 slow=17
+2026-12-28 20:45:22,497 CMD 1405 len=2
+2026-12-28 20:45:23,990 LAT us out_gap=18754 credit_gap=22942 in_wait=98 stalls=3 refill=18351 slow=17
+2026-12-28 20:45:24,997 CMD 1405 len=2
+2026-12-28 20:45:25,990 LAT us out_gap=19764 credit_gap=22496 in_wait=309 stalls=5 refill=17824 slow=21
+2026-12-28 20:45:27,498 CMD 1405 len=2
+2026-12-28 20:45:28,000 LAT us out_gap=29023 credit_gap=32650 in_wait=914 stalls=4 refill=20590 slow=12
+2026-12-28 20:45:29,998 CMD 1405 len=2
+2026-12-28 20:45:30,009 LAT us out_gap=20040 credit_gap=19051 in_wait=183 stalls=2 refill=16047 slow=3
+2026-12-28 20:45:32,000 LAT us out_gap=30017 credit_gap=19838 in_wait=56 stalls=5 refill=11878 slow=1
+2026-12-28 20:45:32,506 CMD 1405 len=2
+2026-12-28 20:45:34,000 LAT us out_gap=26152 credit_gap=25936 in_wait=280 stalls=5 refill=14456 slow=2
+2026-12-28 20:45:35,007 CMD 1405 len=2
+2026-12-28 20:45:36,002 LAT us out_gap=38239 credit_gap=38159 in_wait=663 stalls=9 refill=15224 slow=1
+2026-12-28 20:45:37,507 CMD 1405 len=2
+2026-12-28 20:45:38,001 LAT us out_gap=20830 credit_gap=22449 in_wait=181 stalls=5 refill=16202 slow=1
+2026-12-28 20:45:40,003 LAT us out_gap=21958 credit_gap=27633 in_wait=721 stalls=6 refill=9132 slow=0
+2026-12-28 20:45:40,016 CMD 1405 len=2
+2026-12-28 20:45:42,018 LAT us out_gap=38815 credit_gap=37824 in_wait=3118 stalls=7 refill=17312 slow=2
+2026-12-28 20:45:42,510 CMD 1405 len=2
+2026-12-28 20:45:44,016 LAT us out_gap=32592 credit_gap=31919 in_wait=3035 stalls=14 refill=4426 slow=0
+2026-12-28 20:45:45,010 CMD 1405 len=2
+2026-12-28 20:45:46,014 LAT us out_gap=30630 credit_gap=30377 in_wait=562 stalls=5 refill=2464 slow=0
+2026-12-28 20:45:47,510 CMD 1405 len=2
+2026-12-28 20:45:48,014 LAT us out_gap=23217 credit_gap=22142 in_wait=539 stalls=7 refill=4023 slow=0
+2026-12-28 20:45:50,009 CMD 1405 len=2
+2026-12-28 20:45:50,024 LAT us out_gap=30234 credit_gap=29855 in_wait=813 stalls=13 refill=3282 slow=0
+2026-12-28 20:45:52,015 LAT us out_gap=18762 credit_gap=18738 in_wait=85 stalls=7 refill=2772 slow=0
+2026-12-28 20:45:52,511 CMD 1405 len=2
+2026-12-28 20:45:54,014 LAT us out_gap=20322 credit_gap=19942 in_wait=95 stalls=7 refill=2973 slow=0
+2026-12-28 20:45:55,012 CMD 1405 len=2
+2026-12-28 20:45:56,014 LAT us out_gap=22477 credit_gap=21274 in_wait=187 stalls=6 refill=3632 slow=0
+2026-12-28 20:45:57,510 CMD 1405 len=2
+2026-12-28 20:45:58,014 LAT us out_gap=23295 credit_gap=23272 in_wait=333 stalls=21 refill=12062 slow=1
+2026-12-28 20:46:00,011 CMD 1405 len=2
+2026-12-28 20:46:00,033 LAT us out_gap=28603 credit_gap=28218 in_wait=348 stalls=8 refill=1331 slow=0
+2026-12-28 20:46:02,014 LAT us out_gap=23411 credit_gap=13117 in_wait=148 stalls=1 refill=2048 slow=0
+2026-12-28 20:46:02,520 CMD 1405 len=2
+2026-12-28 20:46:04,014 LAT us out_gap=26725 credit_gap=20666 in_wait=131 stalls=15 refill=17272 slow=1
+2026-12-28 20:46:05,020 CMD 1405 len=2
+2026-12-28 20:46:06,023 LAT us out_gap=30977 credit_gap=30781 in_wait=1132 stalls=9 refill=2788 slow=0
+2026-12-28 20:46:07,521 CMD 1405 len=2
+2026-12-28 20:46:08,016 LAT us out_gap=28432 credit_gap=25069 in_wait=163 stalls=12 refill=19828 slow=1
+2026-12-28 20:46:10,016 LAT us out_gap=31673 credit_gap=30827 in_wait=2556 stalls=8 refill=3321 slow=0
+2026-12-28 20:46:10,039 CMD 1405 len=2
+2026-12-28 20:46:12,015 LAT us out_gap=31608 credit_gap=27626 in_wait=3257 stalls=6 refill=6524 slow=0
+2026-12-28 20:46:12,521 CMD 1405 len=2
+2026-12-28 20:46:14,015 LAT us out_gap=32774 credit_gap=30727 in_wait=1478 stalls=12 refill=24188 slow=1
+2026-12-28 20:46:15,020 CMD 1405 len=2
+2026-12-28 20:46:16,015 LAT us out_gap=30819 credit_gap=30821 in_wait=1135 stalls=24 refill=1867 slow=0
+2026-12-28 20:46:17,521 CMD 1405 len=2
+2026-12-28 20:46:18,014 LAT us out_gap=28642 credit_gap=28207 in_wait=473 stalls=14 refill=2397 slow=0
+2026-12-28 20:46:20,014 LAT us out_gap=23074 credit_gap=23132 in_wait=71 stalls=9 refill=1058 slow=0
+2026-12-28 20:46:20,035 CMD 1405 len=2
+2026-12-28 20:46:22,015 LAT us out_gap=26022 credit_gap=25000 in_wait=1056 stalls=5 refill=2847 slow=0
+2026-12-28 20:46:22,521 CMD 1405 len=2
+2026-12-28 20:46:24,015 LAT us out_gap=26127 credit_gap=25457 in_wait=375 stalls=11 refill=12402 slow=1
+2026-12-28 20:46:25,021 CMD 1405 len=2
+2026-12-28 20:46:26,016 LAT us out_gap=25158 credit_gap=25160 in_wait=415 stalls=9 refill=15295 slow=1
+2026-12-28 20:46:27,520 CMD 1405 len=2
+2026-12-28 20:46:28,016 LAT us out_gap=29385 credit_gap=28929 in_wait=709 stalls=15 refill=3111 slow=0
+2026-12-28 20:46:30,015 LAT us out_gap=30384 credit_gap=30184 in_wait=641 stalls=15 refill=1164 slow=0
+2026-12-28 20:46:30,021 CMD 1405 len=2
+2026-12-28 20:46:32,015 LAT us out_gap=22084 credit_gap=22003 in_wait=73 stalls=11 refill=1229 slow=0
+2026-12-28 20:46:32,529 CMD 1405 len=2
+2026-12-28 20:46:34,021 LAT us out_gap=30015 credit_gap=22331 in_wait=66 stalls=7 refill=18876 slow=2
+2026-12-28 20:46:35,030 CMD 1405 len=2
+2026-12-28 20:46:36,016 LAT us out_gap=24715 credit_gap=24056 in_wait=135 stalls=8 refill=3549 slow=0
+2026-12-28 20:46:37,531 CMD 1405 len=2
+2026-12-28 20:46:38,015 LAT us out_gap=28635 credit_gap=27848 in_wait=900 stalls=18 refill=14676 slow=1
+2026-12-28 20:46:40,015 LAT us out_gap=24500 credit_gap=24293 in_wait=107 stalls=14 refill=2710 slow=0
+2026-12-28 20:46:40,036 CMD 1405 len=2
+2026-12-28 20:46:42,020 LAT us out_gap=25949 credit_gap=25141 in_wait=973 stalls=8 refill=1992 slow=0
+2026-12-28 20:46:42,532 CMD 1405 len=2
+2026-12-28 20:46:44,016 LAT us out_gap=29429 credit_gap=29689 in_wait=228 stalls=20 refill=13833 slow=1
+2026-12-28 20:46:45,031 CMD 1405 len=2
+2026-12-28 20:46:46,015 LAT us out_gap=26881 credit_gap=26734 in_wait=279 stalls=10 refill=2105 slow=0
+2026-12-28 20:46:47,531 CMD 1405 len=2
+2026-12-28 20:46:48,018 LAT us out_gap=32596 credit_gap=32084 in_wait=1641 stalls=21 refill=3050 slow=0
+2026-12-28 20:46:50,020 LAT us out_gap=20180 credit_gap=19997 in_wait=295 stalls=9 refill=2627 slow=0
+2026-12-28 20:46:50,042 CMD 1405 len=2
+2026-12-28 20:46:52,015 LAT us out_gap=32858 credit_gap=30725 in_wait=2165 stalls=6 refill=3925 slow=0
+2026-12-28 20:46:52,533 CMD 1405 len=2
+2026-12-28 20:46:54,015 LAT us out_gap=29583 credit_gap=29409 in_wait=1462 stalls=12 refill=2890 slow=0
+2026-12-28 20:46:55,032 CMD 1405 len=2
+2026-12-28 20:46:56,015 LAT us out_gap=30174 credit_gap=28792 in_wait=1842 stalls=15 refill=4013 slow=0
+2026-12-28 20:46:57,531 CMD 1405 len=2
+2026-12-28 20:46:58,015 LAT us out_gap=27338 credit_gap=27198 in_wait=254 stalls=8 refill=1513 slow=0
+2026-12-28 20:47:00,015 LAT us out_gap=25036 credit_gap=24944 in_wait=229 stalls=7 refill=912 slow=0
+2026-12-28 20:47:00,031 CMD 1405 len=2
+2026-12-28 20:47:02,015 LAT us out_gap=21556 credit_gap=21522 in_wait=48 stalls=3 refill=801 slow=0
+2026-12-28 20:47:02,540 CMD 1405 len=2
+2026-12-28 20:47:04,016 LAT us out_gap=27055 credit_gap=26883 in_wait=341 stalls=8 refill=16659 slow=1
+2026-12-28 20:47:05,040 CMD 1405 len=2
+2026-12-28 20:47:06,017 LAT us out_gap=34005 credit_gap=33898 in_wait=1974 stalls=22 refill=3300 slow=0
+2026-12-28 20:47:07,540 CMD 1405 len=2
+2026-12-28 20:47:08,016 LAT us out_gap=31818 credit_gap=30396 in_wait=2055 stalls=13 refill=3150 slow=0
+2026-12-28 20:47:10,016 LAT us out_gap=27526 credit_gap=27565 in_wait=144 stalls=9 refill=2745 slow=0
+2026-12-28 20:47:10,042 CMD 1405 len=2
+2026-12-28 20:47:12,016 LAT us out_gap=21989 credit_gap=21566 in_wait=154 stalls=16 refill=13478 slow=1
+2026-12-28 20:47:12,540 CMD 1405 len=2
+2026-12-28 20:47:14,017 LAT us out_gap=24305 credit_gap=23647 in_wait=332 stalls=21 refill=2518 slow=0
+2026-12-28 20:47:15,041 CMD 1405 len=2
+2026-12-28 20:47:16,016 LAT us out_gap=31142 credit_gap=31305 in_wait=361 stalls=6 refill=3383 slow=0
+2026-12-28 20:47:17,542 CMD 1405 len=2
+2026-12-28 20:47:18,019 LAT us out_gap=27518 credit_gap=27495 in_wait=299 stalls=8 refill=2568 slow=0
+2026-12-28 20:47:20,026 LAT us out_gap=38898 credit_gap=38674 in_wait=1044 stalls=21 refill=3796 slow=0
+2026-12-28 20:47:20,043 CMD 1405 len=2
+2026-12-28 20:47:22,027 LAT us out_gap=26315 credit_gap=25871 in_wait=153 stalls=7 refill=2916 slow=0
+2026-12-28 20:47:22,544 CMD 1405 len=2
+2026-12-28 20:47:24,025 LAT us out_gap=28116 credit_gap=27539 in_wait=1434 stalls=13 refill=3669 slow=0
+2026-12-28 20:47:25,042 CMD 1405 len=2
+2026-12-28 20:47:26,036 LAT us out_gap=37020 credit_gap=36859 in_wait=879 stalls=21 refill=1877 slow=0
+2026-12-28 20:47:27,543 CMD 1405 len=2
+2026-12-28 20:47:28,037 LAT us out_gap=27208 credit_gap=26532 in_wait=446 stalls=14 refill=2649 slow=0
+2026-12-28 20:47:30,037 LAT us out_gap=31190 credit_gap=31026 in_wait=213 stalls=9 refill=2002 slow=0
+2026-12-28 20:47:30,048 CMD 1405 len=2
+2026-12-28 20:47:32,037 LAT us out_gap=24679 credit_gap=24612 in_wait=35 stalls=9 refill=1764 slow=0
+2026-12-28 20:47:32,552 CMD 1405 len=2
+2026-12-28 20:47:34,036 LAT us out_gap=28517 credit_gap=26759 in_wait=2615 stalls=16 refill=19063 slow=2
+2026-12-28 20:47:35,054 CMD 1405 len=2
+2026-12-28 20:47:36,037 LAT us out_gap=23078 credit_gap=23123 in_wait=80 stalls=18 refill=2909 slow=0
+2026-12-28 20:47:37,555 CMD 1405 len=2
+2026-12-28 20:47:38,035 LAT us out_gap=26879 credit_gap=26047 in_wait=761 stalls=19 refill=2912 slow=0
+2026-12-28 20:47:40,035 LAT us out_gap=27629 credit_gap=27181 in_wait=436 stalls=21 refill=1530 slow=0
+2026-12-28 20:47:40,055 CMD 1405 len=2
+2026-12-28 20:47:42,036 LAT us out_gap=24156 credit_gap=22989 in_wait=251 stalls=13 refill=5761 slow=0
+2026-12-28 20:47:42,554 CMD 1405 len=2
+2026-12-28 20:47:44,037 LAT us out_gap=31554 credit_gap=30744 in_wait=1394 stalls=13 refill=2207 slow=0
+2026-12-28 20:47:45,056 CMD 1405 len=2
+2026-12-28 20:47:46,037 LAT us out_gap=27704 credit_gap=27191 in_wait=666 stalls=18 refill=13900 slow=1
+2026-12-28 20:47:47,556 CMD 1405 len=2
+2026-12-28 20:47:48,037 LAT us out_gap=27333 credit_gap=27254 in_wait=589 stalls=15 refill=3106 slow=0
+2026-12-28 20:47:50,036 LAT us out_gap=27647 credit_gap=27265 in_wait=651 stalls=12 refill=2411 slow=0
+2026-12-28 20:47:50,057 CMD 1405 len=2
+2026-12-28 20:47:52,043 LAT us out_gap=38997 credit_gap=38839 in_wait=1139 stalls=16 refill=2378 slow=0
+2026-12-28 20:47:52,556 CMD 1405 len=2
+2026-12-28 20:47:54,042 LAT us out_gap=29546 credit_gap=29219 in_wait=1328 stalls=14 refill=2532 slow=0
+2026-12-28 20:47:55,057 CMD 1405 len=2
+2026-12-28 20:47:56,042 LAT us out_gap=27252 credit_gap=27137 in_wait=546 stalls=12 refill=2672 slow=0
+2026-12-28 20:47:57,556 CMD 1405 len=2
+2026-12-28 20:47:58,042 LAT us out_gap=28083 credit_gap=28729 in_wait=305 stalls=21 refill=998 slow=0
+2026-12-28 20:48:00,043 LAT us out_gap=26781 credit_gap=26714 in_wait=264 stalls=31 refill=1201 slow=0
+2026-12-28 20:48:00,057 CMD 1405 len=2
+2026-12-28 20:48:02,043 LAT us out_gap=23415 credit_gap=23998 in_wait=43 stalls=13 refill=1083 slow=0
+2026-12-28 20:48:02,567 CMD 1405 len=2
+2026-12-28 20:48:04,042 LAT us out_gap=35685 credit_gap=26929 in_wait=438 stalls=17 refill=26461 slow=2
+2026-12-28 20:48:05,068 CMD 1405 len=2
+2026-12-28 20:48:06,043 LAT us out_gap=29680 credit_gap=28600 in_wait=951 stalls=10 refill=3909 slow=0
+2026-12-28 20:48:07,568 CMD 1405 len=2
+2026-12-28 20:48:08,043 LAT us out_gap=30022 credit_gap=28979 in_wait=1216 stalls=10 refill=4402 slow=0
+2026-12-28 20:48:10,043 LAT us out_gap=24474 credit_gap=24223 in_wait=195 stalls=14 refill=3150 slow=0
+2026-12-28 20:48:10,068 CMD 1405 len=2
+2026-12-28 20:48:12,046 LAT us out_gap=25972 credit_gap=25263 in_wait=599 stalls=20 refill=3141 slow=0
+2026-12-28 20:48:12,567 CMD 1405 len=2
+2026-12-28 20:48:14,042 LAT us out_gap=33313 credit_gap=33071 in_wait=702 stalls=24 refill=1275 slow=0
+2026-12-28 20:48:15,067 CMD 1405 len=2
+2026-12-28 20:48:16,043 LAT us out_gap=27904 credit_gap=27149 in_wait=623 stalls=9 refill=2380 slow=0
+2026-12-28 20:48:17,568 CMD 1405 len=2
+2026-12-28 20:48:18,042 LAT us out_gap=29823 credit_gap=28721 in_wait=1076 stalls=13 refill=4330 slow=0
+2026-12-28 20:48:20,044 LAT us out_gap=25162 credit_gap=24625 in_wait=599 stalls=13 refill=3520 slow=0
+2026-12-28 20:48:20,066 CMD 1405 len=2
+2026-12-28 20:48:22,042 LAT us out_gap=28217 credit_gap=29517 in_wait=2116 stalls=15 refill=2995 slow=0
+2026-12-28 20:48:22,567 CMD 1405 len=2
+2026-12-28 20:48:24,047 LAT us out_gap=27287 credit_gap=27367 in_wait=1372 stalls=21 refill=3595 slow=0
+2026-12-28 20:48:25,068 CMD 1405 len=2
+2026-12-28 20:48:26,043 LAT us out_gap=31666 credit_gap=28175 in_wait=953 stalls=15 refill=21444 slow=1
+2026-12-28 20:48:27,566 CMD 1405 len=2
+2026-12-28 20:48:28,043 LAT us out_gap=26187 credit_gap=25957 in_wait=675 stalls=11 refill=2632 slow=0
+2026-12-28 20:48:30,042 LAT us out_gap=29671 credit_gap=29352 in_wait=381 stalls=10 refill=1723 slow=0
+2026-12-28 20:48:30,066 CMD 1405 len=2
+2026-12-28 20:48:32,042 LAT us out_gap=22231 credit_gap=22248 in_wait=51 stalls=10 refill=990 slow=0
+2026-12-28 20:48:32,575 CMD 1405 len=2
+2026-12-28 20:48:34,043 LAT us out_gap=23960 credit_gap=22937 in_wait=116 stalls=6 refill=14354 slow=1
+2026-12-28 20:48:35,076 CMD 1405 len=2
+2026-12-28 20:48:36,042 LAT us out_gap=28293 credit_gap=28236 in_wait=442 stalls=11 refill=1689 slow=0
+2026-12-28 20:48:37,577 CMD 1405 len=2
+2026-12-28 20:48:38,045 LAT us out_gap=30833 credit_gap=26606 in_wait=1032 stalls=16 refill=23212 slow=1
+2026-12-28 20:48:40,043 LAT us out_gap=22606 credit_gap=22643 in_wait=60 stalls=12 refill=2526 slow=0
+2026-12-28 20:48:40,076 CMD 1405 len=2
+2026-12-28 20:48:42,043 LAT us out_gap=21247 credit_gap=21222 in_wait=100 stalls=12 refill=1523 slow=0
+2026-12-28 20:48:42,577 CMD 1405 len=2
+2026-12-28 20:48:44,043 LAT us out_gap=28417 credit_gap=27904 in_wait=502 stalls=14 refill=2433 slow=0
+2026-12-28 20:48:45,078 CMD 1405 len=2
+2026-12-28 20:48:46,043 LAT us out_gap=19681 credit_gap=19194 in_wait=647 stalls=22 refill=2823 slow=0
+2026-12-28 20:48:47,577 CMD 1405 len=2
+2026-12-28 20:48:48,043 LAT us out_gap=29213 credit_gap=28952 in_wait=733 stalls=11 refill=14679 slow=1
+2026-12-28 20:48:50,042 LAT us out_gap=29240 credit_gap=28948 in_wait=1440 stalls=10 refill=2663 slow=0
+2026-12-28 20:48:50,077 CMD 1405 len=2
+2026-12-28 20:48:52,043 LAT us out_gap=27058 credit_gap=27135 in_wait=120 stalls=8 refill=1972 slow=0
+2026-12-28 20:48:52,578 CMD 1405 len=2
+2026-12-28 20:48:54,044 LAT us out_gap=27813 credit_gap=27509 in_wait=492 stalls=6 refill=2412 slow=0
+2026-12-28 20:48:55,078 CMD 1405 len=2
+2026-12-28 20:48:56,051 LAT us out_gap=30021 credit_gap=29570 in_wait=1424 stalls=10 refill=3039 slow=0
+2026-12-28 20:48:57,578 CMD 1405 len=2
+2026-12-28 20:48:58,043 LAT us out_gap=34624 credit_gap=27768 in_wait=1318 stalls=6 refill=22063 slow=1
+2026-12-28 20:49:00,042 LAT us out_gap=28590 credit_gap=28673 in_wait=63 stalls=2 refill=2410 slow=0
+2026-12-28 20:49:00,077 CMD 1405 len=2
+2026-12-28 20:49:02,042 LAT us out_gap=13938 credit_gap=13904 in_wait=24 stalls=0 refill=844 slow=0
+2026-12-28 20:49:02,586 CMD 1405 len=2
+2026-12-28 20:49:04,043 LAT us out_gap=27314 credit_gap=27224 in_wait=215 stalls=11 refill=8086 slow=0

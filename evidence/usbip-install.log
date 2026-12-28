@@ -1,0 +1,246 @@
+﻿2026-12-28 19:20:31.388   Log opened. (Time zone: UTC+08:00)
+2026-12-28 19:20:31.388   Setup version: Inno Setup version 7.1.0 (32-bit)
+2026-12-28 19:20:31.388   Original Setup EXE: .\USBip-0.9.8.1-x64.exe
+2026-12-28 19:20:31.388   Setup command line: /SL5="$2A707F2,24784926,890880,.\USBip-0.9.8.1-x64.exe" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /RESTARTEXITCODE=3010 /LOG=".\evidence\usbip-install.log"
+2026-12-28 19:20:31.388   Windows version: 10.0.26300
+2026-12-28 19:20:31.388   Windows architecture: x64 (64-bit)
+2026-12-28 19:20:31.388   Machine types supported by system: x86 x64
+2026-12-28 19:20:31.388   User privileges: Administrative
+2026-12-28 19:20:31.440   Administrative install mode: Yes
+2026-12-28 19:20:31.440   Install mode root key: HKEY_LOCAL_MACHINE
+2026-12-28 19:20:31.440   64-bit install mode: Yes
+2026-12-28 19:20:31.440   RedirectionGuard status for current process: Enabled in enforcing mode
+2026-12-28 19:20:31.443   Created protected temporary directory: %USERPROFILE%\AppData\Local\Temp\is-EYW7OR8B5E.tmp
+2026-12-28 19:20:31.456   -- DLL function import --
+2026-12-28 19:20:31.456   Function and DLL name: NtQuerySystemInformation@ntdll.dll
+2026-12-28 19:20:31.456   Importing the DLL function. Dest DLL name: ntdll.dll
+2026-12-28 19:20:31.456   Successfully imported the DLL function. Delay loaded? No
+2026-12-28 19:20:31.895   Found 6 files to register with RestartManager.
+2026-12-28 19:20:31.895   Calling RestartManager's RmGetList.
+2026-12-28 19:20:31.905   RmGetList finished successfully.
+2026-12-28 19:20:31.905   RestartManager found no applications using one of our files.
+2026-12-28 19:20:31.907   Starting the installation process.
+2026-12-28 19:20:31.910   Creating directory: \\?\C:\Program Files\USBip
+2026-12-28 19:20:31.911   Directory for uninstall files: C:\Program Files\USBip
+2026-12-28 19:20:31.911   Creating new uninstall log: C:\Program Files\USBip\unins000.dat
+2026-12-28 19:20:31.938   -- File entry --
+2026-12-28 19:20:31.938   Dest filename: C:\Program Files\USBip\unins000.exe
+2026-12-28 19:20:31.938   Non-default bitness: 32-bit
+2026-12-28 19:20:31.957   Time stamp of our file: 2026-12-28T11:20:30.476Z
+2026-12-28 19:20:31.957   Installing the file.
+2026-12-28 19:20:31.974   Successfully installed the file.
+2026-12-28 19:20:31.974   -- File entry --
+2026-12-28 19:20:31.974   Dest filename: \\?\C:\Program Files\USBip\Readme.md
+2026-12-28 19:20:31.974   Time stamp of our file: 2026-09-26T12:38:44.000Z
+2026-12-28 19:20:31.974   Installing the file.
+2026-12-28 19:20:31.978   Successfully installed the file.
+2026-12-28 19:20:31.978   -- File entry --
+2026-12-28 19:20:31.978   Dest filename: \\?\C:\Program Files\USBip\usbip.exe
+2026-12-28 19:20:31.978   Time stamp of our file: 2026-09-26T14:23:42.000Z
+2026-12-28 19:20:31.978   Installing the file.
+2026-12-28 19:20:32.054   Successfully installed the file.
+2026-12-28 19:20:32.054   -- File entry --
+2026-12-28 19:20:32.054   Dest filename: \\?\C:\Program Files\USBip\devnode.exe
+2026-12-28 19:20:32.054   Time stamp of our file: 2026-09-26T14:23:44.000Z
+2026-12-28 19:20:32.054   Installing the file.
+2026-12-28 19:20:32.085   Successfully installed the file.
+2026-12-28 19:20:32.085   -- File entry --
+2026-12-28 19:20:32.085   Dest filename: \\?\C:\Program Files\USBip\libusbip.dll
+2026-12-28 19:20:32.085   Time stamp of our file: 2026-09-26T13:01:14.000Z
+2026-12-28 19:20:32.085   Installing the file.
+2026-12-28 19:20:32.109   Successfully installed the file.
+2026-12-28 19:20:32.109   -- File entry --
+2026-12-28 19:20:32.109   Dest filename: \\?\C:\Program Files\USBip\resources.dll
+2026-12-28 19:20:32.109   Time stamp of our file: 2026-09-26T13:00:44.000Z
+2026-12-28 19:20:32.109   Installing the file.
+2026-12-28 19:20:32.109   Successfully installed the file.
+2026-12-28 19:20:32.111   -- File entry --
+2026-12-28 19:20:32.111   Dest filename: \\?\C:\Program Files\USBip\include\usbip\dllspec.h
+2026-12-28 19:20:32.111   Time stamp of our file: 2026-09-26T12:38:44.000Z
+2026-12-28 19:20:32.111   Installing the file.
+2026-12-28 19:20:32.111   Creating directory: \\?\C:\Program Files\USBip\include
+2026-12-28 19:20:32.111   Creating directory: \\?\C:\Program Files\USBip\include\usbip
+2026-12-28 19:20:32.115   Successfully installed the file.
+2026-12-28 19:20:32.115   -- File entry --
+2026-12-28 19:20:32.115   Dest filename: \\?\C:\Program Files\USBip\include\usbip\format_message.h
+2026-12-28 19:20:32.116   Time stamp of our file: 2026-09-26T12:38:44.000Z
+2026-12-28 19:20:32.116   Installing the file.
+2026-12-28 19:20:32.117   Successfully installed the file.
+2026-12-28 19:20:32.117   -- File entry --
+2026-12-28 19:20:32.117   Dest filename: \\?\C:\Program Files\USBip\include\usbip\generic_handle.h
+2026-12-28 19:20:32.117   Time stamp of our file: 2026-09-26T12:38:44.000Z
+2026-12-28 19:20:32.117   Installing the file.
+2026-12-28 19:20:32.120   Successfully installed the file.
+2026-12-28 19:20:32.120   -- File entry --
+2026-12-28 19:20:32.120   Dest filename: \\?\C:\Program Files\USBip\include\usbip\generic_handle_ex.h
+2026-12-28 19:20:32.120   Time stamp of our file: 2026-09-26T12:38:44.000Z
+2026-12-28 19:20:32.120   Installing the file.
+2026-12-28 19:20:32.122   Successfully installed the file.
+2026-12-28 19:20:32.122   -- File entry --
+2026-12-28 19:20:32.122   Dest filename: \\?\C:\Program Files\USBip\include\usbip\output.h
+2026-12-28 19:20:32.123   Time stamp of our file: 2026-09-26T12:38:44.000Z
+2026-12-28 19:20:32.123   Installing the file.
+2026-12-28 19:20:32.124   Successfully installed the file.
+2026-12-28 19:20:32.124   -- File entry --
+2026-12-28 19:20:32.124   Dest filename: \\?\C:\Program Files\USBip\include\usbip\persistent.h
+2026-12-28 19:20:32.124   Time stamp of our file: 2026-09-26T12:38:44.000Z
+2026-12-28 19:20:32.124   Installing the file.
+2026-12-28 19:20:32.127   Successfully installed the file.
+2026-12-28 19:20:32.127   -- File entry --
+2026-12-28 19:20:32.127   Dest filename: \\?\C:\Program Files\USBip\include\usbip\remote.h
+2026-12-28 19:20:32.127   Time stamp of our file: 2026-09-26T12:38:44.000Z
+2026-12-28 19:20:32.127   Installing the file.
+2026-12-28 19:20:32.130   Successfully installed the file.
+2026-12-28 19:20:32.130   -- File entry --
+2026-12-28 19:20:32.130   Dest filename: \\?\C:\Program Files\USBip\include\usbip\vhci.h
+2026-12-28 19:20:32.130   Time stamp of our file: 2026-09-26T12:38:44.000Z
+2026-12-28 19:20:32.130   Installing the file.
+2026-12-28 19:20:32.132   Successfully installed the file.
+2026-12-28 19:20:32.132   -- File entry --
+2026-12-28 19:20:32.132   Dest filename: \\?\C:\Program Files\USBip\include\usbip\win_handle.h
+2026-12-28 19:20:32.132   Time stamp of our file: 2026-09-26T12:38:44.000Z
+2026-12-28 19:20:32.132   Installing the file.
+2026-12-28 19:20:32.134   Successfully installed the file.
+2026-12-28 19:20:32.134   -- File entry --
+2026-12-28 19:20:32.135   Dest filename: \\?\C:\Program Files\USBip\include\usbip\win_socket.h
+2026-12-28 19:20:32.135   Time stamp of our file: 2026-09-26T12:38:44.000Z
+2026-12-28 19:20:32.135   Installing the file.
+2026-12-28 19:20:32.135   Successfully installed the file.
+2026-12-28 19:20:32.137   -- File entry --
+2026-12-28 19:20:32.137   Dest filename: \\?\C:\Program Files\USBip\include\usbip\messages.h
+2026-12-28 19:20:32.137   Time stamp of our file: 2026-09-26T13:00:44.000Z
+2026-12-28 19:20:32.137   Installing the file.
+2026-12-28 19:20:32.138   Successfully installed the file.
+2026-12-28 19:20:32.138   -- File entry --
+2026-12-28 19:20:32.140   Dest filename: \\?\C:\Program Files\USBip\lib\libusbip.lib
+2026-12-28 19:20:32.140   Time stamp of our file: 2026-09-26T13:01:12.000Z
+2026-12-28 19:20:32.140   Installing the file.
+2026-12-28 19:20:32.140   Creating directory: \\?\C:\Program Files\USBip\lib
+2026-12-28 19:20:32.143   Successfully installed the file.
+2026-12-28 19:20:32.143   -- File entry --
+2026-12-28 19:20:32.143   Dest filename: \\?\C:\Program Files\USBip\devnode.pdb
+2026-12-28 19:20:32.143   Time stamp of our file: 2026-09-26T13:01:32.000Z
+2026-12-28 19:20:32.143   Installing the file.
+2026-12-28 19:20:32.328   Successfully installed the file.
+2026-12-28 19:20:32.328   -- File entry --
+2026-12-28 19:20:32.328   Dest filename: \\?\C:\Program Files\USBip\libdrv.pdb
+2026-12-28 19:20:32.328   Time stamp of our file: 2026-09-26T13:00:46.000Z
+2026-12-28 19:20:32.328   Installing the file.
+2026-12-28 19:20:32.346   Successfully installed the file.
+2026-12-28 19:20:32.346   -- File entry --
+2026-12-28 19:20:32.346   Dest filename: \\?\C:\Program Files\USBip\resources.pdb
+2026-12-28 19:20:32.348   Time stamp of our file: 2026-09-26T13:00:44.000Z
+2026-12-28 19:20:32.348   Installing the file.
+2026-12-28 19:20:32.360   Successfully installed the file.
+2026-12-28 19:20:32.360   -- File entry --
+2026-12-28 19:20:32.360   Dest filename: \\?\C:\Program Files\USBip\usbip.pdb
+2026-12-28 19:20:32.360   Time stamp of our file: 2026-09-26T13:01:30.000Z
+2026-12-28 19:20:32.360   Installing the file.
+2026-12-28 19:20:32.541   Successfully installed the file.
+2026-12-28 19:20:32.541   -- File entry --
+2026-12-28 19:20:32.541   Dest filename: \\?\C:\Program Files\USBip\usbip2_filter.pdb
+2026-12-28 19:20:32.542   Time stamp of our file: 2026-09-26T13:00:50.000Z
+2026-12-28 19:20:32.542   Installing the file.
+2026-12-28 19:20:32.569   Successfully installed the file.
+2026-12-28 19:20:32.569   -- File entry --
+2026-12-28 19:20:32.569   Dest filename: \\?\C:\Program Files\USBip\usbip2_ude.pdb
+2026-12-28 19:20:32.569   Time stamp of our file: 2026-09-26T13:00:56.000Z
+2026-12-28 19:20:32.569   Installing the file.
+2026-12-28 19:20:32.631   Successfully installed the file.
+2026-12-28 19:20:32.631   -- File entry --
+2026-12-28 19:20:32.631   Dest filename: \\?\C:\Program Files\USBip\libusbip.pdb
+2026-12-28 19:20:32.631   Time stamp of our file: 2026-09-26T13:01:14.000Z
+2026-12-28 19:20:32.631   Installing the file.
+2026-12-28 19:20:32.757   Successfully installed the file.
+2026-12-28 19:20:32.757   -- File entry --
+2026-12-28 19:20:32.758   Dest filename: \\?\C:\Program Files\USBip\wusbip.exe
+2026-12-28 19:20:32.758   Time stamp of our file: 2026-09-26T14:23:48.000Z
+2026-12-28 19:20:32.758   Installing the file.
+2026-12-28 19:20:33.076   Successfully installed the file.
+2026-12-28 19:20:33.076   -- File entry --
+2026-12-28 19:20:33.079   Dest filename: \\?\%USERPROFILE%\AppData\Local\Temp\is-EYW7OR8B5E.tmp\vc_redist.x64.exe
+2026-12-28 19:20:33.089   Time stamp of our file: 2026-07-02T21:36:18.000Z
+2026-12-28 19:20:33.089   Installing the file.
+2026-12-28 19:20:33.396   Successfully installed the file.
+2026-12-28 19:20:33.396   -- File entry --
+2026-12-28 19:20:33.396   Dest filename: \\?\%USERPROFILE%\AppData\Local\Temp\is-EYW7OR8B5E.tmp\usbip2_filter.cat
+2026-12-28 19:20:33.396   Time stamp of our file: 2026-09-26T14:17:30.000Z
+2026-12-28 19:20:33.397   Installing the file.
+2026-12-28 19:20:33.409   Successfully installed the file.
+2026-12-28 19:20:33.409   -- File entry --
+2026-12-28 19:20:33.410   Dest filename: \\?\%USERPROFILE%\AppData\Local\Temp\is-EYW7OR8B5E.tmp\usbip2_filter.inf
+2026-12-28 19:20:33.411   Time stamp of our file: 2026-09-26T14:17:30.000Z
+2026-12-28 19:20:33.411   Installing the file.
+2026-12-28 19:20:33.411   Successfully installed the file.
+2026-12-28 19:20:33.411   -- File entry --
+2026-12-28 19:20:33.411   Dest filename: \\?\%USERPROFILE%\AppData\Local\Temp\is-EYW7OR8B5E.tmp\usbip2_filter.sys
+2026-12-28 19:20:33.411   Time stamp of our file: 2026-09-26T14:17:30.000Z
+2026-12-28 19:20:33.411   Installing the file.
+2026-12-28 19:20:33.417   Successfully installed the file.
+2026-12-28 19:20:33.417   -- File entry --
+2026-12-28 19:20:33.417   Dest filename: \\?\%USERPROFILE%\AppData\Local\Temp\is-EYW7OR8B5E.tmp\usbip2_ude.cat
+2026-12-28 19:20:33.417   Time stamp of our file: 2026-09-26T14:17:30.000Z
+2026-12-28 19:20:33.417   Installing the file.
+2026-12-28 19:20:33.420   Successfully installed the file.
+2026-12-28 19:20:33.420   -- File entry --
+2026-12-28 19:20:33.420   Dest filename: \\?\%USERPROFILE%\AppData\Local\Temp\is-EYW7OR8B5E.tmp\usbip2_ude.inf
+2026-12-28 19:20:33.420   Time stamp of our file: 2026-09-26T14:17:30.000Z
+2026-12-28 19:20:33.420   Installing the file.
+2026-12-28 19:20:33.420   Successfully installed the file.
+2026-12-28 19:20:33.424   -- File entry --
+2026-12-28 19:20:33.424   Dest filename: \\?\%USERPROFILE%\AppData\Local\Temp\is-EYW7OR8B5E.tmp\usbip2_ude.sys
+2026-12-28 19:20:33.425   Time stamp of our file: 2026-09-26T14:17:30.000Z
+2026-12-28 19:20:33.425   Installing the file.
+2026-12-28 19:20:33.434   Successfully installed the file.
+2026-12-28 19:20:33.434   -- Icon entry --
+2026-12-28 19:20:33.434   Dest filename: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\USBip\USBip.lnk
+2026-12-28 19:20:33.434   Creating directory: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\USBip
+2026-12-28 19:20:33.472   Creating the icon.
+2026-12-28 19:20:33.614   Successfully created the icon.
+2026-12-28 19:20:33.652   -- Icon entry --
+2026-12-28 19:20:33.652   Dest filename: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\USBip\Uninstall USBip.lnk
+2026-12-28 19:20:33.652   Creating the icon.
+2026-12-28 19:20:33.681   Successfully created the icon.
+2026-12-28 19:20:33.698   -- Icon entry --
+2026-12-28 19:20:33.698   Dest filename: C:\Users\Public\Desktop\USBip.lnk
+2026-12-28 19:20:33.699   Creating the icon.
+2026-12-28 19:20:33.809   Successfully created the icon.
+2026-12-28 19:20:33.898   Saving uninstall information.
+2026-12-28 19:20:33.898   Writing uninstaller messages: C:\Program Files\USBip\unins000.msg
+2026-12-28 19:20:33.898   Creating new uninstall key: HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Uninstall\{199505b0-b93d-4521-a8c7-897818e0205a}_is1
+2026-12-28 19:20:33.899   Writing uninstall key values.
+2026-12-28 19:20:33.946   Detected previous non administrative install? No
+2026-12-28 19:20:33.946   Detected previous administrative 32-bit install? No
+2026-12-28 19:20:34.384   Installation process succeeded.
+2026-12-28 19:20:34.391   -- Run entry --
+2026-12-28 19:20:34.391   Run as: Current user
+2026-12-28 19:20:34.391   Type: Exec
+2026-12-28 19:20:34.391   Filename: %USERPROFILE%\AppData\Local\Temp\is-EYW7OR8B5E.tmp\vc_redist.x64.exe
+2026-12-28 19:20:34.391   Parameters: /quiet /norestart
+2026-12-28 19:20:37.435   Process exit code: 1638
+2026-12-28 19:20:37.435   -- Run entry --
+2026-12-28 19:20:37.435   Run as: Current user
+2026-12-28 19:20:37.435   Type: Exec
+2026-12-28 19:20:37.435   Filename: C:\WINDOWS\system32\pnputil.exe
+2026-12-28 19:20:37.435   Parameters: /add-driver "%USERPROFILE%\AppData\Local\Temp\is-EYW7OR8B5E.tmp\usbip2_filter.inf" /install
+2026-12-28 19:20:37.653   Output:
+2026-12-28 19:20:37.653   Microsoft PnP ����
+2026-12-28 19:20:37.653   
+2026-12-28 19:20:37.653   ����������������:  usbip2_filter.inf
+2026-12-28 19:20:38.429   �ѳɹ������������������
+2026-12-28 19:20:38.429   ��������:         oem42.inf
+2026-12-28 19:22:07.609   ��Ҫ�������ϵͳ������ɰ�װ����!
+2026-12-28 19:22:08.229   ����������Ѱ�װ���豸��: USB\ROOT_HUB30\5&18b70aa4&0&0
+2026-12-28 19:22:08.229   
+2026-12-28 19:22:08.229   �������������:  1
+2026-12-28 19:22:08.229   ����������������:  1
+2026-12-28 19:22:08.229   ��Ҫ�������ϵͳ������ɰ�װ����!
+2026-12-28 19:22:08.233   Process exit code: 3010
+2026-12-28 19:22:08.233   -- Run entry --
+2026-12-28 19:22:08.233   Run as: Current user
+2026-12-28 19:22:08.233   Type: Exec
+2026-12-28 19:22:08.233   Filename: C:\Program Files\USBip\devnode.exe
+2026-12-28 19:22:08.233   Parameters: install "%USERPROFILE%\AppData\Local\Temp\is-EYW7OR8B5E.tmp\usbip2_ude.inf" ROOT\USBIP_WIN2\UDE
+2026-12-28 19:22:10.838   Process exit code: 0
+2026-12-28 19:22:10.847   Registering detach task: USBip Detach All On Reboot Or Shutdown
+2026-12-28 19:22:10.910   Detach task registered successfully
