@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "command": "assign",
+  "instance_id": "USB\\VID_303A&PID_F0C3\\C3AIR020000000005",
+  "previous": {
+    "inf_name": "winusb.inf",
+    "inf_section": "WINUSB.NT",
+    "version": "10.0.26100.10248",
+    "service": "WINUSB",
+    "provider": "Microsoft",
+    "description": "WinUsb Device",
+    "class_guid": "{88BAE032-5A81-49F0-BC3D-A4FF138216D6}"
+  },
+  "already_winusb": true,
+  "class_changed": false,
+  "reboot_required": false,
+  "timed_out": false,
+  "repair_steps": [],
+  "state": {
+    "instance_id": "USB\\VID_303A&PID_F0C3\\C3AIR020000000005",
+    "present": true,
+    "kind": "winusb",
+    "driver": {
+      "service": "WINUSB",
+      "inf_name": "winusb.inf",
+      "inf_section": "WINUSB.NT",
+      "version": "10.0.26100.10248",
+      "provider": "Microsoft",
+      "description": "WinUsb Device",
+      "class_name": "USBDevice",
+      "class_guid": "{88BAE032-5A81-49F0-BC3D-A4FF138216D6}"
+    },
+    "problem_code": null,
+    "interface_guids": [],
+    "bluecaster_interface": false,
+    "status": {
+      "started": true,
+      "driver_loaded": true,
+      "need_restart": false,
+      "disabled": false,
+      "problem_code": null,
+      "problem_status": null
+    }
+  },
+  "disconnected": [],
+  "exit_code": 0
+}

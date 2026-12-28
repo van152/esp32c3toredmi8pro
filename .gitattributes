@@ -1,3 +1,11 @@
 * text=auto eol=lf
 *.bin binary
 *.log -text
+*.elf binary
+*.cmd text eol=crlf
+*.lnk binary
+*.exe binary
+# Captured lines (and the space on empty patch context lines) are byte-exact.
+/evidence/2026-12-29/*.patch -text whitespace=-blank-at-eol
+/evidence/2026-12-29/*.log whitespace=cr-at-eol,-blank-at-eol
+/evidence/windows/*.log whitespace=cr-at-eol,-blank-at-eol

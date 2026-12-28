@@ -1,24 +1,27 @@
-# HANDOFF — 交给 astra 继续修复（2026-12-29 01:30）
+# C3Air · ESP32-C3 双耳 LE Audio 归档（2026-12-29）
 
-## 现状
-- Ubuntu repo HEAD `ad91f9b`；板内固件 289376 B（含 NSE=3 放宽：SDU≤104 时 nse=3/span=1500）。
-- GUI 正常流 OK：`48_6_2`（155 B, 124 kbps/耳）→ NSE=2；桌面 10 cm 0.1–2% 丢帧，0 late，0 裁剪；连续 36 min 稳定过。
-- **戴上耳机：不再断链**（`d5eac11` 15 s 恢复窗口生效），但丢帧 12–17%，还有 1.8–2.3 s 全静默段 → 卡。
+**阶段结果：已用 BlueCaster 在 REDMI Buds 8 Pro 上实现双耳 LC3 收听。** 这是能播放的实验版本，不是佩戴场景下稳定的成品。保留这次实测版本，暂停 C3 调参。历史记录中“当前在板”仅指各次实验当时的状态。
 
-## 要解决（按优先级）
-1. **崩溃：CIS 子事件总占用 ≥9000 µs 就崩**（bridge 见 `unexpected H4 type 45` = ESP 报错打印 E 开头，板子重启）
-   - 崩：NSE=2 sub=2300（total 9200）；NSE=3 sub=1500（total 9000）
-   - 正常：NSE=2 sub=2000（8000）；旧 2M NSE=3 sub=1325（7950）
-   - 先改 `bridge_h4_tcp.py`：遇到未知 H4 type 时把后续原始字节/文本 dump 出来（抓 panic），再修根因。
-2. **NSE=3 降戴耳丢帧**：修好崩溃后用 CLI 验证 `48_2_2`（100 B / 80 kbps/耳 → NSE=3 sub=1500）：
-   `bluecaster-core.exe --cli --le-audio -d 02:00:00:00:00:01 --le-device 02:00:00:00:00:02 --le-preset 48_2_2 --duration 90`
-   （PowerShell 传参，`-u` 的 instance 含 `&` 别走 cmd）。预期残丢 12–17% → ~1–2%。
-3. **本地 CIS 超时断链没通知耳机**：`iso_service` 超时 → `hci_lost(i,3|8)` → `stop()`，没发 `LL_CIS_TERMINATE_IND`（`radio.c` 的 TERM 机制只挂在 0x0406 路径）；断链后耳机 ASE 卡 Streaming（BlueCaster 刷 `ASE 1 still Streaming in Disable`、重连 `no answer in Config Codec`）。超时/断链时也尝试经 ACL 发 TERM，让耳机清 ASE。
-4. **attempt0 就有 10–15% 失败**（桌面上 −30 dBm 不该有）：sub=2000 vs duration=1672 只余 328 µs，查子事件窗口/时序余量、retry 对齐。
-5. `4389a7f`（CIS 期间拒绝 0x2042/0x200c 扫描 enable）可能挡住断链后 BlueCaster 的重新扫描，需验证或换更精准的修法。
+## 从这里接手
 
-## 环境
-- 源码/构建：`ssh c3air-host`，`~/esp_dev/project/a`。构建：`source ~/esp_dev/activate.sh; idf.py -B build-h4 -D SDKCONFIG=$PWD/sdkconfig.h4 -D SDKCONFIG_DEFAULTS=$PWD/sdkconfig.h4.defaults build`。
-- 烧录：停栈后 `esptool --chip esp32c3 -p /dev/ttyACM0 --after no-reset write-flash 0x10000 build-h4/C3Air.bin` → `--after hard-reset verify-flash ...`。
-- 起/停栈、日志：见 `PROGRESS.md` 末尾 01:05 / 01:25 两节（Windows `BlueCaster-USB.ps1 -Detach` 启动；core.log 在 `%APPDATA%\BlueCaster\logs\<date>\`；board 日志 `evidence/h4-bridge.log`）。
-- 回滚点：`dd6e4e1`（289328）之前稳定版；别动的失败项：FT=2、P20 长设、ISO_CREDITS=2、混合还 credit、sub2300+duration+250。
+- 当前源码基线：Ubuntu `65f97b9`。`main/h4.c` 处理 HCI，`main/iso.c` 处理 ISO 收发与重传，`main/radio.c` 负责控制器调度。`main/air.c` 是早期实验，不在当前 H4 构建目标内。
+- 已实测应用：[firmware/h4/C3Air.bin](firmware/h4/C3Air.bin)，**290048 B**，ESP32-C3-MINI rev 0.4、4 MB、[board-ota.csv](board-ota.csv) 的 app0（`0x10000`）。同目录含配套 ELF、bootloader、分区表和初始 OTA 数据；原板更新应用时不需要覆盖这些分区。不要把旧的 OTA1、RAM 镜像或本板镜像用于其他发射器。
+- 归档校验：在仓库根目录运行 `(cd firmware && sha256sum -c SHA256SUMS)`。历史对照与回退候选放在 [firmware/history/](firmware/history/)，不是批量烧录清单。`C3Air-d5eac11.bin` 为 289328 B 旧版；`pre-astra-da16cb7.bin` 可复现旧版重启；`old-layout/` 仅存旧板布局与选择信息。
+- Windows 启动：在 Windows 检出本仓库，双击 `启动 BlueCaster USB.cmd` 或运行 `pwsh -NoProfile -File .\BlueCaster-USB.ps1`。使用原有 `c3air-host`、直连网络、Python、签名 USB/IP 客户端和 BlueCaster 3.1.6；程序路径改变时传 `-Gui`。停挂用 `-Detach`。`启动BlueCaster-C3单耳.cmd` / `启动BlueCaster-C3双耳.cmd` 为旧的 H4 TCP 直连入口（`16_2_1`），不要与 USB/IP 同时占用串口。启动器中的目标地址、设备实例和蓝牙地址属于这套实验环境。
+- Ubuntu 服务：`bridge_h4_tcp.py` 独占 `/dev/ttyACM0`，H4 TCP 端口 9000；`usbip_h4.py` 提供 USB/IP，默认由 Windows 本机回环 3240 转发。仅在可信直连网络中使用。依赖的 ESP-IDF、BlueCaster 及运行时配对资料不属于源码。
+
+## 重新构建（不烧录）
+
+```bash
+cd ~/esp_dev/project/a
+source ~/esp_dev/activate.sh
+idf.py -B build-h4 -D SDKCONFIG="$PWD/sdkconfig.h4" -D SDKCONFIG_DEFAULTS="$PWD/sdkconfig.h4.defaults" build
+```
+
+使用 ESP-IDF v6.1.1。构建生成物在 `build-h4/`，不会更新 `firmware/h4/` 中封存的实测文件。`build-h4-diag/` 最后一次用于故障注入，勿当作正式固件。
+
+## 证据和历史
+
+- [PROGRESS.md](PROGRESS.md) 末节给出最后一轮测试和故障时间线。[evidence/2026-12-29/](evidence/2026-12-29/) 保存 Ubuntu 桥日志、Windows 回环日志、BlueCaster 的 C3 状态/健康摘录、诊断配置和 `da16cb7 → 65f97b9` 源码补丁（已包含，勿重复应用）。`diag.config` 是诊断输入，`sdkconfig.diag` 是 IDF 展开后的配置。
+- [evidence/windows/](evidence/windows/) 保存旧 Windows 工程独有的 USB 安装、绑定及扫描记录。原来的 `evidence/h4-bridge.log`、`evidence/usbip-h4.log` 和 `evidence/local-usb.log` 仍供运行时追加，不再作为实时文件提交。快照含设备标识，公开前请脱敏。
+- Ubuntu 为主线；Windows `.` 的 8 次提交以 `3ba63f0` 为末端并入历史。用 `git log 3ba63f0 --oneline` 查看，或 `git archive -o windows-3ba63f0.zip 3ba63f0` 取回原版（含固定路径快捷方式和 USBip 安装包）。旧源码没有覆盖现行固件，原 Windows 工作目录未删除。

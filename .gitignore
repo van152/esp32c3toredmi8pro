@@ -6,3 +6,14 @@ build-*/
 *.o
 __pycache__/
 *.pyc
+
+# Only curated images under firmware/ are part of the archive.
+!/firmware/h4/*.bin
+!/firmware/h4/C3Air.elf
+!/firmware/history/*.bin
+!/firmware/history/old-layout/*.bin
+
+# Services append here. Committed snapshots live in evidence/2026-12-29/.
+/evidence/h4-bridge.log
+/evidence/usbip-h4.log
+/evidence/local-usb.log

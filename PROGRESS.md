@@ -471,3 +471,12 @@ d5eac11 build 289328 B verified at 0x10000 on 02:00:00:00:00:04. Both Streaming 
 - BlueCaster **CLI 模式可用**（无 GUI）：`bluecaster-core.exe --cli --le-audio -d 02:00:00:00:00:01 --le-device 02:00:00:00:00:02 --le-preset <name> --duration <s>`；注意 `-u` 的 USB instance 带 `&` 必须用 PowerShell 传参。实测：`48_4_2` = 120 octets (96 kbps/ch)、`48_2_2` = 100 octets (80 kbps/ch)，两者在当前 1M NSE=2 固件上都能跑（0.2% 丢帧、0 late）。
 - 试验 h4.c：SDU≤104 时强制 NSE=3、span=1500 → PLAN 显示 `nse=3 sub_us=1500` 成功；但流起来 ~1 s 后板子再次崩溃（`session ended: unexpected H4 type 45`，同 sub=2300 那次；板子重启、earbuds ASE 卡 Streaming → CLI 无法重起）。规律：**total = sum(nse×sub) 达到 9000/9200 µs 就崩（8000 正常）**，疑似 ET/调度内部约束或断言，需抓 panic 文本（改 bridge 在未知 H4 type 时把原始字节打出来）。
 - 当前状态：已重启 GUI（默认 48_6_2=155 B → NSE=2，行为同 289328），01:22:32 起流正常（100 SDUs/s、0 late）；板内固件 289376（含 NSE=3 放宽，对 sdu>104 不生效）。
+
+### 2026-12-29 归档 — 双耳已能收听，保留 65f97b9；佩戴稳定性未解决
+
+- Ubuntu 代码 `65f97b9`，实测 C3-MINI 应用 `firmware/h4/C3Air.bin`（290048 B，SHA-256 `1f95cde19c807011753ceb8d26928c11b09ccb258b954d6f52d518f3da03a8e5`），已在此前测试中写入 app0 `0x10000` 并回读一致。本次整理不重新烧写、不改变发射功率、预设或 credit。
+- 01:29 原版双耳 NSE=3 复现复位。01:34 诊断版报 CPU0 中断看门狗，Rev3 ROM 地址落在 `r_assert_param`。修正无效相位参与评分、末次重发撞 ACL 时让行、ET 时长单位；复测同为 9000 µs 不再立即重启。01:37 故障注入中，0041 的接收时间戳冻结 1500 个事件后，本地 TERM 得到 0x22 确认，主机收到 0x08，随后两耳重新 Streaming。正式版无故障注入。单耳仍播放时并发扫描限制仍在。
+- 01:44:18–01:45:49，WinUSB / `48_2_2`（100 B，80 kbps/耳，1M，NSE=3，1500 µs）90 s，位置未确认。主机每耳 9025 个 SDU，9 个窗口均 0 late、0 underrun，收尾另有 1 次 underrun。板端 0040：9025 = 72 排队丢弃 + 8953 发出，其中 12 未确认；0041：9025 = 96 + 8929，其中 47 未确认。ACK 不等于听感，不能外推为佩戴达标。
+- 01:47:12 GUI 恢复 `48_6_2`（155 B，124 kbps/耳，NSE=2）。约 01:51:53–01:52:33 板端每耳 4000 个事件，分别 748/756 次无音频包，已发 3252/3244 个仅 2/33 个未确认。Windows 回环 OUT 间隔峰值约 309 ms。这一段主要问题在供包不连续，不能把队列丢弃和空包简单相加。
+- 01:53:27 再跑 100 B / NSE=3，0041 的有效 CIS 接收停在 3056，01:54:12 事件 4556 触发 15 s 超时。01:54:03–09 仍发出 584 个 SDU，无一确认，父 ACL 仍有活动；01:54:13 TERM 得到确认。后续多次建立失败（0x3e）。这次长静默与上一段缺包不同，瓶颈在 CIS 无线收发或同步，未证实具体硬件原因。到此保留实验成果，不继续调参。
+- 对照路径：`evidence/2026-12-29/` 下 `h4-bridge.log`（Ubuntu）、`usb-latency.log` / `usb-latency-b.log`（Windows 回环）、`core-le-extract.log`（GUI 相关行）。两机时钟约差 0.6 s。`firmware/history/` 里 Windows 原 `build-h4/C3Air.bin` 和 `C3Air-OTA1.bin` 按实际大小区分为 `C3Air-H4-287392.bin` 与 `C3Air-OTA1-288848.bin`。

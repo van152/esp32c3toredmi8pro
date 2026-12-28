@@ -1,0 +1,450 @@
+diff --git a/bridge_h4_tcp.py b/bridge_h4_tcp.py
+index cf62ddf..8a1bd2e 100644
+--- a/bridge_h4_tcp.py
++++ b/bridge_h4_tcp.py
+@@ -3,6 +3,7 @@
+ import argparse
+ import collections
+ import logging
++import re
+ import select
+ import socket
+ import struct
+@@ -33,6 +34,35 @@ def frames(buf, types):
+         yield packet
+ 
+ 
++def capture_fault(port, buf):
++    # Only the controller->host stream can contain ROM diagnostics. Stop at
++    # the first binary byte; never dump HCI frames, general registers or stack data.
++    raw = bytearray(buf[:4096])
++    end = time.monotonic() + 0.6
++    try:
++        while len(raw) < 4096:
++            left = end - time.monotonic()
++            if left <= 0 or not select.select([port], [], [], left)[0]:
++                break
++            chunk = port.read(min(4096-len(raw), max(1, port.in_waiting)))
++            if not chunk:
++                break
++            raw.extend(chunk)
++    except (OSError, serial.SerialException):
++        pass  # USB may already have re-enumerated.
++    lines = re.split(rb'[^\x09\x0a\x0d\x20-\x7e]', raw, maxsplit=1)[0].splitlines()
++    for line in lines:
++        if line.startswith((b'MEPC', b'MCAUSE')):
++            for label, value in re.findall(rb'\b(MEPC|RA|MCAUSE)\s*:\s*(0x[0-9a-fA-F]{8})\b', line):
++                logging.warning("board fault %s=%s", label.decode(), value.decode())
++        if re.match(rb'(ESP-ROM:|Build:|rst:|Saved PC:|Guru Meditation Error|'
++                    rb'assert failed:|ASSERT_(?:ERR|PARAM|WARN)|abort\(\)|[EW] \(\d+\) (?:task_wdt|BT|BLE)|'
++                    rb'Rebooting|Brownout|Backtrace:|ELF file SHA256:)', line):
++            safe = line[:240]
++            logging.warning("board fault text=%r hex=%s", safe, safe.hex())
++    logging.warning("board fault type=%02x captured=%d", raw[0], len(raw))
++
++
+ def sync(port):
+     # ROM boot messages are possible before the application takes over USB.
+     port.reset_input_buffer()
+@@ -58,6 +88,8 @@ def describe(packet, stats):
+         detail = ""
+         if op in (0x2062, 0x2063, 0x2064, 0x2065, 0x206f, 0x2074):
+             detail = packet[4:].hex()
++        elif op in (0x200b, 0x200c, 0x2041, 0x2042):
++            detail = packet[4:].hex()
+         elif op == 0x2043 and len(packet) >= 22:
+             detail = "interval=" + str(int.from_bytes(packet[18:20], "little")) + ".." + str(int.from_bytes(packet[20:22], "little"))
+         elif op == 0x206e:
+@@ -122,7 +154,11 @@ def telemetry(packet):
+         22: 'FAILRX with_rx no_rx valid_rx data_rx',
+         23: 'TXPOWER before after conn0 x',
+         24: 'RTX resend_ev recovered dropped failed',
+-        25: 'PWRSCAN level failed sent acks',
++        25: 'QUEUE_DROP dropped failed sent acks',
++        26: 'GUARD first retry1 retry2 posted_first',
++        27: 'TERM acl reason ack_opcode submit_rc',
++        28: 'ATT0 no_rsp bad_rsp nack min_lead_us',
++        29: 'FST status1 status2 other posted_first',
+     }.get(tag, 'OTHER a b c d').split()
+     logging.info('CIS %04x %s %s', handle, fields[0],
+                  ' '.join(f'{k}={v}' for k, v in zip(fields[1:], values)))
+@@ -157,14 +193,23 @@ def serve(conn, port):
+                             stats["serial_us"] = 0
+             if port in ready:
+                 y.extend(port.read(max(1, port.in_waiting)))
+-                for packet in frames(y, (2, 4, 5)):
+-                    if telemetry(packet):
+-                        continue
+-                    describe(packet, stats)
+-                    conn.sendall(packet)
++                try:
++                    for packet in frames(y, (2, 4, 5)):
++                        if telemetry(packet):
++                            continue
++                        describe(packet, stats)
++                        conn.sendall(packet)
++                except ValueError:
++                    if y and y[0] not in (2, 4, 5):
++                        capture_fault(port, y)
++                    raise
+     finally:
+         logging.info("session stats %s", dict(stats))
+-        sync(port)
++        try:
++            sync(port)
++        except (OSError, serial.SerialException) as exc:
++            logging.warning("post-session reset failed: %s", exc)
++            port.close()
+ 
+ 
+ def open_board(args):
+diff --git a/main/h4.c b/main/h4.c
+index 67c23e5..b86d18c 100644
+--- a/main/h4.c
++++ b/main/h4.c
+@@ -116,6 +116,21 @@ void hci_lost(unsigned i,unsigned reason){
+     uint8_t b[]={4,5,4,0,FIRST_CIS+i,0,reason};
+     usb(b,sizeof b);
+ }
++// Only ISO-originated loss may start TERM. Never echo a peer TERM or try
++// LLCP on an ACL that has already disconnected. Keep STARTING for the
++// failed CIS Established event; OPEN completes as Disconnection Complete.
++void hci_local_lost(unsigned i,unsigned reason){
++    if(i>=num || reset_pending)return;
++    stream *s=streams+i;
++    if(s->state==CLOSING)return;
++    if((s->state==OPEN || s->state==STARTING) && acl[s->cfg.acl].secure &&
++       !radio_disconnect(i,reason,true)){
++        if(s->state==OPEN)s->state=CLOSING;
++        flush(i);iso_stop(i);
++        return;
++    }
++    hci_lost(i,reason);
++}
+ static unsigned set_group(const uint8_t *p,unsigned n,bool test){
+     unsigned base=15, step=test?14:9;
+     if(n<base || !p[14] || p[14]>STREAMS || p[0]>0xef || n!=base+p[14]*step)return 0x12;
+@@ -146,8 +161,8 @@ static unsigned set_group(const uint8_t *p,unsigned n,bool test){
+         // A short LC3 SDU (<=104 octets, presets like 48_2_2) leaves room for
+         // three 1M subevents: 3 * 1500 us * 2 CIS = 9000 us per interval.
+         if(!test && c->sdu<=104)c->nse=3;
+-        // At 2M the 155-octet exchange needs ~874 us. Leave more than
+-        // 400 us for the RX interrupt, descriptor rearm and ET lead.
++        // At 1M the 155-octet exchange reserves 1672 us; the remaining
++        // 328 us cover descriptor rearm and the ET submission lead.
+         unsigned span=c->nse>2?1500:c->sdu>208?1600:c->nse>1?2000:1250;
+         c->sub=c->nse==1?0:span;
+         total+=span*c->nse;
+@@ -287,7 +302,7 @@ static void host(uint8_t *b,unsigned len){
+         if(i>=STREAMS)break;
+         if(n!=3 || i>=num || streams[i].state==IDLE){status(op,2);return;}
+         if(streams[i].state==OPEN){
+-            if(radio_disconnect(i,&streams[i].cfg,p[2])){status(op,12);return;}
++            if(radio_disconnect(i,p[2],false)){status(op,12);return;}
+             streams[i].state=CLOSING;status(op,0);return;
+         }
+         if(streams[i].state==CLOSING){status(op,12);return;}
+diff --git a/main/iso.c b/main/iso.c
+index 7605ac5..35a6e75 100644
+--- a/main/iso.c
++++ b/main/iso.c
+@@ -42,7 +42,9 @@ typedef struct {
+     unsigned attempts[3],success[3],expired,min_lead,failed,run,longest;
+     unsigned f_rx,f_no;
+     unsigned ft,sdu_seq,cur_sn,rq_left,rtx_ev,rtx_ok,rtx_drop;
+-    unsigned pw_idx,dropped;
++    unsigned dropped,acl_skip[3],min_first,no_rsp,bad_rsp,nack;
++    unsigned bad_st1,bad_st2,bad_other;
++    volatile bool saw_rx;
+     bool sdu_started,resending;
+     unsigned total[3],miss[3],lost[3];
+     bool active,in_flight;
+@@ -186,6 +188,7 @@ static void IRAM_ATTR frame(unsigned hs,unsigned context,unsigned type){
+             unsigned slot=p_lld_env[216];
+             volatile uint16_t *r=ring+10*slot;
+             unsigned st=r[1],h=r[2];
++            s->saw_rx=true;
+             s->last_status=(st<<16)|h;
+             if((st==0 || st==0x20) && (h&0xffea)==0x0040){
+                 unsigned evt=(unsigned)s->payload_counter;
+@@ -272,10 +275,9 @@ void iso_push(unsigned i){
+         s->skips++;
+         __sync_synchronize();s->busy=false;return;
+     }
+-    if(s->attempt){
+-        unsigned us=lead/2;
+-        if(!s->min_lead || us<s->min_lead)s->min_lead=us;
+-    }
++    unsigned *minimum=s->attempt?&s->min_lead:&s->min_first;
++    unsigned us=lead/2;
++    if(!*minimum || us<*minimum)*minimum=us;
+     s->attempts[s->attempt]++;
+     IP(1736,void(*)(program_t*))(&s->job);
+     __sync_synchronize();s->posted=true;
+@@ -304,7 +306,7 @@ static void advance(channel *s,unsigned count){
+     }
+ }
+ static void prepare(channel *s){
+-    if(!refresh_map(s)){hci_lost(s->index,0x1f);return;}
++    if(!refresh_map(s)){hci_local_lost(s->index,0x1f);return;}
+     unsigned ev=(unsigned)s->payload_counter;
+     plan_hops(s,(uint16_t)ev);
+     s->attempt=0;s->acked=false;s->len=0;s->header=0x41;
+@@ -320,7 +322,7 @@ static void prepare(channel *s){
+             }
+             s->header=s->cur_sn<<3;
+             int64_t t=esp_timer_get_time();
+-            if(seal(s,ev,s->header,q)){hci_lost(s->index,0x1f);return;}
++            if(seal(s,ev,s->header,q)){hci_local_lost(s->index,0x1f);return;}
+             unsigned elapsed=esp_timer_get_time()-t;
+             if(elapsed>s->peak_ccm)s->peak_ccm=elapsed;
+             s->len=q->len+4;
+@@ -362,12 +364,22 @@ static void transmit(channel *s){
+         s->job=s->anchor;
+         s->job.hs=(s->anchor.hs+32*n+fine/625)&MASK;
+         s->job.hus=fine%625;
+-        if(remaining(&s->job,r_rwip_time_get())<(j?RETRY_HUS:MIN_HUS)){
++        int lead=remaining(&s->job,r_rwip_time_get());
++        // If an ACL consumed a subevent, the next retry can still be
++        // several milliseconds away. Do not put it ahead of the ACL in ET.
++        if(lead>POST_HUS)return;
++        if(lead<(j?RETRY_HUS:MIN_HUS)){
+             s->expired++;
+             if(!j)s->misses++;
+             if(!s->len)break;
+             s->attempt++;continue;
+         }
++        s->job.duration=2*iso_duration(s->len);
++        if(radio_iso_conflict(&s->job)){
++            s->acl_skip[j]++;
++            if(!s->len)break;
++            s->attempt++;continue;
++        }
+         unsigned base=0x1400+126*s->slot;
+         volatile uint16_t *d=s->tx,*c=s->ctrl;
+         d[7]=0x8000|base;d[8]=0;d[9]=0;
+@@ -376,10 +388,9 @@ static void transmit(channel *s){
+         d[1]=(s->len<<8)|s->header;d[2]=s->off;
+         c[14]=base;c[40]=j?s->selector[s->hop[j]]:(uint16_t)n;
+         d[0]=base+14;
+-        s->job.duration=400+8*s->len;
+         s->job.cb=frame;s->job.context=s->slot;s->job.id=s->slot;
+         s->posted_at=esp_timer_get_time();
+-        s->posted=false;s->in_flight=true;s->busy=true;__sync_synchronize();
++        s->saw_rx=false;s->posted=false;s->in_flight=true;s->busy=true;__sync_synchronize();
+         if(radio_post_iso(s->index)){
+             s->busy=false;s->in_flight=false;
+         }
+@@ -393,6 +404,10 @@ static void stats(channel *s){
+     hci_trace(s->index,11,s->valid_rx,s->data_rx,s->last_status,s->ctrl[12]);
+     hci_trace(s->index,14,s->success[0],s->success[1],s->success[2],s->failed);
+     hci_trace(s->index,15,s->attempts[1],s->attempts[2],s->expired,s->min_lead);
++    hci_trace(s->index,25,s->dropped,s->failed,s->sent,s->acks);
++    hci_trace(s->index,28,s->no_rsp,s->bad_rsp,s->nack,s->min_first);
++    hci_trace(s->index,29,s->bad_st1,s->bad_st2,s->bad_other,s->attempts[0]);
++    hci_trace(s->index,26,s->acl_skip[0],s->acl_skip[1],s->acl_skip[2],s->attempts[0]);
+     hci_trace(s->index,22,s->f_rx,s->f_no,s->valid_rx,s->data_rx);
+     hci_trace(s->index,24,s->rtx_ev,s->rtx_ok,s->rtx_drop,s->failed);
+     for(unsigned j=0;j<3;j++)
+@@ -418,10 +433,6 @@ void iso_service(void){
+             if(el>5000){
+                 s->expired++;
+                 s->busy=false;s->in_flight=false;s->posted=false;
+-            }else if(el>(int64_t)s->supervision*10000){
+-                hci_trace(i,9,1,s->job.hs,s->last_rx,s->last_status);
+-                hci_lost(i,8);
+-                return;
+             }else{
+                 if(s->posted && s->attempt+1==s->nse)continue;
+                 return;
+@@ -430,6 +441,17 @@ void iso_service(void){
+         __sync_synchronize();
+         if(s->in_flight){
+             s->in_flight=false;
++            if(!s->attempt && s->len && s->posted && !s->acked){
++                if(!s->saw_rx)s->no_rsp++;
++                else if(s->last_rx!=(unsigned)s->payload_counter+1){
++                    s->bad_rsp++;
++                    unsigned st=s->last_status>>16;
++                    if(st==1)s->bad_st1++;
++                    else if(st==2)s->bad_st2++;
++                    else s->bad_other++;
++                }
++                else s->nack++;
++            }
+             if(!s->len || s->acked || s->attempt+1>=s->nse)finish(s);
+             else s->attempt++;
+         }
+@@ -470,15 +492,13 @@ void iso_service(void){
+         // CIS RX is loss; missing host data and a late scheduler tick are not.
+         if(!s->established && s->started_at && now-s->started_at>=400000){
+             hci_trace(i,9,2,n,s->last_rx,s->last_status);
+-            hci_lost(i,0x3e);continue;
++            hci_local_lost(i,0x3e);continue;
+         }
+         if(s->established && (n-s->last_rx>=s->supervision || s->payload_counter>>39)){
+             hci_trace(i,9,3,n,s->last_rx,s->last_status);
+-            hci_lost(i,8);continue;
+-        }
+-        if(n-s->reported>=200){s->reported=n;stats(s);
+-            hci_trace(s->index,25,s->dropped,s->failed,s->sent,s->acks);
++            hci_local_lost(i,8);continue;
+         }
++        if(n-s->reported>=200){s->reported=n;stats(s);}
+         if(left<soon){next=s;soon=left;}
+     }
+     if(next){
+diff --git a/main/radio.c b/main/radio.c
+index 9e26b8d..b1db0f8 100644
+--- a/main/radio.c
++++ b/main/radio.c
+@@ -43,7 +43,7 @@ typedef struct {
+     cis_cfg cfg;
+     em_node node;
+     program_t anchor;
+-    unsigned len,ref,offset,hi;
++    unsigned len,ref,offset,hi,local_loss;
+     uint8_t tx[36],rsp[9],aa[4];
+     volatile unsigned held,retired,ack,received,reason,completed;
+     volatile int submit_rc;
+@@ -304,6 +304,21 @@ static int mod_time(int v,int period){
+     int r=v%period;
+     return r<0?r+period:r;
+ }
++bool radio_iso_conflict(const program_t *job){
++    for(unsigned i=0;i<STREAMS;i++){
++        const procedure *p=links+i;
++        if(p->phase==FREE || !p->cfg.interval)continue;
++        unsigned id=p->cfg.acl;
++        if(!lld_con_env[id])continue;
++        sample clk;
++        if(!read_clock(id,&clk))return true;
++        int period=p->cfg.interval*2500;
++        int gap=mod_time(time_diff(job->hs,job->hus,clk.cmd.hs,clk.cmd.hus),period);
++        // Reserve 800 us from the native ACL anchor, including its response.
++        if(gap<1600 || period-gap<(int)job->duration)return true;
++    }
++    return false;
++}
+ static void start_tx(procedure *p,unsigned op,unsigned len,enum phase state){
+     p->tx[0]=op;p->len=len;p->waiting=false;
+     p->submit_rc=0;p->ack=p->received=p->completed=0;
+@@ -344,32 +359,32 @@ int radio_begin(unsigned mask,const cis_cfg cfg[STREAMS]){
+             locked=mod_time(origin+2*(int)(other->offset+other->cfg.sync_us),20000);
+         }
+     }
+-    // Leave room both for ACL traffic and for the 2M TX->RX exchange.
+     // Try all ISO phases on a 125 us grid; equal min/max pins a dual request.
++    // For NSE=3, protect the first two exchanges. The last retry is
++    // opportunistic: only the actual ACL event, not every 10 ms, owns it.
+     // Leave both responders time for the round trip plus the eight-event
+     // IND lead, without shifting one ear alone by an ACL interval.
+     int lead=((mask&(mask-1))?18:11)*longest*2500;
+     for(int t=lead+1000;t<lead+longest*2500;t+=250){
+         int score=20000;
++        bool valid=true;
+         int sync=t+2*(int)cfg[first].sync_us;
+         if(locked>=0)sync+=mod_time(locked-sync,20000);
+         for(unsigned i=0;i<STREAMS;i++)if(mask&(1u<<i)){
+             int start=sync-2*(int)cfg[i].sync_us;
+             int period=cfg[i].interval*2500;
+             int delay=mod_time(start-rel[i],period);
+-            if(delay<1000 || delay+800>=period){score=-1;break;}
++            if(delay<1000 || delay+800>=period){valid=false;break;}
+             for(unsigned j=0;j<STREAMS;j++)if((mask&(1u<<j)) || links[j].phase==LIVE){
+                 int gap=mod_time(start-rel[j],20000);
+-                // Every subevent occupies the same radio, including retries
+-                // opposite the other ear's ACL. Include the whole exchange.
+-                int busy_us=(cfg[i].nse-1)*cfg[i].sub+400+8*(cfg[i].sdu+4);
++                int busy_us=(cfg[i].nse>1?cfg[i].sub:0)+iso_duration(cfg[i].sdu+4);
+                 int free_hus=gap-1600;
+                 int after=20000-gap-2*busy_us;
+                 if(after<free_hus)free_hus=after;
+                 if(free_hus<score)score=free_hus;
+             }
+         }
+-        if(score>best){best=score;when=sync;}
++        if(valid && score>best){best=score;when=sync;}
+     }
+     if(best<-2000)return 0x3b;
+     for(unsigned i=0;i<STREAMS;i++)if(mask&(1u<<i)){
+@@ -392,15 +407,20 @@ int radio_begin(unsigned mask,const cis_cfg cfg[STREAMS]){
+     }
+     return 0;
+ }
+-int radio_disconnect(unsigned i,const cis_cfg *cfg,unsigned reason){
++int radio_disconnect(unsigned i,unsigned reason,bool local_loss){
+     procedure *p=links+i;
+-    if(p->phase!=LIVE)return 1;
+-    p->tx[1]=cfg->cig;p->tx[2]=cfg->cis;p->tx[3]=reason;
+-    start_tx(p,34,4,TERM);
++    if(p->phase!=LIVE || p->reason || !lld_con_env[p->cfg.acl])return 1;
++    p->tx[1]=p->cfg.cig;p->tx[2]=p->cfg.cis;p->tx[3]=reason;
++    p->local_loss=local_loss?reason:0;
++    start_tx(p,0x22,4,TERM);
++    // A link already lost locally must not wait for the 40 s LLCP timeout.
++    if(local_loss)p->deadline=esp_timer_get_time()+500000;
+     return 0;
+ }
+ void radio_cancel(unsigned i){
+     procedure *p=links+i;
++    if(p->phase==TERM)
++        hci_trace(i,27,p->cfg.acl,p->tx[3],p->ack,p->completed?(unsigned)p->submit_rc:0xffffffff);
+     if(p->phase!=FREE)p->phase=CANCEL;
+ }
+ static void poll_one(unsigned i){
+@@ -419,7 +439,7 @@ static void poll_one(unsigned i){
+     unsigned id=p->cfg.acl;
+     if(!lld_con_env[id] || esp_timer_get_time()>=p->deadline){
+         hci_trace(i,8,p->phase,p->ack,p->received,p->submit_rc);
+-        hci_lost(i,lld_con_env[id]?0x22:8);return;
++        hci_lost(i,p->local_loss?p->local_loss:(lld_con_env[id]?0x22:8));return;
+     }
+     if(p->phase!=RSP){
+         if(!p->waiting){
+@@ -431,10 +451,10 @@ static void poll_one(unsigned i){
+         if(p->submit_rc==-122){p->waiting=false;return;}
+         if(p->submit_rc){
+             hci_trace(i,8,p->phase,p->ack,p->received,p->submit_rc);
+-            hci_lost(i,0x3e);return;
++            hci_lost(i,p->local_loss?p->local_loss:0x3e);return;
+         }
+         if(!p->ack)return;
+-        if(p->phase==TERM){hci_lost(i,0x16);return;}
++        if(p->phase==TERM){hci_lost(i,p->local_loss?p->local_loss:0x16);return;}
+         if(p->phase==IND){
+             if(p->received && p->rsp[0]!=32){hci_lost(i,p->rsp[p->received-1]);return;}
+             int rc=iso_start(i,&p->cfg,&p->anchor,p->offset,p->aa);
+diff --git a/main/radio.h b/main/radio.h
+index 6f22f43..d8fad24 100644
+--- a/main/radio.h
++++ b/main/radio.h
+@@ -25,7 +25,7 @@ void radio_session(unsigned h,uint8_t *key,uint8_t *iv);
+ void radio_forget(unsigned h);
+ typedef struct {
+     void (*cb)(unsigned,unsigned,unsigned);
+-    uint32_t hs,hus,duration,context;
++    uint32_t hs,hus,duration,context; // Rev3 duration is in half-microseconds.
+     uint8_t prio[3],mode,id,opts[7];
+ } program_t;
+ _Static_assert(sizeof(program_t)==32 && offsetof(program_t,id)==24,"Rev3 event ABI");
+@@ -36,14 +36,18 @@ static inline int32_t time_diff(unsigned hs,unsigned fine,unsigned origin,unsign
+     int32_t d=(int32_t)((hs-origin)<<4)>>4;
+     return d*625+(int32_t)fine-(int32_t)base;
+ }
++// 1M job, in microseconds. len includes the MIC for a data PDU.
++static inline unsigned iso_duration(unsigned len){return 400+8*len;}
++bool radio_iso_conflict(const program_t *job);
+ int radio_begin(unsigned mask,const cis_cfg cfg[STREAMS]);
+ void hci_trace(unsigned i,unsigned tag,unsigned a,unsigned b,unsigned c,unsigned d);
+ void radio_poll(void);
+ void radio_health(unsigned i);
+ void radio_cancel(unsigned i);
+-int radio_disconnect(unsigned i,const cis_cfg *cfg,unsigned reason);
++int radio_disconnect(unsigned i,unsigned reason,bool local_loss);
+ void hci_established(unsigned i,unsigned status);
+ void hci_lost(unsigned i,unsigned reason);
++void hci_local_lost(unsigned i,unsigned reason);
+ void hci_credit(unsigned i,unsigned count);
+ int radio_post_iso(unsigned i);
+ unsigned radio_reserve_iso(void);
