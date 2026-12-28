@@ -42,7 +42,9 @@ typedef struct {
     unsigned attempts[3],success[3],expired,min_lead,failed,run,longest;
     unsigned f_rx,f_no;
     unsigned ft,sdu_seq,cur_sn,rq_left,rtx_ev,rtx_ok,rtx_drop;
-    unsigned pw_idx,dropped;
+    unsigned dropped,acl_skip[3],min_first,no_rsp,bad_rsp,nack;
+    unsigned bad_st1,bad_st2,bad_other;
+    volatile bool saw_rx;
     bool sdu_started,resending;
     unsigned total[3],miss[3],lost[3];
     bool active,in_flight;
@@ -186,6 +188,7 @@ static void IRAM_ATTR frame(unsigned hs,unsigned context,unsigned type){
             unsigned slot=p_lld_env[216];
             volatile uint16_t *r=ring+10*slot;
             unsigned st=r[1],h=r[2];
+            s->saw_rx=true;
             s->last_status=(st<<16)|h;
             if((st==0 || st==0x20) && (h&0xffea)==0x0040){
                 unsigned evt=(unsigned)s->payload_counter;
@@ -272,10 +275,9 @@ void iso_push(unsigned i){
         s->skips++;
         __sync_synchronize();s->busy=false;return;
     }
-    if(s->attempt){
-        unsigned us=lead/2;
-        if(!s->min_lead || us<s->min_lead)s->min_lead=us;
-    }
+    unsigned *minimum=s->attempt?&s->min_lead:&s->min_first;
+    unsigned us=lead/2;
+    if(!*minimum || us<*minimum)*minimum=us;
     s->attempts[s->attempt]++;
     IP(1736,void(*)(program_t*))(&s->job);
     __sync_synchronize();s->posted=true;
@@ -304,7 +306,7 @@ static void advance(channel *s,unsigned count){
     }
 }
 static void prepare(channel *s){
-    if(!refresh_map(s)){hci_lost(s->index,0x1f);return;}
+    if(!refresh_map(s)){hci_local_lost(s->index,0x1f);return;}
     unsigned ev=(unsigned)s->payload_counter;
     plan_hops(s,(uint16_t)ev);
     s->attempt=0;s->acked=false;s->len=0;s->header=0x41;
@@ -320,7 +322,7 @@ static void prepare(channel *s){
             }
             s->header=s->cur_sn<<3;
             int64_t t=esp_timer_get_time();
-            if(seal(s,ev,s->header,q)){hci_lost(s->index,0x1f);return;}
+            if(seal(s,ev,s->header,q)){hci_local_lost(s->index,0x1f);return;}
             unsigned elapsed=esp_timer_get_time()-t;
             if(elapsed>s->peak_ccm)s->peak_ccm=elapsed;
             s->len=q->len+4;
@@ -362,9 +364,19 @@ static void transmit(channel *s){
         s->job=s->anchor;
         s->job.hs=(s->anchor.hs+32*n+fine/625)&MASK;
         s->job.hus=fine%625;
-        if(remaining(&s->job,r_rwip_time_get())<(j?RETRY_HUS:MIN_HUS)){
+        int lead=remaining(&s->job,r_rwip_time_get());
+        // If an ACL consumed a subevent, the next retry can still be
+        // several milliseconds away. Do not put it ahead of the ACL in ET.
+        if(lead>POST_HUS)return;
+        if(lead<(j?RETRY_HUS:MIN_HUS)){
             s->expired++;
             if(!j)s->misses++;
+            if(!s->len)break;
+            s->attempt++;continue;
+        }
+        s->job.duration=2*iso_duration(s->len);
+        if(radio_iso_conflict(&s->job)){
+            s->acl_skip[j]++;
             if(!s->len)break;
             s->attempt++;continue;
         }
@@ -376,10 +388,9 @@ static void transmit(channel *s){
         d[1]=(s->len<<8)|s->header;d[2]=s->off;
         c[14]=base;c[40]=j?s->selector[s->hop[j]]:(uint16_t)n;
         d[0]=base+14;
-        s->job.duration=400+8*s->len;
         s->job.cb=frame;s->job.context=s->slot;s->job.id=s->slot;
         s->posted_at=esp_timer_get_time();
-        s->posted=false;s->in_flight=true;s->busy=true;__sync_synchronize();
+        s->saw_rx=false;s->posted=false;s->in_flight=true;s->busy=true;__sync_synchronize();
         if(radio_post_iso(s->index)){
             s->busy=false;s->in_flight=false;
         }
@@ -393,6 +404,10 @@ static void stats(channel *s){
     hci_trace(s->index,11,s->valid_rx,s->data_rx,s->last_status,s->ctrl[12]);
     hci_trace(s->index,14,s->success[0],s->success[1],s->success[2],s->failed);
     hci_trace(s->index,15,s->attempts[1],s->attempts[2],s->expired,s->min_lead);
+    hci_trace(s->index,25,s->dropped,s->failed,s->sent,s->acks);
+    hci_trace(s->index,28,s->no_rsp,s->bad_rsp,s->nack,s->min_first);
+    hci_trace(s->index,29,s->bad_st1,s->bad_st2,s->bad_other,s->attempts[0]);
+    hci_trace(s->index,26,s->acl_skip[0],s->acl_skip[1],s->acl_skip[2],s->attempts[0]);
     hci_trace(s->index,22,s->f_rx,s->f_no,s->valid_rx,s->data_rx);
     hci_trace(s->index,24,s->rtx_ev,s->rtx_ok,s->rtx_drop,s->failed);
     for(unsigned j=0;j<3;j++)
@@ -418,10 +433,6 @@ void iso_service(void){
             if(el>5000){
                 s->expired++;
                 s->busy=false;s->in_flight=false;s->posted=false;
-            }else if(el>(int64_t)s->supervision*10000){
-                hci_trace(i,9,1,s->job.hs,s->last_rx,s->last_status);
-                hci_lost(i,8);
-                return;
             }else{
                 if(s->posted && s->attempt+1==s->nse)continue;
                 return;
@@ -430,6 +441,17 @@ void iso_service(void){
         __sync_synchronize();
         if(s->in_flight){
             s->in_flight=false;
+            if(!s->attempt && s->len && s->posted && !s->acked){
+                if(!s->saw_rx)s->no_rsp++;
+                else if(s->last_rx!=(unsigned)s->payload_counter+1){
+                    s->bad_rsp++;
+                    unsigned st=s->last_status>>16;
+                    if(st==1)s->bad_st1++;
+                    else if(st==2)s->bad_st2++;
+                    else s->bad_other++;
+                }
+                else s->nack++;
+            }
             if(!s->len || s->acked || s->attempt+1>=s->nse)finish(s);
             else s->attempt++;
         }
@@ -470,15 +492,13 @@ void iso_service(void){
         // CIS RX is loss; missing host data and a late scheduler tick are not.
         if(!s->established && s->started_at && now-s->started_at>=400000){
             hci_trace(i,9,2,n,s->last_rx,s->last_status);
-            hci_lost(i,0x3e);continue;
+            hci_local_lost(i,0x3e);continue;
         }
         if(s->established && (n-s->last_rx>=s->supervision || s->payload_counter>>39)){
             hci_trace(i,9,3,n,s->last_rx,s->last_status);
-            hci_lost(i,8);continue;
+            hci_local_lost(i,8);continue;
         }
-        if(n-s->reported>=200){s->reported=n;stats(s);
-            hci_trace(s->index,25,s->dropped,s->failed,s->sent,s->acks);
-        }
+        if(n-s->reported>=200){s->reported=n;stats(s);}
         if(left<soon){next=s;soon=left;}
     }
     if(next){

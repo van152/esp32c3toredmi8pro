@@ -25,7 +25,7 @@ void radio_session(unsigned h,uint8_t *key,uint8_t *iv);
 void radio_forget(unsigned h);
 typedef struct {
     void (*cb)(unsigned,unsigned,unsigned);
-    uint32_t hs,hus,duration,context;
+    uint32_t hs,hus,duration,context; // Rev3 duration is in half-microseconds.
     uint8_t prio[3],mode,id,opts[7];
 } program_t;
 _Static_assert(sizeof(program_t)==32 && offsetof(program_t,id)==24,"Rev3 event ABI");
@@ -36,14 +36,18 @@ static inline int32_t time_diff(unsigned hs,unsigned fine,unsigned origin,unsign
     int32_t d=(int32_t)((hs-origin)<<4)>>4;
     return d*625+(int32_t)fine-(int32_t)base;
 }
+// 1M job, in microseconds. len includes the MIC for a data PDU.
+static inline unsigned iso_duration(unsigned len){return 400+8*len;}
+bool radio_iso_conflict(const program_t *job);
 int radio_begin(unsigned mask,const cis_cfg cfg[STREAMS]);
 void hci_trace(unsigned i,unsigned tag,unsigned a,unsigned b,unsigned c,unsigned d);
 void radio_poll(void);
 void radio_health(unsigned i);
 void radio_cancel(unsigned i);
-int radio_disconnect(unsigned i,const cis_cfg *cfg,unsigned reason);
+int radio_disconnect(unsigned i,unsigned reason,bool local_loss);
 void hci_established(unsigned i,unsigned status);
 void hci_lost(unsigned i,unsigned reason);
+void hci_local_lost(unsigned i,unsigned reason);
 void hci_credit(unsigned i,unsigned count);
 int radio_post_iso(unsigned i);
 unsigned radio_reserve_iso(void);

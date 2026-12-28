@@ -3,6 +3,7 @@
 import argparse
 import collections
 import logging
+import re
 import select
 import socket
 import struct
@@ -33,6 +34,35 @@ def frames(buf, types):
         yield packet
 
 
+def capture_fault(port, buf):
+    # Only the controller->host stream can contain ROM diagnostics. Stop at
+    # the first binary byte; never dump HCI frames, general registers or stack data.
+    raw = bytearray(buf[:4096])
+    end = time.monotonic() + 0.6
+    try:
+        while len(raw) < 4096:
+            left = end - time.monotonic()
+            if left <= 0 or not select.select([port], [], [], left)[0]:
+                break
+            chunk = port.read(min(4096-len(raw), max(1, port.in_waiting)))
+            if not chunk:
+                break
+            raw.extend(chunk)
+    except (OSError, serial.SerialException):
+        pass  # USB may already have re-enumerated.
+    lines = re.split(rb'[^\x09\x0a\x0d\x20-\x7e]', raw, maxsplit=1)[0].splitlines()
+    for line in lines:
+        if line.startswith((b'MEPC', b'MCAUSE')):
+            for label, value in re.findall(rb'\b(MEPC|RA|MCAUSE)\s*:\s*(0x[0-9a-fA-F]{8})\b', line):
+                logging.warning("board fault %s=%s", label.decode(), value.decode())
+        if re.match(rb'(ESP-ROM:|Build:|rst:|Saved PC:|Guru Meditation Error|'
+                    rb'assert failed:|ASSERT_(?:ERR|PARAM|WARN)|abort\(\)|[EW] \(\d+\) (?:task_wdt|BT|BLE)|'
+                    rb'Rebooting|Brownout|Backtrace:|ELF file SHA256:)', line):
+            safe = line[:240]
+            logging.warning("board fault text=%r hex=%s", safe, safe.hex())
+    logging.warning("board fault type=%02x captured=%d", raw[0], len(raw))
+
+
 def sync(port):
     # ROM boot messages are possible before the application takes over USB.
     port.reset_input_buffer()
@@ -57,6 +87,8 @@ def describe(packet, stats):
         op = int.from_bytes(packet[1:3], "little")
         detail = ""
         if op in (0x2062, 0x2063, 0x2064, 0x2065, 0x206f, 0x2074):
+            detail = packet[4:].hex()
+        elif op in (0x200b, 0x200c, 0x2041, 0x2042):
             detail = packet[4:].hex()
         elif op == 0x2043 and len(packet) >= 22:
             detail = "interval=" + str(int.from_bytes(packet[18:20], "little")) + ".." + str(int.from_bytes(packet[20:22], "little"))
@@ -122,7 +154,11 @@ def telemetry(packet):
         22: 'FAILRX with_rx no_rx valid_rx data_rx',
         23: 'TXPOWER before after conn0 x',
         24: 'RTX resend_ev recovered dropped failed',
-        25: 'PWRSCAN level failed sent acks',
+        25: 'QUEUE_DROP dropped failed sent acks',
+        26: 'GUARD first retry1 retry2 posted_first',
+        27: 'TERM acl reason ack_opcode submit_rc',
+        28: 'ATT0 no_rsp bad_rsp nack min_lead_us',
+        29: 'FST status1 status2 other posted_first',
     }.get(tag, 'OTHER a b c d').split()
     logging.info('CIS %04x %s %s', handle, fields[0],
                  ' '.join(f'{k}={v}' for k, v in zip(fields[1:], values)))
@@ -157,14 +193,23 @@ def serve(conn, port):
                             stats["serial_us"] = 0
             if port in ready:
                 y.extend(port.read(max(1, port.in_waiting)))
-                for packet in frames(y, (2, 4, 5)):
-                    if telemetry(packet):
-                        continue
-                    describe(packet, stats)
-                    conn.sendall(packet)
+                try:
+                    for packet in frames(y, (2, 4, 5)):
+                        if telemetry(packet):
+                            continue
+                        describe(packet, stats)
+                        conn.sendall(packet)
+                except ValueError:
+                    if y and y[0] not in (2, 4, 5):
+                        capture_fault(port, y)
+                    raise
     finally:
         logging.info("session stats %s", dict(stats))
-        sync(port)
+        try:
+            sync(port)
+        except (OSError, serial.SerialException) as exc:
+            logging.warning("post-session reset failed: %s", exc)
+            port.close()
 
 
 def open_board(args):

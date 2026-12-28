@@ -115,6 +115,21 @@ void hci_lost(unsigned i,unsigned reason){
     uint8_t b[]={4,5,4,0,FIRST_CIS+i,0,reason};
     usb(b,sizeof b);
 }
+// Only ISO-originated loss may start TERM. Never echo a peer TERM or try
+// LLCP on an ACL that has already disconnected. Keep STARTING for the
+// failed CIS Established event; OPEN completes as Disconnection Complete.
+void hci_local_lost(unsigned i,unsigned reason){
+    if(i>=num || reset_pending)return;
+    stream *s=streams+i;
+    if(s->state==CLOSING)return;
+    if((s->state==OPEN || s->state==STARTING) && acl[s->cfg.acl].secure &&
+       !radio_disconnect(i,reason,true)){
+        if(s->state==OPEN)s->state=CLOSING;
+        flush(i);iso_stop(i);
+        return;
+    }
+    hci_lost(i,reason);
+}
 static unsigned set_group(const uint8_t *p,unsigned n,bool test){
     unsigned base=15, step=test?14:9;
     if(n<base || !p[14] || p[14]>STREAMS || p[0]>0xef || n!=base+p[14]*step)return 0x12;
@@ -145,8 +160,8 @@ static unsigned set_group(const uint8_t *p,unsigned n,bool test){
         // A short LC3 SDU (<=104 octets, presets like 48_2_2) leaves room for
         // three 1M subevents: 3 * 1500 us * 2 CIS = 9000 us per interval.
         if(!test && c->sdu<=104)c->nse=3;
-        // At 2M the 155-octet exchange needs ~874 us. Leave more than
-        // 400 us for the RX interrupt, descriptor rearm and ET lead.
+        // At 1M the 155-octet exchange reserves 1672 us; the remaining
+        // 328 us cover descriptor rearm and the ET submission lead.
         unsigned span=c->nse>2?1500:c->sdu>208?1600:c->nse>1?2000:1250;
         c->sub=c->nse==1?0:span;
         total+=span*c->nse;
@@ -286,7 +301,7 @@ static void host(uint8_t *b,unsigned len){
         if(i>=STREAMS)break;
         if(n!=3 || i>=num || streams[i].state==IDLE){status(op,2);return;}
         if(streams[i].state==OPEN){
-            if(radio_disconnect(i,&streams[i].cfg,p[2])){status(op,12);return;}
+            if(radio_disconnect(i,p[2],false)){status(op,12);return;}
             streams[i].state=CLOSING;status(op,0);return;
         }
         if(streams[i].state==CLOSING){status(op,12);return;}

@@ -43,7 +43,7 @@ typedef struct {
     cis_cfg cfg;
     em_node node;
     program_t anchor;
-    unsigned len,ref,offset,hi;
+    unsigned len,ref,offset,hi,local_loss;
     uint8_t tx[36],rsp[9],aa[4];
     volatile unsigned held,retired,ack,received,reason,completed;
     volatile int submit_rc;
@@ -304,6 +304,21 @@ static int mod_time(int v,int period){
     int r=v%period;
     return r<0?r+period:r;
 }
+bool radio_iso_conflict(const program_t *job){
+    for(unsigned i=0;i<STREAMS;i++){
+        const procedure *p=links+i;
+        if(p->phase==FREE || !p->cfg.interval)continue;
+        unsigned id=p->cfg.acl;
+        if(!lld_con_env[id])continue;
+        sample clk;
+        if(!read_clock(id,&clk))return true;
+        int period=p->cfg.interval*2500;
+        int gap=mod_time(time_diff(job->hs,job->hus,clk.cmd.hs,clk.cmd.hus),period);
+        // Reserve 800 us from the native ACL anchor, including its response.
+        if(gap<1600 || period-gap<(int)job->duration)return true;
+    }
+    return false;
+}
 static void start_tx(procedure *p,unsigned op,unsigned len,enum phase state){
     p->tx[0]=op;p->len=len;p->waiting=false;
     p->submit_rc=0;p->ack=p->received=p->completed=0;
@@ -344,32 +359,32 @@ int radio_begin(unsigned mask,const cis_cfg cfg[STREAMS]){
             locked=mod_time(origin+2*(int)(other->offset+other->cfg.sync_us),20000);
         }
     }
-    // Leave room both for ACL traffic and for the 2M TX->RX exchange.
     // Try all ISO phases on a 125 us grid; equal min/max pins a dual request.
+    // For NSE=3, protect the first two exchanges. The last retry is
+    // opportunistic: only the actual ACL event, not every 10 ms, owns it.
     // Leave both responders time for the round trip plus the eight-event
     // IND lead, without shifting one ear alone by an ACL interval.
     int lead=((mask&(mask-1))?18:11)*longest*2500;
     for(int t=lead+1000;t<lead+longest*2500;t+=250){
         int score=20000;
+        bool valid=true;
         int sync=t+2*(int)cfg[first].sync_us;
         if(locked>=0)sync+=mod_time(locked-sync,20000);
         for(unsigned i=0;i<STREAMS;i++)if(mask&(1u<<i)){
             int start=sync-2*(int)cfg[i].sync_us;
             int period=cfg[i].interval*2500;
             int delay=mod_time(start-rel[i],period);
-            if(delay<1000 || delay+800>=period){score=-1;break;}
+            if(delay<1000 || delay+800>=period){valid=false;break;}
             for(unsigned j=0;j<STREAMS;j++)if((mask&(1u<<j)) || links[j].phase==LIVE){
                 int gap=mod_time(start-rel[j],20000);
-                // Every subevent occupies the same radio, including retries
-                // opposite the other ear's ACL. Include the whole exchange.
-                int busy_us=(cfg[i].nse-1)*cfg[i].sub+400+8*(cfg[i].sdu+4);
+                int busy_us=(cfg[i].nse>1?cfg[i].sub:0)+iso_duration(cfg[i].sdu+4);
                 int free_hus=gap-1600;
                 int after=20000-gap-2*busy_us;
                 if(after<free_hus)free_hus=after;
                 if(free_hus<score)score=free_hus;
             }
         }
-        if(score>best){best=score;when=sync;}
+        if(valid && score>best){best=score;when=sync;}
     }
     if(best<-2000)return 0x3b;
     for(unsigned i=0;i<STREAMS;i++)if(mask&(1u<<i)){
@@ -392,15 +407,20 @@ int radio_begin(unsigned mask,const cis_cfg cfg[STREAMS]){
     }
     return 0;
 }
-int radio_disconnect(unsigned i,const cis_cfg *cfg,unsigned reason){
+int radio_disconnect(unsigned i,unsigned reason,bool local_loss){
     procedure *p=links+i;
-    if(p->phase!=LIVE)return 1;
-    p->tx[1]=cfg->cig;p->tx[2]=cfg->cis;p->tx[3]=reason;
-    start_tx(p,34,4,TERM);
+    if(p->phase!=LIVE || p->reason || !lld_con_env[p->cfg.acl])return 1;
+    p->tx[1]=p->cfg.cig;p->tx[2]=p->cfg.cis;p->tx[3]=reason;
+    p->local_loss=local_loss?reason:0;
+    start_tx(p,0x22,4,TERM);
+    // A link already lost locally must not wait for the 40 s LLCP timeout.
+    if(local_loss)p->deadline=esp_timer_get_time()+500000;
     return 0;
 }
 void radio_cancel(unsigned i){
     procedure *p=links+i;
+    if(p->phase==TERM)
+        hci_trace(i,27,p->cfg.acl,p->tx[3],p->ack,p->completed?(unsigned)p->submit_rc:0xffffffff);
     if(p->phase!=FREE)p->phase=CANCEL;
 }
 static void poll_one(unsigned i){
@@ -419,7 +439,7 @@ static void poll_one(unsigned i){
     unsigned id=p->cfg.acl;
     if(!lld_con_env[id] || esp_timer_get_time()>=p->deadline){
         hci_trace(i,8,p->phase,p->ack,p->received,p->submit_rc);
-        hci_lost(i,lld_con_env[id]?0x22:8);return;
+        hci_lost(i,p->local_loss?p->local_loss:(lld_con_env[id]?0x22:8));return;
     }
     if(p->phase!=RSP){
         if(!p->waiting){
@@ -431,10 +451,10 @@ static void poll_one(unsigned i){
         if(p->submit_rc==-122){p->waiting=false;return;}
         if(p->submit_rc){
             hci_trace(i,8,p->phase,p->ack,p->received,p->submit_rc);
-            hci_lost(i,0x3e);return;
+            hci_lost(i,p->local_loss?p->local_loss:0x3e);return;
         }
         if(!p->ack)return;
-        if(p->phase==TERM){hci_lost(i,0x16);return;}
+        if(p->phase==TERM){hci_lost(i,p->local_loss?p->local_loss:0x16);return;}
         if(p->phase==IND){
             if(p->received && p->rsp[0]!=32){hci_lost(i,p->rsp[p->received-1]);return;}
             int rc=iso_start(i,&p->cfg,&p->anchor,p->offset,p->aa);
