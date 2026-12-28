@@ -1,0 +1,8 @@
+build/
+build-*/
+*.bin
+*.elf
+*.map
+*.o
+__pycache__/
+*.pyc

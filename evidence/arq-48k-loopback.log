@@ -1,0 +1,1650 @@
+--- Ubuntu evidence/h4-bridge.log ---
+2026-12-28 20:41:36,331 CMD 2062 n=33 011027001027000000006400640002009b00000002020d0d019b00000002020d0d
+2026-12-28 20:41:36,597 CMD 2064 n=9 024000020041000100
+2026-12-28 20:41:36,598 CS 2064 status=00
+2026-12-28 20:41:36,598 CIS 0040 REQ acl=2 ref=223 offset_us=1000 anchor_hs=794212
+2026-12-28 20:41:36,599 CIS 0041 REQ acl=1 ref=310 offset_us=6225 anchor_hs=794208
+2026-12-28 20:41:36,737 CIS 0040 PLAN nse=3 sub_us=1325 channels=37 acl_phase_us=1000
+2026-12-28 20:41:36,765 CIS 0041 PLAN nse=3 sub_us=1325 channels=37 acl_phase_us=6225
+2026-12-28 20:41:37,107 CIS 0040 RX anchor_hs=794215 fine_hus=125 last_rx=2 status_hdr=2097220
+2026-12-28 20:41:37,111 CIS 0041 RX anchor_hs=794227 fine_hus=575 last_rx=2 status_hdr=2097220
+2026-12-28 20:41:37,157 ISO packets=1 handle=0040 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:41:39,087 CIS 0040 FLOW sdu=193 null=7 ack=193 last_rx=200
+2026-12-28 20:41:39,088 CIS 0040 TIME late=0 skipped=0 max_ccm_us=98 tx_irq=189
+2026-12-28 20:41:39,088 CIS 0040 RECEPTION valid=199 data_rx=193 status_hdr=2097216 state=0
+2026-12-28 20:41:39,088 CIS 0040 ARQ first_ack=180 retry1_ack=11 retry2_ack=2 failed=0
+2026-12-28 20:41:39,088 CIS 0040 TRY retry1=13 retry2=2 expired=0 min_lead_us=363
+2026-12-28 20:41:39,088 CIS 0040 PHASE0 sent=64 first_miss=7 failed=0 longest_run=0
+2026-12-28 20:41:39,088 CIS 0040 PHASE1 sent=65 first_miss=3 failed=0 longest_run=0
+2026-12-28 20:41:39,088 CIS 0040 PHASE2 sent=64 first_miss=3 failed=0 longest_run=0
+2026-12-28 20:41:39,088 CIS 0040 INPUT accepted=194 seq_gap=0 duplicate=0 no_sdu=0
+2026-12-28 20:41:39,088 CIS 0040 QUEUE returned=193 peak=2 age_max_us=17104 pending=1
+2026-12-28 20:41:39,088 CIS 0040 ACL age_hs=38 apto_10ms=1000 ping_tx=0 pong_rx=0
+2026-12-28 20:41:39,088 CIS 0040 PARENT acl=2 evt=289 valid_evt=289 ll_rx_opcode=32
+2026-12-28 20:41:39,091 CIS 0041 FLOW sdu=193 null=7 ack=192 last_rx=200
+2026-12-28 20:41:39,091 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=191
+2026-12-28 20:41:39,091 CIS 0041 RECEPTION valid=197 data_rx=192 status_hdr=2097216 state=0
+2026-12-28 20:41:39,092 CIS 0041 ARQ first_ack=186 retry1_ack=6 retry2_ack=0 failed=1
+2026-12-28 20:41:39,092 CIS 0041 TRY retry1=7 retry2=1 expired=0 min_lead_us=373
+2026-12-28 20:41:39,092 CIS 0041 PHASE0 sent=64 first_miss=5 failed=1 longest_run=1
+2026-12-28 20:41:39,092 CIS 0041 PHASE1 sent=65 first_miss=1 failed=0 longest_run=1
+2026-12-28 20:41:39,092 CIS 0041 PHASE2 sent=64 first_miss=1 failed=0 longest_run=1
+2026-12-28 20:41:39,092 CIS 0041 INPUT accepted=194 seq_gap=0 duplicate=0 no_sdu=1
+2026-12-28 20:41:39,092 CIS 0041 QUEUE returned=193 peak=2 age_max_us=18876 pending=1
+2026-12-28 20:41:39,092 CIS 0041 ACL age_hs=151 apto_10ms=1000 ping_tx=0 pong_rx=0
+2026-12-28 20:41:39,092 CIS 0041 PARENT acl=1 evt=375 valid_evt=375 ll_rx_opcode=32
+2026-12-28 20:41:39,144 SERIAL max_write_us=979
+2026-12-28 20:41:39,643 ISO packets=500 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:41:41,088 CIS 0040 FLOW sdu=392 null=8 ack=392 last_rx=400
+2026-12-28 20:41:41,088 CIS 0040 TIME late=0 skipped=0 max_ccm_us=101 tx_irq=381
+2026-12-28 20:41:41,088 CIS 0040 RECEPTION valid=398 data_rx=392 status_hdr=65600 state=0
+2026-12-28 20:41:41,088 CIS 0040 ARQ first_ack=372 retry1_ack=18 retry2_ack=2 failed=0
+2026-12-28 20:41:41,088 CIS 0040 TRY retry1=20 retry2=2 expired=0 min_lead_us=363
+2026-12-28 20:41:41,088 CIS 0040 PHASE0 sent=131 first_miss=9 failed=0 longest_run=0
+2026-12-28 20:41:41,088 CIS 0040 PHASE1 sent=131 first_miss=5 failed=0 longest_run=0
+2026-12-28 20:41:41,088 CIS 0040 PHASE2 sent=130 first_miss=6 failed=0 longest_run=0
+2026-12-28 20:41:41,088 CIS 0040 INPUT accepted=393 seq_gap=0 duplicate=0 no_sdu=1
+2026-12-28 20:41:41,088 CIS 0040 QUEUE returned=392 peak=2 age_max_us=17180 pending=1
+2026-12-28 20:41:41,088 CIS 0040 ACL age_hs=103 apto_10ms=1000 ping_tx=0 pong_rx=0
+2026-12-28 20:41:41,088 CIS 0040 PARENT acl=2 evt=355 valid_evt=355 ll_rx_opcode=32
+2026-12-28 20:41:41,091 CIS 0041 FLOW sdu=392 null=8 ack=391 last_rx=400
+2026-12-28 20:41:41,092 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=383
+2026-12-28 20:41:41,092 CIS 0041 RECEPTION valid=396 data_rx=391 status_hdr=2097216 state=0
+2026-12-28 20:41:41,092 CIS 0041 ARQ first_ack=376 retry1_ack=15 retry2_ack=0 failed=1
+2026-12-28 20:41:41,092 CIS 0041 TRY retry1=16 retry2=1 expired=0 min_lead_us=373
+2026-12-28 20:41:41,092 CIS 0041 PHASE0 sent=131 first_miss=7 failed=1 longest_run=1
+2026-12-28 20:41:41,092 CIS 0041 PHASE1 sent=131 first_miss=5 failed=0 longest_run=1
+2026-12-28 20:41:41,092 CIS 0041 PHASE2 sent=130 first_miss=4 failed=0 longest_run=1
+2026-12-28 20:41:41,092 CIS 0041 INPUT accepted=393 seq_gap=0 duplicate=0 no_sdu=2
+2026-12-28 20:41:41,092 CIS 0041 QUEUE returned=392 peak=2 age_max_us=18876 pending=1
+2026-12-28 20:41:41,092 CIS 0041 ACL age_hs=23 apto_10ms=1000 ping_tx=0 pong_rx=0
+2026-12-28 20:41:41,092 CIS 0041 PARENT acl=1 evt=443 valid_evt=443 ll_rx_opcode=32
+2026-12-28 20:41:41,154 SERIAL max_write_us=1250
+2026-12-28 20:41:42,153 ISO packets=1000 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:41:43,087 CIS 0040 FLOW sdu=591 null=9 ack=591 last_rx=600
+2026-12-28 20:41:43,088 CIS 0040 TIME late=0 skipped=0 max_ccm_us=101 tx_irq=573
+2026-12-28 20:41:43,088 CIS 0040 RECEPTION valid=597 data_rx=591 status_hdr=2097216 state=0
+2026-12-28 20:41:43,088 CIS 0040 ARQ first_ack=563 retry1_ack=26 retry2_ack=2 failed=0
+2026-12-28 20:41:43,088 CIS 0040 TRY retry1=28 retry2=2 expired=0 min_lead_us=363
+2026-12-28 20:41:43,088 CIS 0040 PHASE0 sent=196 first_miss=10 failed=0 longest_run=0
+2026-12-28 20:41:43,088 CIS 0040 PHASE1 sent=198 first_miss=9 failed=0 longest_run=0
+2026-12-28 20:41:43,088 CIS 0040 PHASE2 sent=197 first_miss=9 failed=0 longest_run=0
+2026-12-28 20:41:43,088 CIS 0040 INPUT accepted=592 seq_gap=0 duplicate=0 no_sdu=2
+2026-12-28 20:41:43,088 CIS 0040 QUEUE returned=591 peak=2 age_max_us=17180 pending=1
+2026-12-28 20:41:43,088 CIS 0040 ACL age_hs=166 apto_10ms=1000 ping_tx=0 pong_rx=0
+2026-12-28 20:41:43,088 CIS 0040 PARENT acl=2 evt=421 valid_evt=421 ll_rx_opcode=32
+2026-12-28 20:41:43,092 CIS 0041 FLOW sdu=591 null=9 ack=590 last_rx=600
+2026-12-28 20:41:43,092 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=574
+2026-12-28 20:41:43,092 CIS 0041 RECEPTION valid=595 data_rx=590 status_hdr=2097216 state=0
+2026-12-28 20:41:43,092 CIS 0041 ARQ first_ack=567 retry1_ack=23 retry2_ack=0 failed=1
+2026-12-28 20:41:43,092 CIS 0041 TRY retry1=24 retry2=1 expired=0 min_lead_us=373
+2026-12-28 20:41:43,092 CIS 0041 PHASE0 sent=196 first_miss=8 failed=1 longest_run=1
+2026-12-28 20:41:43,092 CIS 0041 PHASE1 sent=198 first_miss=9 failed=0 longest_run=1
+2026-12-28 20:41:43,092 CIS 0041 PHASE2 sent=197 first_miss=7 failed=0 longest_run=1
+2026-12-28 20:41:43,092 CIS 0041 INPUT accepted=592 seq_gap=0 duplicate=0 no_sdu=3
+2026-12-28 20:41:43,092 CIS 0041 QUEUE returned=591 peak=2 age_max_us=19434 pending=1
+2026-12-28 20:41:43,092 CIS 0041 ACL age_hs=87 apto_10ms=1000 ping_tx=0 pong_rx=0
+2026-12-28 20:41:43,092 CIS 0041 PARENT acl=1 evt=509 valid_evt=509 ll_rx_opcode=32
+2026-12-28 20:41:43,163 SERIAL max_write_us=348
+2026-12-28 20:41:44,665 ISO packets=1500 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:41:45,089 CIS 0040 FLOW sdu=791 null=9 ack=791 last_rx=800
+2026-12-28 20:41:45,089 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=763
+2026-12-28 20:41:45,089 CIS 0040 RECEPTION valid=797 data_rx=791 status_hdr=65616 state=16384
+2026-12-28 20:41:45,089 CIS 0040 ARQ first_ack=752 retry1_ack=37 retry2_ack=2 failed=0
+2026-12-28 20:41:45,089 CIS 0040 TRY retry1=39 retry2=2 expired=0 min_lead_us=363
+2026-12-28 20:41:45,089 CIS 0040 PHASE0 sent=263 first_miss=12 failed=0 longest_run=0
+2026-12-28 20:41:45,090 CIS 0040 PHASE1 sent=265 first_miss=14 failed=0 longest_run=0
+2026-12-28 20:41:45,090 CIS 0040 PHASE2 sent=263 first_miss=13 failed=0 longest_run=0
+2026-12-28 20:41:45,090 CIS 0040 INPUT accepted=792 seq_gap=0 duplicate=0 no_sdu=2
+2026-12-28 20:41:45,090 CIS 0040 QUEUE returned=791 peak=2 age_max_us=17263 pending=1
+2026-12-28 20:41:45,090 CIS 0040 ACL age_hs=44 apto_10ms=1000 ping_tx=0 pong_rx=0
+2026-12-28 20:41:45,090 CIS 0040 PARENT acl=2 evt=489 valid_evt=489 ll_rx_opcode=32
+2026-12-28 20:41:45,091 CIS 0041 FLOW sdu=791 null=9 ack=790 last_rx=800
+2026-12-28 20:41:45,091 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=767
+2026-12-28 20:41:45,092 CIS 0041 RECEPTION valid=795 data_rx=790 status_hdr=2097216 state=0
+2026-12-28 20:41:45,092 CIS 0041 ARQ first_ack=760 retry1_ack=30 retry2_ack=0 failed=1
+2026-12-28 20:41:45,092 CIS 0041 TRY retry1=31 retry2=1 expired=0 min_lead_us=373
+2026-12-28 20:41:45,092 CIS 0041 PHASE0 sent=263 first_miss=10 failed=1 longest_run=1
+2026-12-28 20:41:45,092 CIS 0041 PHASE1 sent=265 first_miss=13 failed=0 longest_run=1
+2026-12-28 20:41:45,092 CIS 0041 PHASE2 sent=263 first_miss=8 failed=0 longest_run=1
+2026-12-28 20:41:45,092 CIS 0041 INPUT accepted=792 seq_gap=0 duplicate=0 no_sdu=3
+2026-12-28 20:41:45,092 CIS 0041 QUEUE returned=791 peak=2 age_max_us=19434 pending=1
+2026-12-28 20:41:45,092 CIS 0041 ACL age_hs=151 apto_10ms=1000 ping_tx=0 pong_rx=0
+2026-12-28 20:41:45,092 CIS 0041 PARENT acl=1 evt=575 valid_evt=575 ll_rx_opcode=32
+2026-12-28 20:41:45,163 SERIAL max_write_us=1033
+2026-12-28 20:41:47,087 CIS 0040 FLOW sdu=990 null=10 ack=990 last_rx=1000
+2026-12-28 20:41:47,088 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=958
+2026-12-28 20:41:47,088 CIS 0040 RECEPTION valid=996 data_rx=990 status_hdr=2097216 state=0
+2026-12-28 20:41:47,088 CIS 0040 ARQ first_ack=948 retry1_ack=40 retry2_ack=2 failed=0
+2026-12-28 20:41:47,088 CIS 0040 TRY retry1=42 retry2=2 expired=0 min_lead_us=363
+2026-12-28 20:41:47,088 CIS 0040 PHASE0 sent=330 first_miss=14 failed=0 longest_run=0
+2026-12-28 20:41:47,088 CIS 0040 PHASE1 sent=330 first_miss=14 failed=0 longest_run=0
+2026-12-28 20:41:47,088 CIS 0040 PHASE2 sent=330 first_miss=14 failed=0 longest_run=0
+2026-12-28 20:41:47,088 CIS 0040 INPUT accepted=991 seq_gap=0 duplicate=0 no_sdu=3
+2026-12-28 20:41:47,088 CIS 0040 QUEUE returned=990 peak=2 age_max_us=17263 pending=1
+2026-12-28 20:41:47,088 CIS 0040 ACL age_hs=102 apto_10ms=1000 ping_tx=0 pong_rx=0
+2026-12-28 20:41:47,088 CIS 0040 PARENT acl=2 evt=555 valid_evt=555 ll_rx_opcode=32
+2026-12-28 20:41:47,091 CIS 0041 FLOW sdu=990 null=10 ack=989 last_rx=1000
+2026-12-28 20:41:47,092 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=958
+2026-12-28 20:41:47,092 CIS 0041 RECEPTION valid=994 data_rx=989 status_hdr=2097216 state=0
+2026-12-28 20:41:47,092 CIS 0041 ARQ first_ack=951 retry1_ack=38 retry2_ack=0 failed=1
+2026-12-28 20:41:47,092 CIS 0041 TRY retry1=39 retry2=1 expired=0 min_lead_us=373
+2026-12-28 20:41:47,092 CIS 0041 PHASE0 sent=330 first_miss=13 failed=1 longest_run=1
+2026-12-28 20:41:47,092 CIS 0041 PHASE1 sent=330 first_miss=16 failed=0 longest_run=1
+2026-12-28 20:41:47,092 CIS 0041 PHASE2 sent=330 first_miss=10 failed=0 longest_run=1
+2026-12-28 20:41:47,092 CIS 0041 INPUT accepted=991 seq_gap=0 duplicate=0 no_sdu=4
+2026-12-28 20:41:47,092 CIS 0041 QUEUE returned=990 peak=2 age_max_us=19434 pending=1
+2026-12-28 20:41:47,092 CIS 0041 ACL age_hs=23 apto_10ms=1000 ping_tx=0 pong_rx=0
+2026-12-28 20:41:47,092 CIS 0041 PARENT acl=1 evt=643 valid_evt=643 ll_rx_opcode=32
+2026-12-28 20:41:47,174 ISO packets=2000 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:41:47,174 SERIAL max_write_us=1228
+2026-12-28 20:41:49,088 CIS 0040 FLOW sdu=1189 null=11 ack=1189 last_rx=1200
+2026-12-28 20:41:49,088 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=1148
+2026-12-28 20:41:49,088 CIS 0040 RECEPTION valid=1195 data_rx=1189 status_hdr=2097216 state=0
+2026-12-28 20:41:49,088 CIS 0040 ARQ first_ack=1138 retry1_ack=49 retry2_ack=2 failed=0
+2026-12-28 20:41:49,088 CIS 0040 TRY retry1=51 retry2=2 expired=0 min_lead_us=363
+2026-12-28 20:41:49,088 CIS 0040 PHASE0 sent=396 first_miss=16 failed=0 longest_run=0
+2026-12-28 20:41:49,088 CIS 0040 PHASE1 sent=397 first_miss=18 failed=0 longest_run=0
+2026-12-28 20:41:49,088 CIS 0040 PHASE2 sent=396 first_miss=17 failed=0 longest_run=0
+2026-12-28 20:41:49,088 CIS 0040 INPUT accepted=1190 seq_gap=0 duplicate=0 no_sdu=4
+2026-12-28 20:41:49,088 CIS 0040 QUEUE returned=1189 peak=2 age_max_us=17263 pending=1
+2026-12-28 20:41:49,088 CIS 0040 ACL age_hs=166 apto_10ms=1000 ping_tx=1 pong_rx=1
+2026-12-28 20:41:49,088 CIS 0040 PARENT acl=2 evt=621 valid_evt=621 ll_rx_opcode=19
+2026-12-28 20:41:49,092 CIS 0041 FLOW sdu=1189 null=11 ack=1188 last_rx=1200
+2026-12-28 20:41:49,092 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=1155
+2026-12-28 20:41:49,092 CIS 0041 RECEPTION valid=1193 data_rx=1188 status_hdr=2097216 state=0
+2026-12-28 20:41:49,092 CIS 0041 ARQ first_ack=1148 retry1_ack=40 retry2_ack=0 failed=1
+2026-12-28 20:41:49,092 CIS 0041 TRY retry1=41 retry2=1 expired=0 min_lead_us=373
+2026-12-28 20:41:49,092 CIS 0041 PHASE0 sent=396 first_miss=14 failed=1 longest_run=1
+2026-12-28 20:41:49,092 CIS 0041 PHASE1 sent=397 first_miss=16 failed=0 longest_run=1
+2026-12-28 20:41:49,092 CIS 0041 PHASE2 sent=396 first_miss=11 failed=0 longest_run=1
+2026-12-28 20:41:49,092 CIS 0041 INPUT accepted=1190 seq_gap=0 duplicate=0 no_sdu=5
+2026-12-28 20:41:49,092 CIS 0041 QUEUE returned=1189 peak=2 age_max_us=19434 pending=1
+2026-12-28 20:41:49,092 CIS 0041 ACL age_hs=87 apto_10ms=1000 ping_tx=1 pong_rx=1
+2026-12-28 20:41:49,092 CIS 0041 PARENT acl=1 evt=709 valid_evt=709 ll_rx_opcode=19
+2026-12-28 20:41:49,183 SERIAL max_write_us=347
+2026-12-28 20:41:49,683 ISO packets=2500 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:41:51,088 CIS 0040 FLOW sdu=1389 null=11 ack=1389 last_rx=1400
+2026-12-28 20:41:51,088 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=1339
+2026-12-28 20:41:51,088 CIS 0040 RECEPTION valid=1395 data_rx=1389 status_hdr=2097216 state=0
+2026-12-28 20:41:51,088 CIS 0040 ARQ first_ack=1329 retry1_ack=58 retry2_ack=2 failed=0
+2026-12-28 20:41:51,088 CIS 0040 TRY retry1=60 retry2=2 expired=0 min_lead_us=363
+2026-12-28 20:41:51,088 CIS 0040 PHASE0 sent=463 first_miss=18 failed=0 longest_run=0
+2026-12-28 20:41:51,088 CIS 0040 PHASE1 sent=464 first_miss=20 failed=0 longest_run=0
+2026-12-28 20:41:51,088 CIS 0040 PHASE2 sent=462 first_miss=22 failed=0 longest_run=0
+2026-12-28 20:41:51,088 CIS 0040 INPUT accepted=1390 seq_gap=0 duplicate=0 no_sdu=4
+2026-12-28 20:41:51,088 CIS 0040 QUEUE returned=1389 peak=2 age_max_us=17263 pending=1
+2026-12-28 20:41:51,088 CIS 0040 ACL age_hs=230 apto_10ms=1000 ping_tx=1 pong_rx=1
+2026-12-28 20:41:51,088 CIS 0040 PARENT acl=2 evt=689 valid_evt=687 ll_rx_opcode=19
+2026-12-28 20:41:51,092 CIS 0041 FLOW sdu=1389 null=11 ack=1388 last_rx=1400
+2026-12-28 20:41:51,092 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=1345
+2026-12-28 20:41:51,092 CIS 0041 RECEPTION valid=1393 data_rx=1388 status_hdr=2097216 state=0
+2026-12-28 20:41:51,092 CIS 0041 ARQ first_ack=1338 retry1_ack=50 retry2_ack=0 failed=1
+2026-12-28 20:41:51,092 CIS 0041 TRY retry1=51 retry2=1 expired=0 min_lead_us=363
+2026-12-28 20:41:51,092 CIS 0041 PHASE0 sent=463 first_miss=17 failed=1 longest_run=1
+2026-12-28 20:41:51,092 CIS 0041 PHASE1 sent=464 first_miss=19 failed=0 longest_run=1
+2026-12-28 20:41:51,092 CIS 0041 PHASE2 sent=462 first_miss=15 failed=0 longest_run=1
+2026-12-28 20:41:51,092 CIS 0041 INPUT accepted=1390 seq_gap=0 duplicate=0 no_sdu=5
+2026-12-28 20:41:51,092 CIS 0041 QUEUE returned=1389 peak=2 age_max_us=19434 pending=1
+2026-12-28 20:41:51,092 CIS 0041 ACL age_hs=151 apto_10ms=1000 ping_tx=1 pong_rx=1
+2026-12-28 20:41:51,092 CIS 0041 PARENT acl=1 evt=775 valid_evt=775 ll_rx_opcode=19
+2026-12-28 20:41:51,184 SERIAL max_write_us=969
+2026-12-28 20:41:52,188 ISO packets=3000 handle=0040 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:41:53,088 CIS 0040 FLOW sdu=1589 null=11 ack=1589 last_rx=1600
+2026-12-28 20:41:53,088 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=1535
+2026-12-28 20:41:53,088 CIS 0040 RECEPTION valid=1595 data_rx=1589 status_hdr=2097216 state=0
+2026-12-28 20:41:53,088 CIS 0040 ARQ first_ack=1525 retry1_ack=62 retry2_ack=2 failed=0
+2026-12-28 20:41:53,088 CIS 0040 TRY retry1=64 retry2=2 expired=0 min_lead_us=363
+2026-12-28 20:41:53,088 CIS 0040 PHASE0 sent=530 first_miss=19 failed=0 longest_run=0
+2026-12-28 20:41:53,088 CIS 0040 PHASE1 sent=530 first_miss=22 failed=0 longest_run=0
+2026-12-28 20:41:53,088 CIS 0040 PHASE2 sent=529 first_miss=23 failed=0 longest_run=0
+2026-12-28 20:41:53,088 CIS 0040 INPUT accepted=1590 seq_gap=0 duplicate=0 no_sdu=4
+2026-12-28 20:41:53,088 CIS 0040 QUEUE returned=1589 peak=2 age_max_us=17263 pending=1
+2026-12-28 20:41:53,088 CIS 0040 ACL age_hs=102 apto_10ms=1000 ping_tx=1 pong_rx=1
+2026-12-28 20:41:53,088 CIS 0040 PARENT acl=2 evt=755 valid_evt=755 ll_rx_opcode=19
+2026-12-28 20:41:53,092 CIS 0041 FLOW sdu=1587 null=13 ack=1586 last_rx=1600
+2026-12-28 20:41:53,092 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=1535
+2026-12-28 20:41:53,092 CIS 0041 RECEPTION valid=1591 data_rx=1586 status_hdr=2097216 state=0
+2026-12-28 20:41:53,092 CIS 0041 ARQ first_ack=1528 retry1_ack=58 retry2_ack=0 failed=1
+2026-12-28 20:41:53,092 CIS 0041 TRY retry1=59 retry2=1 expired=0 min_lead_us=363
+2026-12-28 20:41:53,092 CIS 0041 PHASE0 sent=529 first_miss=19 failed=1 longest_run=1
+2026-12-28 20:41:53,092 CIS 0041 PHASE1 sent=529 first_miss=23 failed=0 longest_run=1
+2026-12-28 20:41:53,092 CIS 0041 PHASE2 sent=529 first_miss=17 failed=0 longest_run=1
+2026-12-28 20:41:53,092 CIS 0041 INPUT accepted=1588 seq_gap=0 duplicate=0 no_sdu=7
+2026-12-28 20:41:53,092 CIS 0041 QUEUE returned=1587 peak=2 age_max_us=19434 pending=1
+2026-12-28 20:41:53,092 CIS 0041 ACL age_hs=23 apto_10ms=1000 ping_tx=1 pong_rx=1
+2026-12-28 20:41:53,092 CIS 0041 PARENT acl=1 evt=843 valid_evt=843 ll_rx_opcode=19
+2026-12-28 20:41:53,203 SERIAL max_write_us=342
+2026-12-28 20:41:54,693 ISO packets=3500 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:41:55,088 CIS 0040 FLOW sdu=1789 null=11 ack=1789 last_rx=1800
+2026-12-28 20:41:55,088 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=1729
+2026-12-28 20:41:55,088 CIS 0040 RECEPTION valid=1795 data_rx=1789 status_hdr=2097216 state=0
+2026-12-28 20:41:55,088 CIS 0040 ARQ first_ack=1719 retry1_ack=68 retry2_ack=2 failed=0
+2026-12-28 20:41:55,088 CIS 0040 TRY retry1=70 retry2=2 expired=0 min_lead_us=363
+2026-12-28 20:41:55,088 CIS 0040 PHASE0 sent=596 first_miss=20 failed=0 longest_run=0
+2026-12-28 20:41:55,088 CIS 0040 PHASE1 sent=597 first_miss=24 failed=0 longest_run=0
+2026-12-28 20:41:55,088 CIS 0040 PHASE2 sent=596 first_miss=26 failed=0 longest_run=0
+2026-12-28 20:41:55,088 CIS 0040 INPUT accepted=1790 seq_gap=0 duplicate=0 no_sdu=4
+2026-12-28 20:41:55,088 CIS 0040 QUEUE returned=1789 peak=2 age_max_us=17285 pending=1
+2026-12-28 20:41:55,088 CIS 0040 ACL age_hs=166 apto_10ms=1000 ping_tx=1 pong_rx=1
+2026-12-28 20:41:55,088 CIS 0040 PARENT acl=2 evt=821 valid_evt=821 ll_rx_opcode=19
+2026-12-28 20:41:55,092 CIS 0041 FLOW sdu=1787 null=13 ack=1786 last_rx=1800
+2026-12-28 20:41:55,092 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=1730
+2026-12-28 20:41:55,092 CIS 0041 RECEPTION valid=1791 data_rx=1786 status_hdr=2097216 state=0
+2026-12-28 20:41:55,092 CIS 0041 ARQ first_ack=1722 retry1_ack=64 retry2_ack=0 failed=1
+2026-12-28 20:41:55,092 CIS 0041 TRY retry1=65 retry2=1 expired=0 min_lead_us=363
+2026-12-28 20:41:55,092 CIS 0041 PHASE0 sent=595 first_miss=22 failed=1 longest_run=1
+2026-12-28 20:41:55,092 CIS 0041 PHASE1 sent=596 first_miss=25 failed=0 longest_run=1
+2026-12-28 20:41:55,092 CIS 0041 PHASE2 sent=596 first_miss=18 failed=0 longest_run=1
+2026-12-28 20:41:55,092 CIS 0041 INPUT accepted=1788 seq_gap=0 duplicate=0 no_sdu=7
+2026-12-28 20:41:55,092 CIS 0041 QUEUE returned=1787 peak=2 age_max_us=19434 pending=1
+2026-12-28 20:41:55,092 CIS 0041 ACL age_hs=87 apto_10ms=1000 ping_tx=1 pong_rx=1
+2026-12-28 20:41:55,092 CIS 0041 PARENT acl=1 evt=909 valid_evt=909 ll_rx_opcode=19
+2026-12-28 20:41:55,194 SERIAL max_write_us=335
+2026-12-28 20:41:57,088 CIS 0040 FLOW sdu=1988 null=12 ack=1988 last_rx=2000
+2026-12-28 20:41:57,088 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=1925
+2026-12-28 20:41:57,088 CIS 0040 RECEPTION valid=1994 data_rx=1988 status_hdr=2097216 state=0
+2026-12-28 20:41:57,088 CIS 0040 ARQ first_ack=1915 retry1_ack=71 retry2_ack=2 failed=0
+2026-12-28 20:41:57,088 CIS 0040 TRY retry1=73 retry2=2 expired=0 min_lead_us=363
+2026-12-28 20:41:57,088 CIS 0040 PHASE0 sent=662 first_miss=21 failed=0 longest_run=0
+2026-12-28 20:41:57,088 CIS 0040 PHASE1 sent=664 first_miss=26 failed=0 longest_run=0
+2026-12-28 20:41:57,088 CIS 0040 PHASE2 sent=662 first_miss=26 failed=0 longest_run=0
+2026-12-28 20:41:57,088 CIS 0040 INPUT accepted=1989 seq_gap=0 duplicate=0 no_sdu=5
+2026-12-28 20:41:57,088 CIS 0040 QUEUE returned=1988 peak=2 age_max_us=17285 pending=1
+2026-12-28 20:41:57,088 CIS 0040 ACL age_hs=230 apto_10ms=1000 ping_tx=1 pong_rx=1
+2026-12-28 20:41:57,088 CIS 0040 PARENT acl=2 evt=889 valid_evt=887 ll_rx_opcode=19
+2026-12-28 20:41:57,092 CIS 0041 FLOW sdu=1987 null=13 ack=1986 last_rx=2000
+2026-12-28 20:41:57,092 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=1923
+2026-12-28 20:41:57,092 CIS 0041 RECEPTION valid=1991 data_rx=1986 status_hdr=2097216 state=0
+2026-12-28 20:41:57,092 CIS 0041 ARQ first_ack=1915 retry1_ack=71 retry2_ack=0 failed=1
+2026-12-28 20:41:57,092 CIS 0041 TRY retry1=72 retry2=1 expired=0 min_lead_us=363
+2026-12-28 20:41:57,092 CIS 0041 PHASE0 sent=662 first_miss=26 failed=1 longest_run=1
+2026-12-28 20:41:57,092 CIS 0041 PHASE1 sent=663 first_miss=26 failed=0 longest_run=1
+2026-12-28 20:41:57,092 CIS 0041 PHASE2 sent=662 first_miss=20 failed=0 longest_run=1
+2026-12-28 20:41:57,092 CIS 0041 INPUT accepted=1988 seq_gap=0 duplicate=0 no_sdu=7
+2026-12-28 20:41:57,092 CIS 0041 QUEUE returned=1987 peak=2 age_max_us=19434 pending=1
+2026-12-28 20:41:57,092 CIS 0041 ACL age_hs=151 apto_10ms=1000 ping_tx=2 pong_rx=1
+2026-12-28 20:41:57,092 CIS 0041 PARENT acl=1 evt=975 valid_evt=975 ll_rx_opcode=19
+2026-12-28 20:41:57,199 ISO packets=4000 handle=0040 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:41:57,199 SERIAL max_write_us=489
+2026-12-28 20:41:59,088 CIS 0040 FLOW sdu=2187 null=13 ack=2187 last_rx=2200
+2026-12-28 20:41:59,088 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=2119
+2026-12-28 20:41:59,088 CIS 0040 RECEPTION valid=2193 data_rx=2187 status_hdr=2097216 state=0
+2026-12-28 20:41:59,088 CIS 0040 ARQ first_ack=2109 retry1_ack=76 retry2_ack=2 failed=0
+2026-12-28 20:41:59,088 CIS 0040 TRY retry1=78 retry2=2 expired=0 min_lead_us=363
+2026-12-28 20:41:59,088 CIS 0040 PHASE0 sent=729 first_miss=22 failed=0 longest_run=0
+2026-12-28 20:41:59,088 CIS 0040 PHASE1 sent=729 first_miss=29 failed=0 longest_run=0
+2026-12-28 20:41:59,088 CIS 0040 PHASE2 sent=729 first_miss=27 failed=0 longest_run=0
+2026-12-28 20:41:59,088 CIS 0040 INPUT accepted=2188 seq_gap=0 duplicate=0 no_sdu=6
+2026-12-28 20:41:59,088 CIS 0040 QUEUE returned=2187 peak=2 age_max_us=17285 pending=1
+2026-12-28 20:41:59,088 CIS 0040 ACL age_hs=102 apto_10ms=1000 ping_tx=2 pong_rx=2
+2026-12-28 20:41:59,088 CIS 0040 PARENT acl=2 evt=955 valid_evt=955 ll_rx_opcode=19
+2026-12-28 20:41:59,092 CIS 0041 FLOW sdu=2185 null=15 ack=2184 last_rx=2200
+2026-12-28 20:41:59,092 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=2114
+2026-12-28 20:41:59,092 CIS 0041 RECEPTION valid=2190 data_rx=2184 status_hdr=2097216 state=0
+2026-12-28 20:41:59,092 CIS 0041 ARQ first_ack=2105 retry1_ack=79 retry2_ack=0 failed=1
+2026-12-28 20:41:59,092 CIS 0041 TRY retry1=80 retry2=1 expired=0 min_lead_us=363
+2026-12-28 20:41:59,092 CIS 0041 PHASE0 sent=728 first_miss=29 failed=1 longest_run=1
+2026-12-28 20:41:59,092 CIS 0041 PHASE1 sent=728 first_miss=27 failed=0 longest_run=1
+2026-12-28 20:41:59,092 CIS 0041 PHASE2 sent=729 first_miss=24 failed=0 longest_run=1
+2026-12-28 20:41:59,092 CIS 0041 INPUT accepted=2186 seq_gap=0 duplicate=0 no_sdu=9
+2026-12-28 20:41:59,092 CIS 0041 QUEUE returned=2185 peak=2 age_max_us=19434 pending=1
+2026-12-28 20:41:59,092 CIS 0041 ACL age_hs=23 apto_10ms=1000 ping_tx=2 pong_rx=2
+2026-12-28 20:41:59,092 CIS 0041 PARENT acl=1 evt=1043 valid_evt=1043 ll_rx_opcode=19
+2026-12-28 20:41:59,213 SERIAL max_write_us=324
+2026-12-28 20:41:59,713 ISO packets=4500 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:42:01,088 CIS 0040 FLOW sdu=2387 null=13 ack=2387 last_rx=2400
+2026-12-28 20:42:01,088 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=2314
+2026-12-28 20:42:01,088 CIS 0040 RECEPTION valid=2393 data_rx=2387 status_hdr=2097216 state=0
+2026-12-28 20:42:01,088 CIS 0040 ARQ first_ack=2304 retry1_ack=80 retry2_ack=3 failed=0
+2026-12-28 20:42:01,088 CIS 0040 TRY retry1=83 retry2=3 expired=0 min_lead_us=363
+2026-12-28 20:42:01,088 CIS 0040 PHASE0 sent=795 first_miss=24 failed=0 longest_run=0
+2026-12-28 20:42:01,088 CIS 0040 PHASE1 sent=796 first_miss=31 failed=0 longest_run=0
+2026-12-28 20:42:01,088 CIS 0040 PHASE2 sent=796 first_miss=28 failed=0 longest_run=0
+2026-12-28 20:42:01,088 CIS 0040 INPUT accepted=2388 seq_gap=0 duplicate=0 no_sdu=6
+2026-12-28 20:42:01,088 CIS 0040 QUEUE returned=2387 peak=2 age_max_us=17285 pending=1
+2026-12-28 20:42:01,088 CIS 0040 ACL age_hs=166 apto_10ms=1000 ping_tx=2 pong_rx=2
+2026-12-28 20:42:01,088 CIS 0040 PARENT acl=2 evt=1021 valid_evt=1021 ll_rx_opcode=19
+2026-12-28 20:42:01,092 CIS 0041 FLOW sdu=2385 null=15 ack=2384 last_rx=2400
+2026-12-28 20:42:01,092 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=2307
+2026-12-28 20:42:01,092 CIS 0041 RECEPTION valid=2390 data_rx=2384 status_hdr=2097216 state=0
+2026-12-28 20:42:01,092 CIS 0041 ARQ first_ack=2298 retry1_ack=86 retry2_ack=0 failed=1
+2026-12-28 20:42:01,092 CIS 0041 TRY retry1=87 retry2=1 expired=0 min_lead_us=363
+2026-12-28 20:42:01,092 CIS 0041 PHASE0 sent=794 first_miss=32 failed=1 longest_run=1
+2026-12-28 20:42:01,092 CIS 0041 PHASE1 sent=795 first_miss=29 failed=0 longest_run=1
+2026-12-28 20:42:01,092 CIS 0041 PHASE2 sent=796 first_miss=26 failed=0 longest_run=1
+2026-12-28 20:42:01,092 CIS 0041 INPUT accepted=2386 seq_gap=0 duplicate=0 no_sdu=9
+2026-12-28 20:42:01,092 CIS 0041 QUEUE returned=2385 peak=2 age_max_us=19434 pending=1
+2026-12-28 20:42:01,092 CIS 0041 ACL age_hs=87 apto_10ms=1000 ping_tx=2 pong_rx=2
+2026-12-28 20:42:01,092 CIS 0041 PARENT acl=1 evt=1109 valid_evt=1109 ll_rx_opcode=19
+2026-12-28 20:42:01,214 SERIAL max_write_us=1475
+2026-12-28 20:42:02,223 ISO packets=5000 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:42:03,088 CIS 0040 FLOW sdu=2586 null=14 ack=2586 last_rx=2600
+2026-12-28 20:42:03,088 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=2509
+2026-12-28 20:42:03,088 CIS 0040 RECEPTION valid=2592 data_rx=2586 status_hdr=2097216 state=0
+2026-12-28 20:42:03,088 CIS 0040 ARQ first_ack=2499 retry1_ack=84 retry2_ack=3 failed=0
+2026-12-28 20:42:03,088 CIS 0040 TRY retry1=87 retry2=3 expired=0 min_lead_us=363
+2026-12-28 20:42:03,088 CIS 0040 PHASE0 sent=861 first_miss=25 failed=0 longest_run=0
+2026-12-28 20:42:03,088 CIS 0040 PHASE1 sent=863 first_miss=33 failed=0 longest_run=0
+2026-12-28 20:42:03,088 CIS 0040 PHASE2 sent=862 first_miss=29 failed=0 longest_run=0
+2026-12-28 20:42:03,088 CIS 0040 INPUT accepted=2587 seq_gap=0 duplicate=0 no_sdu=7
+2026-12-28 20:42:03,088 CIS 0040 QUEUE returned=2586 peak=2 age_max_us=17674 pending=1
+2026-12-28 20:42:03,088 CIS 0040 ACL age_hs=230 apto_10ms=1000 ping_tx=2 pong_rx=2
+2026-12-28 20:42:03,088 CIS 0040 PARENT acl=2 evt=1089 valid_evt=1087 ll_rx_opcode=19
+2026-12-28 20:42:03,092 CIS 0041 FLOW sdu=2584 null=16 ack=2583 last_rx=2600
+2026-12-28 20:42:03,092 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=2501
+2026-12-28 20:42:03,092 CIS 0041 RECEPTION valid=2589 data_rx=2583 status_hdr=2097216 state=0
+2026-12-28 20:42:03,092 CIS 0041 ARQ first_ack=2492 retry1_ack=91 retry2_ack=0 failed=1
+2026-12-28 20:42:03,092 CIS 0041 TRY retry1=92 retry2=1 expired=0 min_lead_us=363
+2026-12-28 20:42:03,092 CIS 0041 PHASE0 sent=861 first_miss=35 failed=1 longest_run=1
+2026-12-28 20:42:03,092 CIS 0041 PHASE1 sent=862 first_miss=29 failed=0 longest_run=1
+2026-12-28 20:42:03,092 CIS 0041 PHASE2 sent=861 first_miss=28 failed=0 longest_run=1
+2026-12-28 20:42:03,092 CIS 0041 INPUT accepted=2585 seq_gap=0 duplicate=0 no_sdu=10
+2026-12-28 20:42:03,092 CIS 0041 QUEUE returned=2584 peak=2 age_max_us=19434 pending=1
+2026-12-28 20:42:03,092 CIS 0041 ACL age_hs=151 apto_10ms=1000 ping_tx=2 pong_rx=2
+2026-12-28 20:42:03,092 CIS 0041 PARENT acl=1 evt=1175 valid_evt=1175 ll_rx_opcode=19
+2026-12-28 20:42:03,224 SERIAL max_write_us=795
+2026-12-28 20:42:04,723 ISO packets=5500 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:42:05,088 CIS 0040 FLOW sdu=2786 null=14 ack=2786 last_rx=2800
+2026-12-28 20:42:05,088 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=2704
+2026-12-28 20:42:05,088 CIS 0040 RECEPTION valid=2792 data_rx=2786 status_hdr=2097216 state=0
+2026-12-28 20:42:05,088 CIS 0040 ARQ first_ack=2694 retry1_ack=89 retry2_ack=3 failed=0
+2026-12-28 20:42:05,088 CIS 0040 TRY retry1=92 retry2=3 expired=0 min_lead_us=363
+2026-12-28 20:42:05,088 CIS 0040 PHASE0 sent=928 first_miss=27 failed=0 longest_run=0
+2026-12-28 20:42:05,088 CIS 0040 PHASE1 sent=929 first_miss=34 failed=0 longest_run=0
+2026-12-28 20:42:05,088 CIS 0040 PHASE2 sent=929 first_miss=31 failed=0 longest_run=0
+2026-12-28 20:42:05,088 CIS 0040 INPUT accepted=2787 seq_gap=1 duplicate=0 no_sdu=7
+2026-12-28 20:42:05,088 CIS 0040 QUEUE returned=2786 peak=2 age_max_us=17674 pending=1
+2026-12-28 20:42:05,088 CIS 0040 ACL age_hs=102 apto_10ms=1000 ping_tx=2 pong_rx=2
+2026-12-28 20:42:05,088 CIS 0040 PARENT acl=2 evt=1155 valid_evt=1155 ll_rx_opcode=19
+2026-12-28 20:42:05,092 CIS 0041 FLOW sdu=2783 null=17 ack=2782 last_rx=2800
+2026-12-28 20:42:05,092 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=2692
+2026-12-28 20:42:05,092 CIS 0041 RECEPTION valid=2788 data_rx=2782 status_hdr=2097216 state=0
+2026-12-28 20:42:05,092 CIS 0041 ARQ first_ack=2682 retry1_ack=100 retry2_ack=0 failed=1
+2026-12-28 20:42:05,092 CIS 0041 TRY retry1=101 retry2=1 expired=0 min_lead_us=363
+2026-12-28 20:42:05,092 CIS 0041 PHASE0 sent=928 first_miss=38 failed=1 longest_run=1
+2026-12-28 20:42:05,092 CIS 0041 PHASE1 sent=927 first_miss=32 failed=0 longest_run=1
+2026-12-28 20:42:05,092 CIS 0041 PHASE2 sent=928 first_miss=31 failed=0 longest_run=1
+2026-12-28 20:42:05,092 CIS 0041 INPUT accepted=2784 seq_gap=1 duplicate=0 no_sdu=11
+2026-12-28 20:42:05,092 CIS 0041 QUEUE returned=2783 peak=2 age_max_us=19898 pending=1
+2026-12-28 20:42:05,092 CIS 0041 ACL age_hs=23 apto_10ms=1000 ping_tx=2 pong_rx=2
+2026-12-28 20:42:05,092 CIS 0041 PARENT acl=1 evt=1243 valid_evt=1243 ll_rx_opcode=19
+2026-12-28 20:42:05,247 SERIAL max_write_us=714
+2026-12-28 20:42:07,088 CIS 0040 FLOW sdu=2985 null=15 ack=2985 last_rx=3000
+2026-12-28 20:42:07,088 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=2896
+2026-12-28 20:42:07,088 CIS 0040 RECEPTION valid=2991 data_rx=2985 status_hdr=2097216 state=0
+2026-12-28 20:42:07,088 CIS 0040 ARQ first_ack=2886 retry1_ack=95 retry2_ack=4 failed=0
+2026-12-28 20:42:07,088 CIS 0040 TRY retry1=99 retry2=4 expired=0 min_lead_us=363
+2026-12-28 20:42:07,088 CIS 0040 PHASE0 sent=994 first_miss=28 failed=0 longest_run=0
+2026-12-28 20:42:07,088 CIS 0040 PHASE1 sent=995 first_miss=37 failed=0 longest_run=0
+2026-12-28 20:42:07,088 CIS 0040 PHASE2 sent=996 first_miss=34 failed=0 longest_run=0
+2026-12-28 20:42:07,088 CIS 0040 INPUT accepted=2986 seq_gap=1 duplicate=0 no_sdu=8
+2026-12-28 20:42:07,088 CIS 0040 QUEUE returned=2985 peak=2 age_max_us=17674 pending=1
+2026-12-28 20:42:07,088 CIS 0040 ACL age_hs=166 apto_10ms=1000 ping_tx=2 pong_rx=2
+2026-12-28 20:42:07,088 CIS 0040 PARENT acl=2 evt=1221 valid_evt=1221 ll_rx_opcode=19
+2026-12-28 20:42:07,092 CIS 0041 FLOW sdu=2981 null=19 ack=2980 last_rx=3000
+2026-12-28 20:42:07,092 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=2885
+2026-12-28 20:42:07,092 CIS 0041 RECEPTION valid=2986 data_rx=2980 status_hdr=2097216 state=0
+2026-12-28 20:42:07,092 CIS 0041 ARQ first_ack=2874 retry1_ack=106 retry2_ack=0 failed=1
+2026-12-28 20:42:07,092 CIS 0041 TRY retry1=107 retry2=1 expired=0 min_lead_us=363
+2026-12-28 20:42:07,092 CIS 0041 PHASE0 sent=993 first_miss=40 failed=1 longest_run=1
+2026-12-28 20:42:07,092 CIS 0041 PHASE1 sent=993 first_miss=35 failed=0 longest_run=1
+2026-12-28 20:42:07,092 CIS 0041 PHASE2 sent=995 first_miss=32 failed=0 longest_run=1
+2026-12-28 20:42:07,092 CIS 0041 INPUT accepted=2982 seq_gap=1 duplicate=0 no_sdu=13
+2026-12-28 20:42:07,092 CIS 0041 QUEUE returned=2981 peak=2 age_max_us=19898 pending=1
+2026-12-28 20:42:07,092 CIS 0041 ACL age_hs=87 apto_10ms=1000 ping_tx=2 pong_rx=2
+2026-12-28 20:42:07,092 CIS 0041 PARENT acl=1 evt=1309 valid_evt=1309 ll_rx_opcode=19
+2026-12-28 20:42:07,244 ISO packets=6000 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:42:07,244 SERIAL max_write_us=340
+2026-12-28 20:42:09,088 CIS 0040 FLOW sdu=3185 null=15 ack=3185 last_rx=3200
+2026-12-28 20:42:09,088 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=3084
+2026-12-28 20:42:09,088 CIS 0040 RECEPTION valid=3191 data_rx=3185 status_hdr=2097216 state=0
+2026-12-28 20:42:09,088 CIS 0040 ARQ first_ack=3074 retry1_ack=107 retry2_ack=4 failed=0
+2026-12-28 20:42:09,088 CIS 0040 TRY retry1=111 retry2=4 expired=0 min_lead_us=363
+2026-12-28 20:42:09,088 CIS 0040 PHASE0 sent=1061 first_miss=34 failed=0 longest_run=0
+2026-12-28 20:42:09,088 CIS 0040 PHASE1 sent=1062 first_miss=40 failed=0 longest_run=0
+2026-12-28 20:42:09,088 CIS 0040 PHASE2 sent=1062 first_miss=37 failed=0 longest_run=0
+2026-12-28 20:42:09,088 CIS 0040 INPUT accepted=3186 seq_gap=1 duplicate=0 no_sdu=8
+2026-12-28 20:42:09,088 CIS 0040 QUEUE returned=3185 peak=2 age_max_us=17674 pending=1
+2026-12-28 20:42:09,088 CIS 0040 ACL age_hs=38 apto_10ms=1000 ping_tx=2 pong_rx=2
+2026-12-28 20:42:09,088 CIS 0040 PARENT acl=2 evt=1289 valid_evt=1289 ll_rx_opcode=19
+2026-12-28 20:42:09,092 CIS 0041 FLOW sdu=3181 null=19 ack=3180 last_rx=3200
+2026-12-28 20:42:09,092 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=3081
+2026-12-28 20:42:09,092 CIS 0041 RECEPTION valid=3186 data_rx=3180 status_hdr=2097216 state=0
+2026-12-28 20:42:09,092 CIS 0041 ARQ first_ack=3070 retry1_ack=110 retry2_ack=0 failed=1
+2026-12-28 20:42:09,092 CIS 0041 TRY retry1=111 retry2=1 expired=0 min_lead_us=363
+2026-12-28 20:42:09,092 CIS 0041 PHASE0 sent=1060 first_miss=42 failed=1 longest_run=1
+2026-12-28 20:42:09,092 CIS 0041 PHASE1 sent=1060 first_miss=36 failed=0 longest_run=1
+2026-12-28 20:42:09,092 CIS 0041 PHASE2 sent=1061 first_miss=33 failed=0 longest_run=1
+2026-12-28 20:42:09,092 CIS 0041 INPUT accepted=3182 seq_gap=1 duplicate=0 no_sdu=13
+2026-12-28 20:42:09,092 CIS 0041 QUEUE returned=3181 peak=2 age_max_us=19898 pending=1
+2026-12-28 20:42:09,092 CIS 0041 ACL age_hs=151 apto_10ms=1000 ping_tx=3 pong_rx=3
+2026-12-28 20:42:09,092 CIS 0041 PARENT acl=1 evt=1375 valid_evt=1375 ll_rx_opcode=19
+2026-12-28 20:42:09,244 SERIAL max_write_us=567
+2026-12-28 20:42:09,744 ISO packets=6500 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:42:11,088 CIS 0040 FLOW sdu=3385 null=15 ack=3385 last_rx=3400
+2026-12-28 20:42:11,088 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=3276
+2026-12-28 20:42:11,088 CIS 0040 RECEPTION valid=3391 data_rx=3385 status_hdr=2097216 state=0
+2026-12-28 20:42:11,088 CIS 0040 ARQ first_ack=3266 retry1_ack=115 retry2_ack=4 failed=0
+2026-12-28 20:42:11,088 CIS 0040 TRY retry1=119 retry2=4 expired=0 min_lead_us=363
+2026-12-28 20:42:11,088 CIS 0040 PHASE0 sent=1128 first_miss=38 failed=0 longest_run=0
+2026-12-28 20:42:11,088 CIS 0040 PHASE1 sent=1128 first_miss=43 failed=0 longest_run=0
+2026-12-28 20:42:11,088 CIS 0040 PHASE2 sent=1129 first_miss=38 failed=0 longest_run=0
+2026-12-28 20:42:11,088 CIS 0040 INPUT accepted=3386 seq_gap=1 duplicate=0 no_sdu=8
+2026-12-28 20:42:11,088 CIS 0040 QUEUE returned=3385 peak=2 age_max_us=17674 pending=1
+2026-12-28 20:42:11,088 CIS 0040 ACL age_hs=102 apto_10ms=1000 ping_tx=3 pong_rx=3
+2026-12-28 20:42:11,088 CIS 0040 PARENT acl=2 evt=1355 valid_evt=1355 ll_rx_opcode=19
+2026-12-28 20:42:11,092 CIS 0041 FLOW sdu=3381 null=19 ack=3380 last_rx=3400
+2026-12-28 20:42:11,092 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=3275
+2026-12-28 20:42:11,092 CIS 0041 RECEPTION valid=3386 data_rx=3380 status_hdr=65600 state=0
+2026-12-28 20:42:11,092 CIS 0041 ARQ first_ack=3264 retry1_ack=116 retry2_ack=0 failed=1
+2026-12-28 20:42:11,093 CIS 0041 TRY retry1=117 retry2=1 expired=0 min_lead_us=363
+2026-12-28 20:42:11,093 CIS 0041 PHASE0 sent=1127 first_miss=45 failed=1 longest_run=1
+2026-12-28 20:42:11,093 CIS 0041 PHASE1 sent=1126 first_miss=38 failed=0 longest_run=1
+2026-12-28 20:42:11,093 CIS 0041 PHASE2 sent=1128 first_miss=34 failed=0 longest_run=1
+2026-12-28 20:42:11,093 CIS 0041 INPUT accepted=3382 seq_gap=1 duplicate=0 no_sdu=13
+2026-12-28 20:42:11,093 CIS 0041 QUEUE returned=3381 peak=2 age_max_us=19898 pending=1
+2026-12-28 20:42:11,093 CIS 0041 ACL age_hs=24 apto_10ms=1000 ping_tx=3 pong_rx=3
+2026-12-28 20:42:11,093 CIS 0041 PARENT acl=1 evt=1443 valid_evt=1443 ll_rx_opcode=19
+2026-12-28 20:42:11,243 SERIAL max_write_us=730
+2026-12-28 20:42:12,244 ISO packets=7000 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:42:13,088 CIS 0040 FLOW sdu=3585 null=15 ack=3585 last_rx=3600
+2026-12-28 20:42:13,088 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=3468
+2026-12-28 20:42:13,088 CIS 0040 RECEPTION valid=3591 data_rx=3585 status_hdr=2097216 state=0
+2026-12-28 20:42:13,088 CIS 0040 ARQ first_ack=3457 retry1_ack=124 retry2_ack=4 failed=0
+2026-12-28 20:42:13,088 CIS 0040 TRY retry1=128 retry2=4 expired=0 min_lead_us=363
+2026-12-28 20:42:13,088 CIS 0040 PHASE0 sent=1194 first_miss=40 failed=0 longest_run=0
+2026-12-28 20:42:13,088 CIS 0040 PHASE1 sent=1195 first_miss=46 failed=0 longest_run=0
+2026-12-28 20:42:13,088 CIS 0040 PHASE2 sent=1196 first_miss=42 failed=0 longest_run=0
+2026-12-28 20:42:13,088 CIS 0040 INPUT accepted=3586 seq_gap=1 duplicate=0 no_sdu=8
+2026-12-28 20:42:13,088 CIS 0040 QUEUE returned=3585 peak=2 age_max_us=17674 pending=1
+2026-12-28 20:42:13,088 CIS 0040 ACL age_hs=166 apto_10ms=1000 ping_tx=3 pong_rx=3
+2026-12-28 20:42:13,088 CIS 0040 PARENT acl=2 evt=1421 valid_evt=1421 ll_rx_opcode=19
+2026-12-28 20:42:13,092 CIS 0041 FLOW sdu=3581 null=19 ack=3580 last_rx=3600
+2026-12-28 20:42:13,092 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=3473
+2026-12-28 20:42:13,092 CIS 0041 RECEPTION valid=3586 data_rx=3580 status_hdr=2097216 state=0
+2026-12-28 20:42:13,092 CIS 0041 ARQ first_ack=3462 retry1_ack=118 retry2_ack=0 failed=1
+2026-12-28 20:42:13,092 CIS 0041 TRY retry1=119 retry2=1 expired=0 min_lead_us=363
+2026-12-28 20:42:13,092 CIS 0041 PHASE0 sent=1193 first_miss=45 failed=1 longest_run=1
+2026-12-28 20:42:13,092 CIS 0041 PHASE1 sent=1193 first_miss=39 failed=0 longest_run=1
+2026-12-28 20:42:13,092 CIS 0041 PHASE2 sent=1195 first_miss=35 failed=0 longest_run=1
+2026-12-28 20:42:13,092 CIS 0041 INPUT accepted=3582 seq_gap=1 duplicate=0 no_sdu=13
+2026-12-28 20:42:13,092 CIS 0041 QUEUE returned=3581 peak=2 age_max_us=19898 pending=1
+2026-12-28 20:42:13,092 CIS 0041 ACL age_hs=87 apto_10ms=1000 ping_tx=3 pong_rx=3
+2026-12-28 20:42:13,092 CIS 0041 PARENT acl=1 evt=1509 valid_evt=1509 ll_rx_opcode=19
+2026-12-28 20:42:13,244 SERIAL max_write_us=626
+2026-12-28 20:42:14,743 ISO packets=7500 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:42:15,088 CIS 0040 FLOW sdu=3785 null=15 ack=3785 last_rx=3800
+2026-12-28 20:42:15,088 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=3658
+2026-12-28 20:42:15,088 CIS 0040 RECEPTION valid=3791 data_rx=3785 status_hdr=2097216 state=0
+2026-12-28 20:42:15,088 CIS 0040 ARQ first_ack=3647 retry1_ack=134 retry2_ack=4 failed=0
+2026-12-28 20:42:15,088 CIS 0040 TRY retry1=138 retry2=4 expired=0 min_lead_us=363
+2026-12-28 20:42:15,088 CIS 0040 PHASE0 sent=1261 first_miss=46 failed=0 longest_run=0
+2026-12-28 20:42:15,088 CIS 0040 PHASE1 sent=1262 first_miss=49 failed=0 longest_run=0
+2026-12-28 20:42:15,088 CIS 0040 PHASE2 sent=1262 first_miss=43 failed=0 longest_run=0
+2026-12-28 20:42:15,088 CIS 0040 INPUT accepted=3786 seq_gap=1 duplicate=0 no_sdu=8
+2026-12-28 20:42:15,088 CIS 0040 QUEUE returned=3785 peak=2 age_max_us=17674 pending=1
+2026-12-28 20:42:15,088 CIS 0040 ACL age_hs=38 apto_10ms=1000 ping_tx=3 pong_rx=3
+2026-12-28 20:42:15,088 CIS 0040 PARENT acl=2 evt=1489 valid_evt=1489 ll_rx_opcode=19
+2026-12-28 20:42:15,092 CIS 0041 FLOW sdu=3781 null=19 ack=3780 last_rx=3800
+2026-12-28 20:42:15,092 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=3667
+2026-12-28 20:42:15,092 CIS 0041 RECEPTION valid=3786 data_rx=3780 status_hdr=2097216 state=0
+2026-12-28 20:42:15,092 CIS 0041 ARQ first_ack=3656 retry1_ack=124 retry2_ack=0 failed=1
+2026-12-28 20:42:15,092 CIS 0041 TRY retry1=125 retry2=1 expired=0 min_lead_us=363
+2026-12-28 20:42:15,092 CIS 0041 PHASE0 sent=1260 first_miss=48 failed=1 longest_run=1
+2026-12-28 20:42:15,092 CIS 0041 PHASE1 sent=1260 first_miss=40 failed=0 longest_run=1
+2026-12-28 20:42:15,092 CIS 0041 PHASE2 sent=1261 first_miss=37 failed=0 longest_run=1
+2026-12-28 20:42:15,092 CIS 0041 INPUT accepted=3782 seq_gap=1 duplicate=0 no_sdu=13
+2026-12-28 20:42:15,092 CIS 0041 QUEUE returned=3781 peak=2 age_max_us=19898 pending=1
+2026-12-28 20:42:15,092 CIS 0041 ACL age_hs=151 apto_10ms=1000 ping_tx=3 pong_rx=3
+2026-12-28 20:42:15,092 CIS 0041 PARENT acl=1 evt=1575 valid_evt=1575 ll_rx_opcode=19
+2026-12-28 20:42:15,244 SERIAL max_write_us=333
+2026-12-28 20:42:17,088 CIS 0040 FLOW sdu=3985 null=15 ack=3985 last_rx=4000
+2026-12-28 20:42:17,088 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=3848
+2026-12-28 20:42:17,088 CIS 0040 RECEPTION valid=3991 data_rx=3985 status_hdr=2097216 state=0
+2026-12-28 20:42:17,088 CIS 0040 ARQ first_ack=3835 retry1_ack=146 retry2_ack=4 failed=0
+2026-12-28 20:42:17,088 CIS 0040 TRY retry1=150 retry2=4 expired=0 min_lead_us=363
+2026-12-28 20:42:17,088 CIS 0040 PHASE0 sent=1328 first_miss=49 failed=0 longest_run=0
+2026-12-28 20:42:17,088 CIS 0040 PHASE1 sent=1328 first_miss=53 failed=0 longest_run=0
+2026-12-28 20:42:17,088 CIS 0040 PHASE2 sent=1329 first_miss=48 failed=0 longest_run=0
+2026-12-28 20:42:17,088 CIS 0040 INPUT accepted=3986 seq_gap=1 duplicate=0 no_sdu=8
+2026-12-28 20:42:17,089 CIS 0040 QUEUE returned=3985 peak=2 age_max_us=17674 pending=1
+2026-12-28 20:42:17,089 CIS 0040 ACL age_hs=102 apto_10ms=1000 ping_tx=3 pong_rx=3
+2026-12-28 20:42:17,089 CIS 0040 PARENT acl=2 evt=1555 valid_evt=1555 ll_rx_opcode=19
+2026-12-28 20:42:17,092 CIS 0041 FLOW sdu=3980 null=20 ack=3979 last_rx=4000
+2026-12-28 20:42:17,092 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=3857
+2026-12-28 20:42:17,092 CIS 0041 RECEPTION valid=3985 data_rx=3979 status_hdr=2097216 state=0
+2026-12-28 20:42:17,092 CIS 0041 ARQ first_ack=3846 retry1_ack=133 retry2_ack=0 failed=1
+2026-12-28 20:42:17,092 CIS 0041 TRY retry1=134 retry2=1 expired=0 min_lead_us=363
+2026-12-28 20:42:17,092 CIS 0041 PHASE0 sent=1326 first_miss=49 failed=1 longest_run=1
+2026-12-28 20:42:17,092 CIS 0041 PHASE1 sent=1326 first_miss=46 failed=0 longest_run=1
+2026-12-28 20:42:17,093 CIS 0041 PHASE2 sent=1328 first_miss=39 failed=0 longest_run=1
+2026-12-28 20:42:17,093 CIS 0041 INPUT accepted=3981 seq_gap=1 duplicate=0 no_sdu=14
+2026-12-28 20:42:17,093 CIS 0041 QUEUE returned=3980 peak=2 age_max_us=19898 pending=1
+2026-12-28 20:42:17,093 CIS 0041 ACL age_hs=23 apto_10ms=1000 ping_tx=3 pong_rx=3
+2026-12-28 20:42:17,093 CIS 0041 PARENT acl=1 evt=1643 valid_evt=1643 ll_rx_opcode=19
+2026-12-28 20:42:17,250 ISO packets=8000 handle=0040 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:42:17,250 SERIAL max_write_us=324
+2026-12-28 20:42:19,088 CIS 0040 FLOW sdu=4184 null=16 ack=4184 last_rx=4200
+2026-12-28 20:42:19,088 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=4044
+2026-12-28 20:42:19,088 CIS 0040 RECEPTION valid=4190 data_rx=4184 status_hdr=2097216 state=0
+2026-12-28 20:42:19,088 CIS 0040 ARQ first_ack=4031 retry1_ack=149 retry2_ack=4 failed=0
+2026-12-28 20:42:19,088 CIS 0040 TRY retry1=153 retry2=4 expired=0 min_lead_us=363
+2026-12-28 20:42:19,088 CIS 0040 PHASE0 sent=1394 first_miss=49 failed=0 longest_run=0
+2026-12-28 20:42:19,089 CIS 0040 PHASE1 sent=1395 first_miss=55 failed=0 longest_run=0
+2026-12-28 20:42:19,089 CIS 0040 PHASE2 sent=1395 first_miss=49 failed=0 longest_run=0
+2026-12-28 20:42:19,089 CIS 0040 INPUT accepted=4185 seq_gap=1 duplicate=0 no_sdu=9
+2026-12-28 20:42:19,089 CIS 0040 QUEUE returned=4184 peak=2 age_max_us=19162 pending=1
+2026-12-28 20:42:19,089 CIS 0040 ACL age_hs=358 apto_10ms=1000 ping_tx=3 pong_rx=3
+2026-12-28 20:42:19,089 CIS 0040 PARENT acl=2 evt=1621 valid_evt=1619 ll_rx_opcode=19
+2026-12-28 20:42:19,092 CIS 0041 FLOW sdu=4179 null=21 ack=4178 last_rx=4200
+2026-12-28 20:42:19,092 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=4052
+2026-12-28 20:42:19,092 CIS 0041 RECEPTION valid=4184 data_rx=4178 status_hdr=2097216 state=0
+2026-12-28 20:42:19,092 CIS 0041 ARQ first_ack=4041 retry1_ack=137 retry2_ack=0 failed=1
+2026-12-28 20:42:19,092 CIS 0041 TRY retry1=138 retry2=1 expired=0 min_lead_us=363
+2026-12-28 20:42:19,092 CIS 0041 PHASE0 sent=1392 first_miss=50 failed=1 longest_run=1
+2026-12-28 20:42:19,092 CIS 0041 PHASE1 sent=1392 first_miss=47 failed=0 longest_run=1
+2026-12-28 20:42:19,092 CIS 0041 PHASE2 sent=1395 first_miss=41 failed=0 longest_run=1
+2026-12-28 20:42:19,092 CIS 0041 INPUT accepted=4180 seq_gap=1 duplicate=0 no_sdu=15
+2026-12-28 20:42:19,092 CIS 0041 QUEUE returned=4179 peak=2 age_max_us=19898 pending=1
+2026-12-28 20:42:19,092 CIS 0041 ACL age_hs=87 apto_10ms=1000 ping_tx=4 pong_rx=4
+2026-12-28 20:42:19,092 CIS 0041 PARENT acl=1 evt=1709 valid_evt=1709 ll_rx_opcode=19
+2026-12-28 20:42:19,260 SERIAL max_write_us=497
+2026-12-28 20:42:19,764 ISO packets=8500 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:42:21,088 CIS 0040 FLOW sdu=4384 null=16 ack=4383 last_rx=4400
+2026-12-28 20:42:21,088 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=4235
+2026-12-28 20:42:21,088 CIS 0040 RECEPTION valid=4389 data_rx=4383 status_hdr=2097216 state=0
+2026-12-28 20:42:21,088 CIS 0040 ARQ first_ack=4222 retry1_ack=157 retry2_ack=4 failed=1
+2026-12-28 20:42:21,088 CIS 0040 TRY retry1=161 retry2=5 expired=1 min_lead_us=363
+2026-12-28 20:42:21,089 CIS 0040 PHASE0 sent=1461 first_miss=51 failed=0 longest_run=1
+2026-12-28 20:42:21,089 CIS 0040 PHASE1 sent=1462 first_miss=58 failed=0 longest_run=1
+2026-12-28 20:42:21,089 CIS 0040 PHASE2 sent=1461 first_miss=53 failed=1 longest_run=1
+2026-12-28 20:42:21,089 CIS 0040 INPUT accepted=4385 seq_gap=1 duplicate=0 no_sdu=9
+2026-12-28 20:42:21,089 CIS 0040 QUEUE returned=4384 peak=2 age_max_us=19162 pending=1
+2026-12-28 20:42:21,089 CIS 0040 ACL age_hs=38 apto_10ms=1000 ping_tx=4 pong_rx=4
+2026-12-28 20:42:21,089 CIS 0040 PARENT acl=2 evt=1689 valid_evt=1689 ll_rx_opcode=19
+2026-12-28 20:42:21,092 CIS 0041 FLOW sdu=4378 null=22 ack=4377 last_rx=4400
+2026-12-28 20:42:21,092 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=4249
+2026-12-28 20:42:21,092 CIS 0041 RECEPTION valid=4383 data_rx=4377 status_hdr=2097216 state=0
+2026-12-28 20:42:21,092 CIS 0041 ARQ first_ack=4238 retry1_ack=139 retry2_ack=0 failed=1
+2026-12-28 20:42:21,092 CIS 0041 TRY retry1=140 retry2=1 expired=0 min_lead_us=363
+2026-12-28 20:42:21,092 CIS 0041 PHASE0 sent=1458 first_miss=50 failed=1 longest_run=1
+2026-12-28 20:42:21,092 CIS 0041 PHASE1 sent=1459 first_miss=49 failed=0 longest_run=1
+2026-12-28 20:42:21,092 CIS 0041 PHASE2 sent=1461 first_miss=41 failed=0 longest_run=1
+2026-12-28 20:42:21,092 CIS 0041 INPUT accepted=4379 seq_gap=1 duplicate=0 no_sdu=16
+2026-12-28 20:42:21,093 CIS 0041 QUEUE returned=4378 peak=2 age_max_us=19898 pending=1
+2026-12-28 20:42:21,093 CIS 0041 ACL age_hs=151 apto_10ms=1000 ping_tx=4 pong_rx=4
+2026-12-28 20:42:21,093 CIS 0041 PARENT acl=1 evt=1775 valid_evt=1775 ll_rx_opcode=19
+2026-12-28 20:42:21,264 SERIAL max_write_us=1173
+2026-12-28 20:42:22,269 ISO packets=9000 handle=0040 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:42:23,090 CIS 0040 FLOW sdu=4583 null=17 ack=4582 last_rx=4600
+2026-12-28 20:42:23,090 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=4430
+2026-12-28 20:42:23,090 CIS 0040 RECEPTION valid=4588 data_rx=4582 status_hdr=65616 state=16384
+2026-12-28 20:42:23,090 CIS 0040 ARQ first_ack=4416 retry1_ack=162 retry2_ack=4 failed=1
+2026-12-28 20:42:23,090 CIS 0040 TRY retry1=166 retry2=5 expired=1 min_lead_us=363
+2026-12-28 20:42:23,090 CIS 0040 PHASE0 sent=1527 first_miss=52 failed=0 longest_run=1
+2026-12-28 20:42:23,090 CIS 0040 PHASE1 sent=1528 first_miss=60 failed=0 longest_run=1
+2026-12-28 20:42:23,090 CIS 0040 PHASE2 sent=1528 first_miss=55 failed=1 longest_run=1
+2026-12-28 20:42:23,090 CIS 0040 INPUT accepted=4584 seq_gap=1 duplicate=0 no_sdu=10
+2026-12-28 20:42:23,090 CIS 0040 QUEUE returned=4583 peak=2 age_max_us=19162 pending=1
+2026-12-28 20:42:23,090 CIS 0040 ACL age_hs=108 apto_10ms=1000 ping_tx=4 pong_rx=4
+2026-12-28 20:42:23,090 CIS 0040 PARENT acl=2 evt=1755 valid_evt=1755 ll_rx_opcode=19
+2026-12-28 20:42:23,092 CIS 0041 FLOW sdu=4578 null=22 ack=4577 last_rx=4600
+2026-12-28 20:42:23,093 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=4440
+2026-12-28 20:42:23,093 CIS 0041 RECEPTION valid=4583 data_rx=4577 status_hdr=2097216 state=0
+2026-12-28 20:42:23,093 CIS 0041 ARQ first_ack=4429 retry1_ack=148 retry2_ack=0 failed=1
+2026-12-28 20:42:23,093 CIS 0041 TRY retry1=149 retry2=1 expired=0 min_lead_us=363
+2026-12-28 20:42:23,093 CIS 0041 PHASE0 sent=1525 first_miss=52 failed=1 longest_run=1
+2026-12-28 20:42:23,093 CIS 0041 PHASE1 sent=1525 first_miss=53 failed=0 longest_run=1
+2026-12-28 20:42:23,093 CIS 0041 PHASE2 sent=1528 first_miss=44 failed=0 longest_run=1
+2026-12-28 20:42:23,093 CIS 0041 INPUT accepted=4579 seq_gap=1 duplicate=0 no_sdu=16
+2026-12-28 20:42:23,093 CIS 0041 QUEUE returned=4578 peak=2 age_max_us=19898 pending=1
+2026-12-28 20:42:23,093 CIS 0041 ACL age_hs=23 apto_10ms=1000 ping_tx=4 pong_rx=4
+2026-12-28 20:42:23,093 CIS 0041 PARENT acl=1 evt=1843 valid_evt=1843 ll_rx_opcode=19
+2026-12-28 20:42:23,270 SERIAL max_write_us=340
+2026-12-28 20:42:24,783 ISO packets=9500 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:42:25,089 CIS 0040 FLOW sdu=4782 null=18 ack=4781 last_rx=4800
+2026-12-28 20:42:25,089 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=4624
+2026-12-28 20:42:25,089 CIS 0040 RECEPTION valid=4787 data_rx=4781 status_hdr=2097216 state=0
+2026-12-28 20:42:25,090 CIS 0040 ARQ first_ack=4610 retry1_ack=167 retry2_ack=4 failed=1
+2026-12-28 20:42:25,090 CIS 0040 TRY retry1=171 retry2=5 expired=1 min_lead_us=363
+2026-12-28 20:42:25,090 CIS 0040 PHASE0 sent=1593 first_miss=53 failed=0 longest_run=1
+2026-12-28 20:42:25,090 CIS 0040 PHASE1 sent=1595 first_miss=60 failed=0 longest_run=1
+2026-12-28 20:42:25,090 CIS 0040 PHASE2 sent=1594 first_miss=59 failed=1 longest_run=1
+2026-12-28 20:42:25,090 CIS 0040 INPUT accepted=4783 seq_gap=2 duplicate=0 no_sdu=11
+2026-12-28 20:42:25,090 CIS 0040 QUEUE returned=4782 peak=2 age_max_us=19162 pending=1
+2026-12-28 20:42:25,090 CIS 0040 ACL age_hs=166 apto_10ms=1000 ping_tx=4 pong_rx=4
+2026-12-28 20:42:25,090 CIS 0040 PARENT acl=2 evt=1821 valid_evt=1821 ll_rx_opcode=19
+2026-12-28 20:42:25,092 CIS 0041 FLOW sdu=4776 null=24 ack=4775 last_rx=4800
+2026-12-28 20:42:25,092 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=4632
+2026-12-28 20:42:25,092 CIS 0041 RECEPTION valid=4781 data_rx=4775 status_hdr=2097216 state=0
+2026-12-28 20:42:25,092 CIS 0041 ARQ first_ack=4621 retry1_ack=154 retry2_ack=0 failed=1
+2026-12-28 20:42:25,092 CIS 0041 TRY retry1=155 retry2=1 expired=0 min_lead_us=363
+2026-12-28 20:42:25,092 CIS 0041 PHASE0 sent=1591 first_miss=53 failed=1 longest_run=1
+2026-12-28 20:42:25,093 CIS 0041 PHASE1 sent=1591 first_miss=56 failed=0 longest_run=1
+2026-12-28 20:42:25,093 CIS 0041 PHASE2 sent=1594 first_miss=46 failed=0 longest_run=1
+2026-12-28 20:42:25,093 CIS 0041 INPUT accepted=4777 seq_gap=2 duplicate=0 no_sdu=18
+2026-12-28 20:42:25,093 CIS 0041 QUEUE returned=4776 peak=2 age_max_us=19898 pending=1
+2026-12-28 20:42:25,093 CIS 0041 ACL age_hs=87 apto_10ms=1000 ping_tx=4 pong_rx=4
+2026-12-28 20:42:25,093 CIS 0041 PARENT acl=1 evt=1909 valid_evt=1909 ll_rx_opcode=19
+2026-12-28 20:42:25,284 SERIAL max_write_us=937
+2026-12-28 20:42:27,088 CIS 0040 FLOW sdu=4982 null=18 ack=4981 last_rx=5000
+2026-12-28 20:42:27,088 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=4819
+2026-12-28 20:42:27,088 CIS 0040 RECEPTION valid=4987 data_rx=4981 status_hdr=2097216 state=0
+2026-12-28 20:42:27,089 CIS 0040 ARQ first_ack=4805 retry1_ack=172 retry2_ack=4 failed=1
+2026-12-28 20:42:27,089 CIS 0040 TRY retry1=176 retry2=5 expired=1 min_lead_us=363
+2026-12-28 20:42:27,089 CIS 0040 PHASE0 sent=1660 first_miss=56 failed=0 longest_run=1
+2026-12-28 20:42:27,089 CIS 0040 PHASE1 sent=1662 first_miss=62 failed=0 longest_run=1
+2026-12-28 20:42:27,089 CIS 0040 PHASE2 sent=1660 first_miss=59 failed=1 longest_run=1
+2026-12-28 20:42:27,089 CIS 0040 INPUT accepted=4983 seq_gap=2 duplicate=0 no_sdu=11
+2026-12-28 20:42:27,089 CIS 0040 QUEUE returned=4982 peak=2 age_max_us=19162 pending=1
+2026-12-28 20:42:27,089 CIS 0040 ACL age_hs=38 apto_10ms=1000 ping_tx=4 pong_rx=4
+2026-12-28 20:42:27,089 CIS 0040 PARENT acl=2 evt=1889 valid_evt=1889 ll_rx_opcode=19
+2026-12-28 20:42:27,092 CIS 0041 FLOW sdu=4976 null=24 ack=4975 last_rx=5000
+2026-12-28 20:42:27,092 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=4824
+2026-12-28 20:42:27,092 CIS 0041 RECEPTION valid=4981 data_rx=4975 status_hdr=2097216 state=0
+2026-12-28 20:42:27,092 CIS 0041 ARQ first_ack=4813 retry1_ack=162 retry2_ack=0 failed=1
+2026-12-28 20:42:27,092 CIS 0041 TRY retry1=163 retry2=1 expired=0 min_lead_us=356
+2026-12-28 20:42:27,092 CIS 0041 PHASE0 sent=1658 first_miss=55 failed=1 longest_run=1
+2026-12-28 20:42:27,093 CIS 0041 PHASE1 sent=1658 first_miss=58 failed=0 longest_run=1
+2026-12-28 20:42:27,093 CIS 0041 PHASE2 sent=1660 first_miss=50 failed=0 longest_run=1
+2026-12-28 20:42:27,093 CIS 0041 INPUT accepted=4977 seq_gap=2 duplicate=0 no_sdu=18
+2026-12-28 20:42:27,093 CIS 0041 QUEUE returned=4976 peak=2 age_max_us=19898 pending=1
+2026-12-28 20:42:27,093 CIS 0041 ACL age_hs=151 apto_10ms=1000 ping_tx=4 pong_rx=4
+2026-12-28 20:42:27,093 CIS 0041 PARENT acl=1 evt=1975 valid_evt=1975 ll_rx_opcode=19
+2026-12-28 20:42:27,284 ISO packets=10000 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:42:27,285 SERIAL max_write_us=953
+2026-12-28 20:42:29,088 CIS 0040 FLOW sdu=5179 null=21 ack=5178 last_rx=5200
+2026-12-28 20:42:29,088 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=5009
+2026-12-28 20:42:29,089 CIS 0040 RECEPTION valid=5185 data_rx=5178 status_hdr=2097216 state=0
+2026-12-28 20:42:29,089 CIS 0040 ARQ first_ack=4994 retry1_ack=180 retry2_ack=4 failed=1
+2026-12-28 20:42:29,089 CIS 0040 TRY retry1=184 retry2=5 expired=1 min_lead_us=363
+2026-12-28 20:42:29,089 CIS 0040 PHASE0 sent=1726 first_miss=58 failed=0 longest_run=1
+2026-12-28 20:42:29,089 CIS 0040 PHASE1 sent=1727 first_miss=66 failed=0 longest_run=1
+2026-12-28 20:42:29,089 CIS 0040 PHASE2 sent=1726 first_miss=61 failed=1 longest_run=1
+2026-12-28 20:42:29,089 CIS 0040 INPUT accepted=5180 seq_gap=2 duplicate=0 no_sdu=14
+2026-12-28 20:42:29,089 CIS 0040 QUEUE returned=5179 peak=2 age_max_us=19162 pending=1
+2026-12-28 20:42:29,089 CIS 0040 ACL age_hs=102 apto_10ms=1000 ping_tx=4 pong_rx=4
+2026-12-28 20:42:29,089 CIS 0040 PARENT acl=2 evt=1955 valid_evt=1955 ll_rx_opcode=19
+2026-12-28 20:42:29,092 CIS 0041 FLOW sdu=5173 null=27 ack=5172 last_rx=5200
+2026-12-28 20:42:29,092 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=5021
+2026-12-28 20:42:29,092 CIS 0041 RECEPTION valid=5180 data_rx=5172 status_hdr=2097216 state=0
+2026-12-28 20:42:29,092 CIS 0041 ARQ first_ack=5008 retry1_ack=164 retry2_ack=0 failed=1
+2026-12-28 20:42:29,092 CIS 0041 TRY retry1=165 retry2=1 expired=0 min_lead_us=356
+2026-12-28 20:42:29,092 CIS 0041 PHASE0 sent=1724 first_miss=56 failed=1 longest_run=1
+2026-12-28 20:42:29,093 CIS 0041 PHASE1 sent=1723 first_miss=59 failed=0 longest_run=1
+2026-12-28 20:42:29,093 CIS 0041 PHASE2 sent=1726 first_miss=50 failed=0 longest_run=1
+2026-12-28 20:42:29,093 CIS 0041 INPUT accepted=5174 seq_gap=2 duplicate=0 no_sdu=21
+2026-12-28 20:42:29,093 CIS 0041 QUEUE returned=5173 peak=2 age_max_us=19898 pending=1
+2026-12-28 20:42:29,093 CIS 0041 ACL age_hs=23 apto_10ms=1000 ping_tx=5 pong_rx=5
+2026-12-28 20:42:29,093 CIS 0041 PARENT acl=1 evt=2043 valid_evt=2043 ll_rx_opcode=19
+2026-12-28 20:42:29,314 SERIAL max_write_us=946
+2026-12-28 20:42:29,815 ISO packets=10500 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:42:31,088 CIS 0040 FLOW sdu=5375 null=25 ack=5374 last_rx=5400
+2026-12-28 20:42:31,088 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=5204
+2026-12-28 20:42:31,088 CIS 0040 RECEPTION valid=5384 data_rx=5374 status_hdr=2097216 state=0
+2026-12-28 20:42:31,089 CIS 0040 ARQ first_ack=5186 retry1_ack=184 retry2_ack=4 failed=1
+2026-12-28 20:42:31,089 CIS 0040 TRY retry1=188 retry2=5 expired=1 min_lead_us=363
+2026-12-28 20:42:31,089 CIS 0040 PHASE0 sent=1790 first_miss=59 failed=0 longest_run=1
+2026-12-28 20:42:31,089 CIS 0040 PHASE1 sent=1793 first_miss=66 failed=0 longest_run=1
+2026-12-28 20:42:31,089 CIS 0040 PHASE2 sent=1792 first_miss=64 failed=1 longest_run=1
+2026-12-28 20:42:31,089 CIS 0040 INPUT accepted=5376 seq_gap=3 duplicate=0 no_sdu=18
+2026-12-28 20:42:31,089 CIS 0040 QUEUE returned=5375 peak=2 age_max_us=19162 pending=1
+2026-12-28 20:42:31,089 CIS 0040 ACL age_hs=166 apto_10ms=1000 ping_tx=5 pong_rx=5
+2026-12-28 20:42:31,089 CIS 0040 PARENT acl=2 evt=2021 valid_evt=2021 ll_rx_opcode=19
+2026-12-28 20:42:31,092 CIS 0041 FLOW sdu=5369 null=31 ack=5368 last_rx=5400
+2026-12-28 20:42:31,092 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=5212
+2026-12-28 20:42:31,092 CIS 0041 RECEPTION valid=5379 data_rx=5368 status_hdr=2097216 state=0
+2026-12-28 20:42:31,092 CIS 0041 ARQ first_ack=5196 retry1_ack=172 retry2_ack=0 failed=1
+2026-12-28 20:42:31,092 CIS 0041 TRY retry1=173 retry2=1 expired=0 min_lead_us=356
+2026-12-28 20:42:31,093 CIS 0041 PHASE0 sent=1788 first_miss=62 failed=1 longest_run=1
+2026-12-28 20:42:31,093 CIS 0041 PHASE1 sent=1789 first_miss=60 failed=0 longest_run=1
+2026-12-28 20:42:31,093 CIS 0041 PHASE2 sent=1792 first_miss=51 failed=0 longest_run=1
+2026-12-28 20:42:31,093 CIS 0041 INPUT accepted=5370 seq_gap=2 duplicate=0 no_sdu=25
+2026-12-28 20:42:31,093 CIS 0041 QUEUE returned=5369 peak=2 age_max_us=19898 pending=1
+2026-12-28 20:42:31,093 CIS 0041 ACL age_hs=87 apto_10ms=1000 ping_tx=5 pong_rx=5
+2026-12-28 20:42:31,093 CIS 0041 PARENT acl=1 evt=2109 valid_evt=2109 ll_rx_opcode=19
+2026-12-28 20:42:31,354 SERIAL max_write_us=367
+2026-12-28 20:42:32,369 ISO packets=11000 handle=0040 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:42:33,088 CIS 0040 FLOW sdu=5573 null=27 ack=5572 last_rx=5600
+2026-12-28 20:42:33,089 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=5397
+2026-12-28 20:42:33,089 CIS 0040 RECEPTION valid=5582 data_rx=5572 status_hdr=2097216 state=0
+2026-12-28 20:42:33,089 CIS 0040 ARQ first_ack=5379 retry1_ack=189 retry2_ack=4 failed=1
+2026-12-28 20:42:33,089 CIS 0040 TRY retry1=193 retry2=5 expired=1 min_lead_us=363
+2026-12-28 20:42:33,089 CIS 0040 PHASE0 sent=1857 first_miss=60 failed=0 longest_run=1
+2026-12-28 20:42:33,089 CIS 0040 PHASE1 sent=1859 first_miss=69 failed=0 longest_run=1
+2026-12-28 20:42:33,089 CIS 0040 PHASE2 sent=1857 first_miss=65 failed=1 longest_run=1
+2026-12-28 20:42:33,089 CIS 0040 INPUT accepted=5574 seq_gap=4 duplicate=0 no_sdu=20
+2026-12-28 20:42:33,089 CIS 0040 QUEUE returned=5573 peak=2 age_max_us=19162 pending=1
+2026-12-28 20:42:33,089 CIS 0040 ACL age_hs=38 apto_10ms=1000 ping_tx=5 pong_rx=5
+2026-12-28 20:42:33,089 CIS 0040 PARENT acl=2 evt=2089 valid_evt=2089 ll_rx_opcode=19
+2026-12-28 20:42:33,092 CIS 0041 FLOW sdu=5567 null=33 ack=5566 last_rx=5600
+2026-12-28 20:42:33,093 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=5403
+2026-12-28 20:42:33,093 CIS 0041 RECEPTION valid=5578 data_rx=5566 status_hdr=2097216 state=0
+2026-12-28 20:42:33,093 CIS 0041 ARQ first_ack=5386 retry1_ack=180 retry2_ack=0 failed=1
+2026-12-28 20:42:33,093 CIS 0041 TRY retry1=181 retry2=1 expired=0 min_lead_us=356
+2026-12-28 20:42:33,093 CIS 0041 PHASE0 sent=1855 first_miss=64 failed=1 longest_run=1
+2026-12-28 20:42:33,093 CIS 0041 PHASE1 sent=1855 first_miss=62 failed=0 longest_run=1
+2026-12-28 20:42:33,093 CIS 0041 PHASE2 sent=1857 first_miss=55 failed=0 longest_run=1
+2026-12-28 20:42:33,093 CIS 0041 INPUT accepted=5568 seq_gap=2 duplicate=0 no_sdu=27
+2026-12-28 20:42:33,093 CIS 0041 QUEUE returned=5567 peak=2 age_max_us=19898 pending=1
+2026-12-28 20:42:33,093 CIS 0041 ACL age_hs=151 apto_10ms=1000 ping_tx=5 pong_rx=5
+2026-12-28 20:42:33,093 CIS 0041 PARENT acl=1 evt=2175 valid_evt=2175 ll_rx_opcode=19
+2026-12-28 20:42:33,374 SERIAL max_write_us=1063
+2026-12-28 20:42:34,884 ISO packets=11500 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:42:35,088 CIS 0040 FLOW sdu=5772 null=28 ack=5771 last_rx=5800
+2026-12-28 20:42:35,089 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=5590
+2026-12-28 20:42:35,089 CIS 0040 RECEPTION valid=5781 data_rx=5771 status_hdr=2097216 state=0
+2026-12-28 20:42:35,089 CIS 0040 ARQ first_ack=5571 retry1_ack=196 retry2_ack=4 failed=1
+2026-12-28 20:42:35,089 CIS 0040 TRY retry1=200 retry2=5 expired=1 min_lead_us=363
+2026-12-28 20:42:35,089 CIS 0040 PHASE0 sent=1924 first_miss=63 failed=0 longest_run=1
+2026-12-28 20:42:35,089 CIS 0040 PHASE1 sent=1924 first_miss=71 failed=0 longest_run=1
+2026-12-28 20:42:35,089 CIS 0040 PHASE2 sent=1924 first_miss=67 failed=1 longest_run=1
+2026-12-28 20:42:35,089 CIS 0040 INPUT accepted=5773 seq_gap=5 duplicate=0 no_sdu=21
+2026-12-28 20:42:35,089 CIS 0040 QUEUE returned=5772 peak=2 age_max_us=19721 pending=1
+2026-12-28 20:42:35,089 CIS 0040 ACL age_hs=102 apto_10ms=1000 ping_tx=5 pong_rx=5
+2026-12-28 20:42:35,089 CIS 0040 PARENT acl=2 evt=2155 valid_evt=2155 ll_rx_opcode=19
+2026-12-28 20:42:35,092 CIS 0041 FLOW sdu=5766 null=34 ack=5765 last_rx=5800
+2026-12-28 20:42:35,093 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=5598
+2026-12-28 20:42:35,093 CIS 0041 RECEPTION valid=5777 data_rx=5765 status_hdr=2097216 state=0
+2026-12-28 20:42:35,093 CIS 0041 ARQ first_ack=5581 retry1_ack=184 retry2_ack=0 failed=1
+2026-12-28 20:42:35,093 CIS 0041 TRY retry1=185 retry2=1 expired=0 min_lead_us=356
+2026-12-28 20:42:35,093 CIS 0041 PHASE0 sent=1921 first_miss=66 failed=1 longest_run=1
+2026-12-28 20:42:35,093 CIS 0041 PHASE1 sent=1921 first_miss=64 failed=0 longest_run=1
+2026-12-28 20:42:35,093 CIS 0041 PHASE2 sent=1924 first_miss=55 failed=0 longest_run=1
+2026-12-28 20:42:35,093 CIS 0041 INPUT accepted=5767 seq_gap=3 duplicate=0 no_sdu=28
+2026-12-28 20:42:35,093 CIS 0041 QUEUE returned=5766 peak=2 age_max_us=19898 pending=1
+2026-12-28 20:42:35,093 CIS 0041 ACL age_hs=23 apto_10ms=1000 ping_tx=5 pong_rx=5
+2026-12-28 20:42:35,093 CIS 0041 PARENT acl=1 evt=2243 valid_evt=2243 ll_rx_opcode=19
+2026-12-28 20:42:35,384 SERIAL max_write_us=344
+2026-12-28 20:42:37,088 CIS 0040 FLOW sdu=5972 null=28 ack=5971 last_rx=6000
+2026-12-28 20:42:37,089 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=5779
+2026-12-28 20:42:37,089 CIS 0040 RECEPTION valid=5981 data_rx=5971 status_hdr=2097216 state=0
+2026-12-28 20:42:37,089 CIS 0040 ARQ first_ack=5759 retry1_ack=207 retry2_ack=5 failed=1
+2026-12-28 20:42:37,089 CIS 0040 TRY retry1=212 retry2=6 expired=1 min_lead_us=363
+2026-12-28 20:42:37,089 CIS 0040 PHASE0 sent=1990 first_miss=64 failed=0 longest_run=1
+2026-12-28 20:42:37,089 CIS 0040 PHASE1 sent=1991 first_miss=76 failed=0 longest_run=1
+2026-12-28 20:42:37,089 CIS 0040 PHASE2 sent=1991 first_miss=73 failed=1 longest_run=1
+2026-12-28 20:42:37,089 CIS 0040 INPUT accepted=5973 seq_gap=5 duplicate=0 no_sdu=21
+2026-12-28 20:42:37,089 CIS 0040 QUEUE returned=5972 peak=2 age_max_us=19721 pending=1
+2026-12-28 20:42:37,089 CIS 0040 ACL age_hs=166 apto_10ms=1000 ping_tx=5 pong_rx=5
+2026-12-28 20:42:37,089 CIS 0040 PARENT acl=2 evt=2221 valid_evt=2221 ll_rx_opcode=19
+2026-12-28 20:42:37,092 CIS 0041 FLOW sdu=5966 null=34 ack=5965 last_rx=6000
+2026-12-28 20:42:37,093 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=5793
+2026-12-28 20:42:37,093 CIS 0041 RECEPTION valid=5977 data_rx=5965 status_hdr=2097216 state=0
+2026-12-28 20:42:37,093 CIS 0041 ARQ first_ack=5776 retry1_ack=188 retry2_ack=1 failed=1
+2026-12-28 20:42:37,093 CIS 0041 TRY retry1=190 retry2=2 expired=0 min_lead_us=356
+2026-12-28 20:42:37,093 CIS 0041 PHASE0 sent=1987 first_miss=69 failed=1 longest_run=1
+2026-12-28 20:42:37,093 CIS 0041 PHASE1 sent=1988 first_miss=64 failed=0 longest_run=1
+2026-12-28 20:42:37,093 CIS 0041 PHASE2 sent=1991 first_miss=57 failed=0 longest_run=1
+2026-12-28 20:42:37,093 CIS 0041 INPUT accepted=5967 seq_gap=3 duplicate=0 no_sdu=28
+2026-12-28 20:42:37,093 CIS 0041 QUEUE returned=5966 peak=2 age_max_us=19898 pending=1
+2026-12-28 20:42:37,093 CIS 0041 ACL age_hs=87 apto_10ms=1000 ping_tx=5 pong_rx=5
+2026-12-28 20:42:37,093 CIS 0041 PARENT acl=1 evt=2309 valid_evt=2309 ll_rx_opcode=19
+2026-12-28 20:42:37,384 ISO packets=12000 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:42:37,384 SERIAL max_write_us=341
+2026-12-28 20:42:39,089 CIS 0040 FLOW sdu=6172 null=28 ack=6171 last_rx=6200
+2026-12-28 20:42:39,089 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=5969
+2026-12-28 20:42:39,089 CIS 0040 RECEPTION valid=6181 data_rx=6171 status_hdr=2097216 state=0
+2026-12-28 20:42:39,089 CIS 0040 ARQ first_ack=5948 retry1_ack=218 retry2_ack=5 failed=1
+2026-12-28 20:42:39,089 CIS 0040 TRY retry1=223 retry2=6 expired=1 min_lead_us=363
+2026-12-28 20:42:39,089 CIS 0040 PHASE0 sent=2057 first_miss=68 failed=0 longest_run=1
+2026-12-28 20:42:39,089 CIS 0040 PHASE1 sent=2058 first_miss=79 failed=0 longest_run=1
+2026-12-28 20:42:39,089 CIS 0040 PHASE2 sent=2057 first_miss=77 failed=1 longest_run=1
+2026-12-28 20:42:39,089 CIS 0040 INPUT accepted=6173 seq_gap=5 duplicate=0 no_sdu=21
+2026-12-28 20:42:39,089 CIS 0040 QUEUE returned=6172 peak=2 age_max_us=19721 pending=1
+2026-12-28 20:42:39,089 CIS 0040 ACL age_hs=38 apto_10ms=1000 ping_tx=5 pong_rx=5
+2026-12-28 20:42:39,089 CIS 0040 PARENT acl=2 evt=2289 valid_evt=2289 ll_rx_opcode=19
+2026-12-28 20:42:39,092 CIS 0041 FLOW sdu=6166 null=34 ack=6165 last_rx=6200
+2026-12-28 20:42:39,093 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=5986
+2026-12-28 20:42:39,093 CIS 0041 RECEPTION valid=6177 data_rx=6165 status_hdr=2097216 state=0
+2026-12-28 20:42:39,093 CIS 0041 ARQ first_ack=5969 retry1_ack=195 retry2_ack=1 failed=1
+2026-12-28 20:42:39,093 CIS 0041 TRY retry1=197 retry2=2 expired=0 min_lead_us=356
+2026-12-28 20:42:39,093 CIS 0041 PHASE0 sent=2054 first_miss=72 failed=1 longest_run=1
+2026-12-28 20:42:39,093 CIS 0041 PHASE1 sent=2055 first_miss=66 failed=0 longest_run=1
+2026-12-28 20:42:39,093 CIS 0041 PHASE2 sent=2057 first_miss=59 failed=0 longest_run=1
+2026-12-28 20:42:39,093 CIS 0041 INPUT accepted=6167 seq_gap=3 duplicate=0 no_sdu=28
+2026-12-28 20:42:39,093 CIS 0041 QUEUE returned=6166 peak=2 age_max_us=19898 pending=1
+2026-12-28 20:42:39,093 CIS 0041 ACL age_hs=151 apto_10ms=1000 ping_tx=6 pong_rx=6
+2026-12-28 20:42:39,093 CIS 0041 PARENT acl=1 evt=2375 valid_evt=2375 ll_rx_opcode=19
+2026-12-28 20:42:39,385 SERIAL max_write_us=1260
+2026-12-28 20:42:39,890 ISO packets=12500 handle=0040 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:42:41,089 CIS 0040 FLOW sdu=6371 null=29 ack=6370 last_rx=6400
+2026-12-28 20:42:41,089 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=6163
+2026-12-28 20:42:41,089 CIS 0040 RECEPTION valid=6380 data_rx=6370 status_hdr=2097216 state=0
+2026-12-28 20:42:41,089 CIS 0040 ARQ first_ack=6142 retry1_ack=223 retry2_ack=5 failed=1
+2026-12-28 20:42:41,089 CIS 0040 TRY retry1=228 retry2=6 expired=1 min_lead_us=363
+2026-12-28 20:42:41,089 CIS 0040 PHASE0 sent=2123 first_miss=70 failed=0 longest_run=1
+2026-12-28 20:42:41,089 CIS 0040 PHASE1 sent=2124 first_miss=82 failed=0 longest_run=1
+2026-12-28 20:42:41,089 CIS 0040 PHASE2 sent=2124 first_miss=77 failed=1 longest_run=1
+2026-12-28 20:42:41,089 CIS 0040 INPUT accepted=6372 seq_gap=5 duplicate=0 no_sdu=22
+2026-12-28 20:42:41,089 CIS 0040 QUEUE returned=6371 peak=2 age_max_us=19721 pending=1
+2026-12-28 20:42:41,089 CIS 0040 ACL age_hs=102 apto_10ms=1000 ping_tx=6 pong_rx=6
+2026-12-28 20:42:41,089 CIS 0040 PARENT acl=2 evt=2355 valid_evt=2355 ll_rx_opcode=19
+2026-12-28 20:42:41,093 CIS 0041 FLOW sdu=6366 null=34 ack=6365 last_rx=6400
+2026-12-28 20:42:41,093 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=6182
+2026-12-28 20:42:41,093 CIS 0041 RECEPTION valid=6377 data_rx=6365 status_hdr=2097216 state=0
+2026-12-28 20:42:41,093 CIS 0041 ARQ first_ack=6165 retry1_ack=199 retry2_ack=1 failed=1
+2026-12-28 20:42:41,093 CIS 0041 TRY retry1=201 retry2=2 expired=0 min_lead_us=356
+2026-12-28 20:42:41,093 CIS 0041 PHASE0 sent=2121 first_miss=73 failed=1 longest_run=1
+2026-12-28 20:42:41,093 CIS 0041 PHASE1 sent=2121 first_miss=68 failed=0 longest_run=1
+2026-12-28 20:42:41,093 CIS 0041 PHASE2 sent=2124 first_miss=60 failed=0 longest_run=1
+2026-12-28 20:42:41,093 CIS 0041 INPUT accepted=6367 seq_gap=3 duplicate=0 no_sdu=28
+2026-12-28 20:42:41,093 CIS 0041 QUEUE returned=6366 peak=2 age_max_us=19898 pending=1
+2026-12-28 20:42:41,093 CIS 0041 ACL age_hs=23 apto_10ms=1000 ping_tx=6 pong_rx=6
+2026-12-28 20:42:41,093 CIS 0041 PARENT acl=1 evt=2443 valid_evt=2443 ll_rx_opcode=19
+2026-12-28 20:42:41,391 SERIAL max_write_us=903
+2026-12-28 20:42:42,393 ISO packets=13000 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:42:43,089 CIS 0040 FLOW sdu=6571 null=29 ack=6570 last_rx=6600
+2026-12-28 20:42:43,089 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=6358
+2026-12-28 20:42:43,089 CIS 0040 RECEPTION valid=6580 data_rx=6570 status_hdr=2097216 state=0
+2026-12-28 20:42:43,089 CIS 0040 ARQ first_ack=6337 retry1_ack=228 retry2_ack=5 failed=1
+2026-12-28 20:42:43,089 CIS 0040 TRY retry1=233 retry2=6 expired=1 min_lead_us=363
+2026-12-28 20:42:43,089 CIS 0040 PHASE0 sent=2189 first_miss=71 failed=0 longest_run=1
+2026-12-28 20:42:43,089 CIS 0040 PHASE1 sent=2191 first_miss=83 failed=0 longest_run=1
+2026-12-28 20:42:43,089 CIS 0040 PHASE2 sent=2191 first_miss=80 failed=1 longest_run=1
+2026-12-28 20:42:43,089 CIS 0040 INPUT accepted=6572 seq_gap=5 duplicate=0 no_sdu=22
+2026-12-28 20:42:43,089 CIS 0040 QUEUE returned=6571 peak=2 age_max_us=19721 pending=1
+2026-12-28 20:42:43,089 CIS 0040 ACL age_hs=166 apto_10ms=1000 ping_tx=6 pong_rx=6
+2026-12-28 20:42:43,089 CIS 0040 PARENT acl=2 evt=2421 valid_evt=2421 ll_rx_opcode=19
+2026-12-28 20:42:43,093 CIS 0041 FLOW sdu=6565 null=35 ack=6564 last_rx=6600
+2026-12-28 20:42:43,093 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=6370
+2026-12-28 20:42:43,093 CIS 0041 RECEPTION valid=6576 data_rx=6564 status_hdr=2097216 state=0
+2026-12-28 20:42:43,093 CIS 0041 ARQ first_ack=6353 retry1_ack=210 retry2_ack=1 failed=1
+2026-12-28 20:42:43,093 CIS 0041 TRY retry1=212 retry2=2 expired=0 min_lead_us=356
+2026-12-28 20:42:43,093 CIS 0041 PHASE0 sent=2186 first_miss=76 failed=1 longest_run=1
+2026-12-28 20:42:43,093 CIS 0041 PHASE1 sent=2188 first_miss=71 failed=0 longest_run=1
+2026-12-28 20:42:43,093 CIS 0041 PHASE2 sent=2191 first_miss=65 failed=0 longest_run=1
+2026-12-28 20:42:43,093 CIS 0041 INPUT accepted=6566 seq_gap=3 duplicate=0 no_sdu=29
+2026-12-28 20:42:43,093 CIS 0041 QUEUE returned=6565 peak=2 age_max_us=19898 pending=1
+2026-12-28 20:42:43,093 CIS 0041 ACL age_hs=87 apto_10ms=1000 ping_tx=6 pong_rx=6
+2026-12-28 20:42:43,093 CIS 0041 PARENT acl=1 evt=2509 valid_evt=2509 ll_rx_opcode=19
+2026-12-28 20:42:43,394 SERIAL max_write_us=496
+2026-12-28 20:42:44,894 ISO packets=13500 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:42:45,089 CIS 0040 FLOW sdu=6771 null=29 ack=6770 last_rx=6800
+2026-12-28 20:42:45,089 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=6549
+2026-12-28 20:42:45,089 CIS 0040 RECEPTION valid=6780 data_rx=6770 status_hdr=2097216 state=0
+2026-12-28 20:42:45,089 CIS 0040 ARQ first_ack=6528 retry1_ack=237 retry2_ack=5 failed=1
+2026-12-28 20:42:45,089 CIS 0040 TRY retry1=242 retry2=6 expired=1 min_lead_us=363
+2026-12-28 20:42:45,089 CIS 0040 PHASE0 sent=2256 first_miss=73 failed=0 longest_run=1
+2026-12-28 20:42:45,089 CIS 0040 PHASE1 sent=2258 first_miss=85 failed=0 longest_run=1
+2026-12-28 20:42:45,089 CIS 0040 PHASE2 sent=2257 first_miss=85 failed=1 longest_run=1
+2026-12-28 20:42:45,089 CIS 0040 INPUT accepted=6772 seq_gap=5 duplicate=0 no_sdu=22
+2026-12-28 20:42:45,089 CIS 0040 QUEUE returned=6771 peak=2 age_max_us=19721 pending=1
+2026-12-28 20:42:45,089 CIS 0040 ACL age_hs=38 apto_10ms=1000 ping_tx=6 pong_rx=6
+2026-12-28 20:42:45,089 CIS 0040 PARENT acl=2 evt=2489 valid_evt=2489 ll_rx_opcode=19
+2026-12-28 20:42:45,093 CIS 0041 FLOW sdu=6765 null=35 ack=6764 last_rx=6800
+2026-12-28 20:42:45,093 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=6567
+2026-12-28 20:42:45,093 CIS 0041 RECEPTION valid=6776 data_rx=6764 status_hdr=2097216 state=0
+2026-12-28 20:42:45,093 CIS 0041 ARQ first_ack=6550 retry1_ack=213 retry2_ack=1 failed=1
+2026-12-28 20:42:45,093 CIS 0041 TRY retry1=215 retry2=2 expired=0 min_lead_us=356
+2026-12-28 20:42:45,093 CIS 0041 PHASE0 sent=2253 first_miss=77 failed=1 longest_run=1
+2026-12-28 20:42:45,093 CIS 0041 PHASE1 sent=2255 first_miss=72 failed=0 longest_run=1
+2026-12-28 20:42:45,093 CIS 0041 PHASE2 sent=2257 first_miss=66 failed=0 longest_run=1
+2026-12-28 20:42:45,093 CIS 0041 INPUT accepted=6766 seq_gap=3 duplicate=0 no_sdu=29
+2026-12-28 20:42:45,093 CIS 0041 QUEUE returned=6765 peak=2 age_max_us=19898 pending=1
+2026-12-28 20:42:45,093 CIS 0041 ACL age_hs=151 apto_10ms=1000 ping_tx=6 pong_rx=6
+2026-12-28 20:42:45,093 CIS 0041 PARENT acl=1 evt=2575 valid_evt=2575 ll_rx_opcode=19
+2026-12-28 20:42:45,394 SERIAL max_write_us=589
+2026-12-28 20:42:47,089 CIS 0040 FLOW sdu=6971 null=29 ack=6970 last_rx=7000
+2026-12-28 20:42:47,089 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=6740
+2026-12-28 20:42:47,089 CIS 0040 RECEPTION valid=6980 data_rx=6970 status_hdr=2097216 state=0
+2026-12-28 20:42:47,089 CIS 0040 ARQ first_ack=6718 retry1_ack=246 retry2_ack=6 failed=1
+2026-12-28 20:42:47,089 CIS 0040 TRY retry1=252 retry2=7 expired=1 min_lead_us=363
+2026-12-28 20:42:47,089 CIS 0040 PHASE0 sent=2323 first_miss=77 failed=0 longest_run=1
+2026-12-28 20:42:47,089 CIS 0040 PHASE1 sent=2324 first_miss=89 failed=0 longest_run=1
+2026-12-28 20:42:47,089 CIS 0040 PHASE2 sent=2324 first_miss=87 failed=1 longest_run=1
+2026-12-28 20:42:47,089 CIS 0040 INPUT accepted=6972 seq_gap=5 duplicate=0 no_sdu=22
+2026-12-28 20:42:47,089 CIS 0040 QUEUE returned=6971 peak=2 age_max_us=19721 pending=1
+2026-12-28 20:42:47,089 CIS 0040 ACL age_hs=102 apto_10ms=1000 ping_tx=6 pong_rx=6
+2026-12-28 20:42:47,089 CIS 0040 PARENT acl=2 evt=2555 valid_evt=2555 ll_rx_opcode=19
+2026-12-28 20:42:47,093 CIS 0041 FLOW sdu=6965 null=35 ack=6964 last_rx=7000
+2026-12-28 20:42:47,093 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=6764
+2026-12-28 20:42:47,093 CIS 0041 RECEPTION valid=6976 data_rx=6964 status_hdr=2097216 state=0
+2026-12-28 20:42:47,093 CIS 0041 ARQ first_ack=6747 retry1_ack=216 retry2_ack=1 failed=1
+2026-12-28 20:42:47,093 CIS 0041 TRY retry1=218 retry2=2 expired=0 min_lead_us=356
+2026-12-28 20:42:47,093 CIS 0041 PHASE0 sent=2320 first_miss=78 failed=1 longest_run=1
+2026-12-28 20:42:47,093 CIS 0041 PHASE1 sent=2321 first_miss=73 failed=0 longest_run=1
+2026-12-28 20:42:47,093 CIS 0041 PHASE2 sent=2324 first_miss=67 failed=0 longest_run=1
+2026-12-28 20:42:47,093 CIS 0041 INPUT accepted=6966 seq_gap=3 duplicate=0 no_sdu=29
+2026-12-28 20:42:47,093 CIS 0041 QUEUE returned=6965 peak=2 age_max_us=19898 pending=1
+2026-12-28 20:42:47,093 CIS 0041 ACL age_hs=23 apto_10ms=1000 ping_tx=6 pong_rx=6
+2026-12-28 20:42:47,093 CIS 0041 PARENT acl=1 evt=2643 valid_evt=2643 ll_rx_opcode=19
+2026-12-28 20:42:47,394 ISO packets=14000 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:42:47,395 SERIAL max_write_us=1030
+2026-12-28 20:42:49,090 CIS 0040 FLOW sdu=7171 null=29 ack=7170 last_rx=7200
+2026-12-28 20:42:49,091 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=6932
+2026-12-28 20:42:49,091 CIS 0040 RECEPTION valid=7180 data_rx=7170 status_hdr=65616 state=16384
+2026-12-28 20:42:49,091 CIS 0040 ARQ first_ack=6908 retry1_ack=256 retry2_ack=6 failed=1
+2026-12-28 20:42:49,091 CIS 0040 TRY retry1=262 retry2=7 expired=1 min_lead_us=363
+2026-12-28 20:42:49,091 CIS 0040 PHASE0 sent=2389 first_miss=82 failed=0 longest_run=1
+2026-12-28 20:42:49,091 CIS 0040 PHASE1 sent=2391 first_miss=91 failed=0 longest_run=1
+2026-12-28 20:42:49,091 CIS 0040 PHASE2 sent=2391 first_miss=90 failed=1 longest_run=1
+2026-12-28 20:42:49,091 CIS 0040 INPUT accepted=7172 seq_gap=6 duplicate=0 no_sdu=22
+2026-12-28 20:42:49,091 CIS 0040 QUEUE returned=7171 peak=2 age_max_us=19721 pending=1
+2026-12-28 20:42:49,091 CIS 0040 ACL age_hs=364 apto_10ms=1000 ping_tx=6 pong_rx=6
+2026-12-28 20:42:49,091 CIS 0040 PARENT acl=2 evt=2621 valid_evt=2619 ll_rx_opcode=19
+2026-12-28 20:42:49,093 CIS 0041 FLOW sdu=7165 null=35 ack=7164 last_rx=7200
+2026-12-28 20:42:49,093 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=6958
+2026-12-28 20:42:49,093 CIS 0041 RECEPTION valid=7176 data_rx=7164 status_hdr=2097216 state=0
+2026-12-28 20:42:49,093 CIS 0041 ARQ first_ack=6941 retry1_ack=222 retry2_ack=1 failed=1
+2026-12-28 20:42:49,093 CIS 0041 TRY retry1=224 retry2=2 expired=0 min_lead_us=356
+2026-12-28 20:42:49,093 CIS 0041 PHASE0 sent=2386 first_miss=79 failed=1 longest_run=1
+2026-12-28 20:42:49,093 CIS 0041 PHASE1 sent=2388 first_miss=76 failed=0 longest_run=1
+2026-12-28 20:42:49,093 CIS 0041 PHASE2 sent=2391 first_miss=69 failed=0 longest_run=1
+2026-12-28 20:42:49,093 CIS 0041 INPUT accepted=7166 seq_gap=4 duplicate=0 no_sdu=29
+2026-12-28 20:42:49,093 CIS 0041 QUEUE returned=7165 peak=2 age_max_us=19898 pending=1
+2026-12-28 20:42:49,093 CIS 0041 ACL age_hs=87 apto_10ms=1000 ping_tx=7 pong_rx=7
+2026-12-28 20:42:49,093 CIS 0041 PARENT acl=1 evt=2709 valid_evt=2709 ll_rx_opcode=19
+2026-12-28 20:42:49,394 SERIAL max_write_us=380
+2026-12-28 20:42:49,894 ISO packets=14500 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:42:51,089 CIS 0040 FLOW sdu=7371 null=29 ack=7370 last_rx=7400
+2026-12-28 20:42:51,089 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=7122
+2026-12-28 20:42:51,089 CIS 0040 RECEPTION valid=7380 data_rx=7370 status_hdr=2097216 state=0
+2026-12-28 20:42:51,089 CIS 0040 ARQ first_ack=7099 retry1_ack=265 retry2_ack=6 failed=1
+2026-12-28 20:42:51,089 CIS 0040 TRY retry1=271 retry2=7 expired=1 min_lead_us=363
+2026-12-28 20:42:51,089 CIS 0040 PHASE0 sent=2456 first_miss=84 failed=0 longest_run=1
+2026-12-28 20:42:51,089 CIS 0040 PHASE1 sent=2458 first_miss=95 failed=0 longest_run=1
+2026-12-28 20:42:51,089 CIS 0040 PHASE2 sent=2457 first_miss=93 failed=1 longest_run=1
+2026-12-28 20:42:51,089 CIS 0040 INPUT accepted=7372 seq_gap=6 duplicate=0 no_sdu=22
+2026-12-28 20:42:51,089 CIS 0040 QUEUE returned=7371 peak=2 age_max_us=19721 pending=1
+2026-12-28 20:42:51,089 CIS 0040 ACL age_hs=38 apto_10ms=1000 ping_tx=7 pong_rx=7
+2026-12-28 20:42:51,089 CIS 0040 PARENT acl=2 evt=2689 valid_evt=2689 ll_rx_opcode=19
+2026-12-28 20:42:51,093 CIS 0041 FLOW sdu=7364 null=36 ack=7363 last_rx=7400
+2026-12-28 20:42:51,093 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=7149
+2026-12-28 20:42:51,093 CIS 0041 RECEPTION valid=7375 data_rx=7363 status_hdr=2097216 state=0
+2026-12-28 20:42:51,093 CIS 0041 ARQ first_ack=7131 retry1_ack=231 retry2_ack=1 failed=1
+2026-12-28 20:42:51,093 CIS 0041 TRY retry1=233 retry2=2 expired=0 min_lead_us=356
+2026-12-28 20:42:51,093 CIS 0041 PHASE0 sent=2453 first_miss=82 failed=1 longest_run=1
+2026-12-28 20:42:51,093 CIS 0041 PHASE1 sent=2455 first_miss=79 failed=0 longest_run=1
+2026-12-28 20:42:51,093 CIS 0041 PHASE2 sent=2456 first_miss=72 failed=0 longest_run=1
+2026-12-28 20:42:51,093 CIS 0041 INPUT accepted=7365 seq_gap=4 duplicate=0 no_sdu=30
+2026-12-28 20:42:51,093 CIS 0041 QUEUE returned=7364 peak=2 age_max_us=19898 pending=1
+2026-12-28 20:42:51,093 CIS 0041 ACL age_hs=151 apto_10ms=1000 ping_tx=7 pong_rx=7
+2026-12-28 20:42:51,093 CIS 0041 PARENT acl=1 evt=2775 valid_evt=2775 ll_rx_opcode=19
+2026-12-28 20:42:51,401 SERIAL max_write_us=1222
+2026-12-28 20:42:52,400 ISO packets=15000 handle=0040 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:42:53,090 CIS 0040 FLOW sdu=7570 null=30 ack=7569 last_rx=7600
+2026-12-28 20:42:53,090 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=7311
+2026-12-28 20:42:53,090 CIS 0040 RECEPTION valid=7579 data_rx=7569 status_hdr=2097216 state=0
+2026-12-28 20:42:53,090 CIS 0040 ARQ first_ack=7285 retry1_ack=278 retry2_ack=6 failed=1
+2026-12-28 20:42:53,090 CIS 0040 TRY retry1=284 retry2=7 expired=1 min_lead_us=363
+2026-12-28 20:42:53,090 CIS 0040 PHASE0 sent=2523 first_miss=88 failed=0 longest_run=1
+2026-12-28 20:42:53,091 CIS 0040 PHASE1 sent=2523 first_miss=98 failed=0 longest_run=1
+2026-12-28 20:42:53,091 CIS 0040 PHASE2 sent=2524 first_miss=99 failed=1 longest_run=1
+2026-12-28 20:42:53,091 CIS 0040 INPUT accepted=7571 seq_gap=6 duplicate=0 no_sdu=23
+2026-12-28 20:42:53,091 CIS 0040 QUEUE returned=7570 peak=2 age_max_us=19721 pending=1
+2026-12-28 20:42:53,091 CIS 0040 ACL age_hs=102 apto_10ms=1000 ping_tx=7 pong_rx=7
+2026-12-28 20:42:53,091 CIS 0040 PARENT acl=2 evt=2755 valid_evt=2755 ll_rx_opcode=19
+2026-12-28 20:42:53,093 CIS 0041 FLOW sdu=7563 null=37 ack=7562 last_rx=7600
+2026-12-28 20:42:53,093 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=7346
+2026-12-28 20:42:53,093 CIS 0041 RECEPTION valid=7574 data_rx=7562 status_hdr=2097216 state=0
+2026-12-28 20:42:53,093 CIS 0041 ARQ first_ack=7328 retry1_ack=233 retry2_ack=1 failed=1
+2026-12-28 20:42:53,093 CIS 0041 TRY retry1=235 retry2=2 expired=0 min_lead_us=356
+2026-12-28 20:42:53,093 CIS 0041 PHASE0 sent=2519 first_miss=84 failed=1 longest_run=1
+2026-12-28 20:42:53,093 CIS 0041 PHASE1 sent=2521 first_miss=79 failed=0 longest_run=1
+2026-12-28 20:42:53,093 CIS 0041 PHASE2 sent=2523 first_miss=72 failed=0 longest_run=1
+2026-12-28 20:42:53,093 CIS 0041 INPUT accepted=7564 seq_gap=4 duplicate=0 no_sdu=31
+2026-12-28 20:42:53,093 CIS 0041 QUEUE returned=7563 peak=2 age_max_us=19898 pending=1
+2026-12-28 20:42:53,093 CIS 0041 ACL age_hs=23 apto_10ms=1000 ping_tx=7 pong_rx=7
+2026-12-28 20:42:53,093 CIS 0041 PARENT acl=1 evt=2843 valid_evt=2843 ll_rx_opcode=19
+2026-12-28 20:42:53,411 SERIAL max_write_us=1365
+2026-12-28 20:42:54,910 ISO packets=15500 handle=0040 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:42:55,089 CIS 0040 FLOW sdu=7770 null=30 ack=7768 last_rx=7800
+2026-12-28 20:42:55,089 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=7506
+2026-12-28 20:42:55,089 CIS 0040 RECEPTION valid=7778 data_rx=7768 status_hdr=2097216 state=0
+2026-12-28 20:42:55,089 CIS 0040 ARQ first_ack=7480 retry1_ack=282 retry2_ack=6 failed=2
+2026-12-28 20:42:55,089 CIS 0040 TRY retry1=289 retry2=8 expired=1 min_lead_us=363
+2026-12-28 20:42:55,089 CIS 0040 PHASE0 sent=2589 first_miss=89 failed=0 longest_run=1
+2026-12-28 20:42:55,089 CIS 0040 PHASE1 sent=2590 first_miss=99 failed=1 longest_run=1
+2026-12-28 20:42:55,089 CIS 0040 PHASE2 sent=2591 first_miss=102 failed=1 longest_run=1
+2026-12-28 20:42:55,089 CIS 0040 INPUT accepted=7771 seq_gap=6 duplicate=0 no_sdu=23
+2026-12-28 20:42:55,089 CIS 0040 QUEUE returned=7770 peak=2 age_max_us=19721 pending=1
+2026-12-28 20:42:55,089 CIS 0040 ACL age_hs=358 apto_10ms=1000 ping_tx=7 pong_rx=7
+2026-12-28 20:42:55,089 CIS 0040 PARENT acl=2 evt=2821 valid_evt=2819 ll_rx_opcode=19
+2026-12-28 20:42:55,093 CIS 0041 FLOW sdu=7763 null=37 ack=7762 last_rx=7800
+2026-12-28 20:42:55,093 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=7541
+2026-12-28 20:42:55,093 CIS 0041 RECEPTION valid=7774 data_rx=7762 status_hdr=2097216 state=0
+2026-12-28 20:42:55,093 CIS 0041 ARQ first_ack=7523 retry1_ack=238 retry2_ack=1 failed=1
+2026-12-28 20:42:55,093 CIS 0041 TRY retry1=240 retry2=2 expired=0 min_lead_us=356
+2026-12-28 20:42:55,093 CIS 0041 PHASE0 sent=2585 first_miss=85 failed=1 longest_run=1
+2026-12-28 20:42:55,093 CIS 0041 PHASE1 sent=2588 first_miss=81 failed=0 longest_run=1
+2026-12-28 20:42:55,093 CIS 0041 PHASE2 sent=2590 first_miss=74 failed=0 longest_run=1
+2026-12-28 20:42:55,093 CIS 0041 INPUT accepted=7764 seq_gap=4 duplicate=0 no_sdu=31
+2026-12-28 20:42:55,093 CIS 0041 QUEUE returned=7763 peak=2 age_max_us=19898 pending=1
+2026-12-28 20:42:55,093 CIS 0041 ACL age_hs=87 apto_10ms=1000 ping_tx=7 pong_rx=7
+2026-12-28 20:42:55,093 CIS 0041 PARENT acl=1 evt=2909 valid_evt=2909 ll_rx_opcode=19
+2026-12-28 20:42:55,410 SERIAL max_write_us=1175
+2026-12-28 20:42:57,089 CIS 0040 FLOW sdu=7970 null=30 ack=7968 last_rx=8000
+2026-12-28 20:42:57,089 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=7701
+2026-12-28 20:42:57,089 CIS 0040 RECEPTION valid=7978 data_rx=7968 status_hdr=2097216 state=0
+2026-12-28 20:42:57,089 CIS 0040 ARQ first_ack=7675 retry1_ack=287 retry2_ack=6 failed=2
+2026-12-28 20:42:57,089 CIS 0040 TRY retry1=294 retry2=8 expired=1 min_lead_us=363
+2026-12-28 20:42:57,089 CIS 0040 PHASE0 sent=2656 first_miss=90 failed=0 longest_run=1
+2026-12-28 20:42:57,089 CIS 0040 PHASE1 sent=2657 first_miss=101 failed=1 longest_run=1
+2026-12-28 20:42:57,089 CIS 0040 PHASE2 sent=2657 first_miss=104 failed=1 longest_run=1
+2026-12-28 20:42:57,090 CIS 0040 INPUT accepted=7971 seq_gap=6 duplicate=0 no_sdu=23
+2026-12-28 20:42:57,090 CIS 0040 QUEUE returned=7970 peak=2 age_max_us=19721 pending=1
+2026-12-28 20:42:57,090 CIS 0040 ACL age_hs=38 apto_10ms=1000 ping_tx=7 pong_rx=7
+2026-12-28 20:42:57,090 CIS 0040 PARENT acl=2 evt=2889 valid_evt=2889 ll_rx_opcode=19
+2026-12-28 20:42:57,093 CIS 0041 FLOW sdu=7962 null=38 ack=7961 last_rx=8000
+2026-12-28 20:42:57,093 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=7737
+2026-12-28 20:42:57,093 CIS 0041 RECEPTION valid=7973 data_rx=7961 status_hdr=2097216 state=0
+2026-12-28 20:42:57,093 CIS 0041 ARQ first_ack=7719 retry1_ack=241 retry2_ack=1 failed=1
+2026-12-28 20:42:57,093 CIS 0041 TRY retry1=243 retry2=2 expired=0 min_lead_us=356
+2026-12-28 20:42:57,093 CIS 0041 PHASE0 sent=2651 first_miss=86 failed=1 longest_run=1
+2026-12-28 20:42:57,093 CIS 0041 PHASE1 sent=2655 first_miss=82 failed=0 longest_run=1
+2026-12-28 20:42:57,093 CIS 0041 PHASE2 sent=2656 first_miss=75 failed=0 longest_run=1
+2026-12-28 20:42:57,093 CIS 0041 INPUT accepted=7963 seq_gap=4 duplicate=0 no_sdu=32
+2026-12-28 20:42:57,093 CIS 0041 QUEUE returned=7962 peak=2 age_max_us=19898 pending=1
+2026-12-28 20:42:57,093 CIS 0041 ACL age_hs=151 apto_10ms=1000 ping_tx=7 pong_rx=7
+2026-12-28 20:42:57,093 CIS 0041 PARENT acl=1 evt=2975 valid_evt=2975 ll_rx_opcode=19
+2026-12-28 20:42:57,414 ISO packets=16000 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:42:57,414 SERIAL max_write_us=946
+2026-12-28 20:42:59,089 CIS 0040 FLOW sdu=8168 null=32 ack=8166 last_rx=8200
+2026-12-28 20:42:59,090 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=7896
+2026-12-28 20:42:59,090 CIS 0040 RECEPTION valid=8177 data_rx=8166 status_hdr=2097216 state=0
+2026-12-28 20:42:59,090 CIS 0040 ARQ first_ack=7869 retry1_ack=291 retry2_ack=6 failed=2
+2026-12-28 20:42:59,090 CIS 0040 TRY retry1=298 retry2=8 expired=1 min_lead_us=363
+2026-12-28 20:42:59,090 CIS 0040 PHASE0 sent=2722 first_miss=93 failed=0 longest_run=1
+2026-12-28 20:42:59,090 CIS 0040 PHASE1 sent=2722 first_miss=102 failed=1 longest_run=1
+2026-12-28 20:42:59,090 CIS 0040 PHASE2 sent=2724 first_miss=104 failed=1 longest_run=1
+2026-12-28 20:42:59,090 CIS 0040 INPUT accepted=8169 seq_gap=6 duplicate=0 no_sdu=25
+2026-12-28 20:42:59,090 CIS 0040 QUEUE returned=8168 peak=2 age_max_us=19721 pending=1
+2026-12-28 20:42:59,090 CIS 0040 ACL age_hs=102 apto_10ms=1000 ping_tx=7 pong_rx=7
+2026-12-28 20:42:59,090 CIS 0040 PARENT acl=2 evt=2955 valid_evt=2955 ll_rx_opcode=19
+2026-12-28 20:42:59,093 CIS 0041 FLOW sdu=8160 null=40 ack=8159 last_rx=8200
+2026-12-28 20:42:59,093 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=7927
+2026-12-28 20:42:59,093 CIS 0041 RECEPTION valid=8172 data_rx=8159 status_hdr=2097216 state=0
+2026-12-28 20:42:59,093 CIS 0041 ARQ first_ack=7908 retry1_ack=249 retry2_ack=2 failed=1
+2026-12-28 20:42:59,093 CIS 0041 TRY retry1=252 retry2=3 expired=0 min_lead_us=356
+2026-12-28 20:42:59,093 CIS 0041 PHASE0 sent=2717 first_miss=91 failed=1 longest_run=1
+2026-12-28 20:42:59,093 CIS 0041 PHASE1 sent=2721 first_miss=84 failed=0 longest_run=1
+2026-12-28 20:42:59,093 CIS 0041 PHASE2 sent=2722 first_miss=77 failed=0 longest_run=1
+2026-12-28 20:42:59,093 CIS 0041 INPUT accepted=8161 seq_gap=4 duplicate=0 no_sdu=34
+2026-12-28 20:42:59,094 CIS 0041 QUEUE returned=8160 peak=2 age_max_us=19898 pending=1
+2026-12-28 20:42:59,094 CIS 0041 ACL age_hs=23 apto_10ms=1000 ping_tx=8 pong_rx=8
+2026-12-28 20:42:59,094 CIS 0041 PARENT acl=1 evt=3043 valid_evt=3043 ll_rx_opcode=19
+2026-12-28 20:42:59,437 SERIAL max_write_us=912
+2026-12-28 20:42:59,945 ISO packets=16500 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:43:01,089 CIS 0040 FLOW sdu=8367 null=33 ack=8365 last_rx=8400
+2026-12-28 20:43:01,089 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=8089
+2026-12-28 20:43:01,089 CIS 0040 RECEPTION valid=8376 data_rx=8365 status_hdr=65600 state=0
+2026-12-28 20:43:01,089 CIS 0040 ARQ first_ack=8062 retry1_ack=297 retry2_ack=6 failed=2
+2026-12-28 20:43:01,090 CIS 0040 TRY retry1=304 retry2=8 expired=1 min_lead_us=363
+2026-12-28 20:43:01,090 CIS 0040 PHASE0 sent=2788 first_miss=94 failed=0 longest_run=1
+2026-12-28 20:43:01,090 CIS 0040 PHASE1 sent=2788 first_miss=104 failed=1 longest_run=1
+2026-12-28 20:43:01,090 CIS 0040 PHASE2 sent=2791 first_miss=107 failed=1 longest_run=1
+2026-12-28 20:43:01,090 CIS 0040 INPUT accepted=8368 seq_gap=6 duplicate=0 no_sdu=26
+2026-12-28 20:43:01,090 CIS 0040 QUEUE returned=8367 peak=2 age_max_us=19721 pending=1
+2026-12-28 20:43:01,090 CIS 0040 ACL age_hs=71 apto_10ms=1000 ping_tx=8 pong_rx=8
+2026-12-28 20:43:01,090 CIS 0040 PARENT acl=2 evt=3022 valid_evt=3022 ll_rx_opcode=19
+2026-12-28 20:43:01,093 CIS 0041 FLOW sdu=8359 null=41 ack=8357 last_rx=8400
+2026-12-28 20:43:01,093 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=8122
+2026-12-28 20:43:01,093 CIS 0041 RECEPTION valid=8370 data_rx=8357 status_hdr=2097216 state=0
+2026-12-28 20:43:01,093 CIS 0041 ARQ first_ack=8103 retry1_ack=252 retry2_ack=2 failed=2
+2026-12-28 20:43:01,093 CIS 0041 TRY retry1=256 retry2=4 expired=0 min_lead_us=356
+2026-12-28 20:43:01,093 CIS 0041 PHASE0 sent=2783 first_miss=92 failed=2 longest_run=1
+2026-12-28 20:43:01,093 CIS 0041 PHASE1 sent=2787 first_miss=86 failed=0 longest_run=1
+2026-12-28 20:43:01,093 CIS 0041 PHASE2 sent=2789 first_miss=78 failed=0 longest_run=1
+2026-12-28 20:43:01,093 CIS 0041 INPUT accepted=8360 seq_gap=4 duplicate=0 no_sdu=35
+2026-12-28 20:43:01,093 CIS 0041 QUEUE returned=8359 peak=2 age_max_us=19898 pending=1
+2026-12-28 20:43:01,093 CIS 0041 ACL age_hs=183 apto_10ms=1000 ping_tx=8 pong_rx=8
+2026-12-28 20:43:01,093 CIS 0041 PARENT acl=1 evt=3108 valid_evt=3108 ll_rx_opcode=19
+2026-12-28 20:43:01,445 SERIAL max_write_us=917
+2026-12-28 20:43:02,445 ISO packets=17000 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:43:03,089 CIS 0040 FLOW sdu=8567 null=33 ack=8565 last_rx=8600
+2026-12-28 20:43:03,089 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=8281
+2026-12-28 20:43:03,089 CIS 0040 RECEPTION valid=8576 data_rx=8565 status_hdr=2097216 state=0
+2026-12-28 20:43:03,089 CIS 0040 ARQ first_ack=8254 retry1_ack=305 retry2_ack=6 failed=2
+2026-12-28 20:43:03,089 CIS 0040 TRY retry1=312 retry2=8 expired=1 min_lead_us=363
+2026-12-28 20:43:03,089 CIS 0040 PHASE0 sent=2855 first_miss=98 failed=0 longest_run=1
+2026-12-28 20:43:03,089 CIS 0040 PHASE1 sent=2855 first_miss=105 failed=1 longest_run=1
+2026-12-28 20:43:03,089 CIS 0040 PHASE2 sent=2857 first_miss=110 failed=1 longest_run=1
+2026-12-28 20:43:03,089 CIS 0040 INPUT accepted=8568 seq_gap=6 duplicate=0 no_sdu=26
+2026-12-28 20:43:03,089 CIS 0040 QUEUE returned=8567 peak=2 age_max_us=19721 pending=1
+2026-12-28 20:43:03,089 CIS 0040 ACL age_hs=134 apto_10ms=1000 ping_tx=8 pong_rx=8
+2026-12-28 20:43:03,089 CIS 0040 PARENT acl=2 evt=3088 valid_evt=3088 ll_rx_opcode=19
+2026-12-28 20:43:03,093 CIS 0041 FLOW sdu=8559 null=41 ack=8557 last_rx=8600
+2026-12-28 20:43:03,093 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=8312
+2026-12-28 20:43:03,093 CIS 0041 RECEPTION valid=8570 data_rx=8557 status_hdr=2097216 state=0
+2026-12-28 20:43:03,093 CIS 0041 ARQ first_ack=8293 retry1_ack=262 retry2_ack=2 failed=2
+2026-12-28 20:43:03,093 CIS 0041 TRY retry1=266 retry2=4 expired=0 min_lead_us=356
+2026-12-28 20:43:03,093 CIS 0041 PHASE0 sent=2850 first_miss=94 failed=2 longest_run=1
+2026-12-28 20:43:03,094 CIS 0041 PHASE1 sent=2854 first_miss=88 failed=0 longest_run=1
+2026-12-28 20:43:03,094 CIS 0041 PHASE2 sent=2855 first_miss=84 failed=0 longest_run=1
+2026-12-28 20:43:03,094 CIS 0041 INPUT accepted=8560 seq_gap=4 duplicate=0 no_sdu=35
+2026-12-28 20:43:03,094 CIS 0041 QUEUE returned=8559 peak=2 age_max_us=19898 pending=1
+2026-12-28 20:43:03,094 CIS 0041 ACL age_hs=55 apto_10ms=1000 ping_tx=8 pong_rx=8
+2026-12-28 20:43:03,094 CIS 0041 PARENT acl=1 evt=3176 valid_evt=3176 ll_rx_opcode=19
+2026-12-28 20:43:03,446 SERIAL max_write_us=349
+2026-12-28 20:43:04,944 ISO packets=17500 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:43:05,089 CIS 0040 FLOW sdu=8767 null=33 ack=8765 last_rx=8800
+2026-12-28 20:43:05,089 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=8478
+2026-12-28 20:43:05,089 CIS 0040 RECEPTION valid=8776 data_rx=8765 status_hdr=2097216 state=0
+2026-12-28 20:43:05,089 CIS 0040 ARQ first_ack=8451 retry1_ack=308 retry2_ack=6 failed=2
+2026-12-28 20:43:05,089 CIS 0040 TRY retry1=315 retry2=8 expired=1 min_lead_us=363
+2026-12-28 20:43:05,089 CIS 0040 PHASE0 sent=2922 first_miss=98 failed=0 longest_run=1
+2026-12-28 20:43:05,089 CIS 0040 PHASE1 sent=2921 first_miss=107 failed=1 longest_run=1
+2026-12-28 20:43:05,089 CIS 0040 PHASE2 sent=2924 first_miss=111 failed=1 longest_run=1
+2026-12-28 20:43:05,089 CIS 0040 INPUT accepted=8768 seq_gap=7 duplicate=0 no_sdu=26
+2026-12-28 20:43:05,089 CIS 0040 QUEUE returned=8767 peak=2 age_max_us=19721 pending=1
+2026-12-28 20:43:05,089 CIS 0040 ACL age_hs=6 apto_10ms=1000 ping_tx=8 pong_rx=8
+2026-12-28 20:43:05,089 CIS 0040 PARENT acl=2 evt=3156 valid_evt=3156 ll_rx_opcode=19
+2026-12-28 20:43:05,093 CIS 0041 FLOW sdu=8759 null=41 ack=8757 last_rx=8800
+2026-12-28 20:43:05,093 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=8504
+2026-12-28 20:43:05,093 CIS 0041 RECEPTION valid=8770 data_rx=8757 status_hdr=2097216 state=0
+2026-12-28 20:43:05,093 CIS 0041 ARQ first_ack=8484 retry1_ack=271 retry2_ack=2 failed=2
+2026-12-28 20:43:05,093 CIS 0041 TRY retry1=275 retry2=4 expired=0 min_lead_us=356
+2026-12-28 20:43:05,093 CIS 0041 PHASE0 sent=2917 first_miss=95 failed=2 longest_run=1
+2026-12-28 20:43:05,093 CIS 0041 PHASE1 sent=2920 first_miss=93 failed=0 longest_run=1
+2026-12-28 20:43:05,093 CIS 0041 PHASE2 sent=2922 first_miss=87 failed=0 longest_run=1
+2026-12-28 20:43:05,093 CIS 0041 INPUT accepted=8760 seq_gap=5 duplicate=0 no_sdu=35
+2026-12-28 20:43:05,093 CIS 0041 QUEUE returned=8759 peak=2 age_max_us=19898 pending=1
+2026-12-28 20:43:05,093 CIS 0041 ACL age_hs=119 apto_10ms=1000 ping_tx=8 pong_rx=8
+2026-12-28 20:43:05,093 CIS 0041 PARENT acl=1 evt=3242 valid_evt=3242 ll_rx_opcode=19
+2026-12-28 20:43:05,445 SERIAL max_write_us=323
+2026-12-28 20:43:07,089 CIS 0040 FLOW sdu=8966 null=34 ack=8963 last_rx=9000
+2026-12-28 20:43:07,089 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=8673
+2026-12-28 20:43:07,089 CIS 0040 RECEPTION valid=8974 data_rx=8963 status_hdr=2097216 state=0
+2026-12-28 20:43:07,089 CIS 0040 ARQ first_ack=8646 retry1_ack=311 retry2_ack=6 failed=3
+2026-12-28 20:43:07,089 CIS 0040 TRY retry1=319 retry2=9 expired=1 min_lead_us=363
+2026-12-28 20:43:07,089 CIS 0040 PHASE0 sent=2988 first_miss=100 failed=1 longest_run=1
+2026-12-28 20:43:07,089 CIS 0040 PHASE1 sent=2988 first_miss=108 failed=1 longest_run=1
+2026-12-28 20:43:07,089 CIS 0040 PHASE2 sent=2990 first_miss=112 failed=1 longest_run=1
+2026-12-28 20:43:07,089 CIS 0040 INPUT accepted=8967 seq_gap=7 duplicate=0 no_sdu=27
+2026-12-28 20:43:07,089 CIS 0040 QUEUE returned=8966 peak=2 age_max_us=19721 pending=1
+2026-12-28 20:43:07,090 CIS 0040 ACL age_hs=70 apto_10ms=1000 ping_tx=8 pong_rx=8
+2026-12-28 20:43:07,090 CIS 0040 PARENT acl=2 evt=3222 valid_evt=3222 ll_rx_opcode=19
+2026-12-28 20:43:07,093 CIS 0041 FLOW sdu=8958 null=42 ack=8956 last_rx=9000
+2026-12-28 20:43:07,093 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=8700
+2026-12-28 20:43:07,093 CIS 0041 RECEPTION valid=8969 data_rx=8956 status_hdr=2097216 state=0
+2026-12-28 20:43:07,093 CIS 0041 ARQ first_ack=8680 retry1_ack=274 retry2_ack=2 failed=2
+2026-12-28 20:43:07,093 CIS 0041 TRY retry1=278 retry2=4 expired=0 min_lead_us=356
+2026-12-28 20:43:07,093 CIS 0041 PHASE0 sent=2983 first_miss=96 failed=2 longest_run=1
+2026-12-28 20:43:07,093 CIS 0041 PHASE1 sent=2987 first_miss=93 failed=0 longest_run=1
+2026-12-28 20:43:07,093 CIS 0041 PHASE2 sent=2988 first_miss=89 failed=0 longest_run=1
+2026-12-28 20:43:07,093 CIS 0041 INPUT accepted=8959 seq_gap=5 duplicate=0 no_sdu=36
+2026-12-28 20:43:07,093 CIS 0041 QUEUE returned=8958 peak=2 age_max_us=19898 pending=1
+2026-12-28 20:43:07,093 CIS 0041 ACL age_hs=183 apto_10ms=1000 ping_tx=8 pong_rx=8
+2026-12-28 20:43:07,093 CIS 0041 PARENT acl=1 evt=3308 valid_evt=3308 ll_rx_opcode=19
+2026-12-28 20:43:07,454 ISO packets=18000 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:43:07,455 SERIAL max_write_us=344
+2026-12-28 20:43:09,089 CIS 0040 FLOW sdu=9166 null=34 ack=9163 last_rx=9200
+2026-12-28 20:43:09,089 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=8864
+2026-12-28 20:43:09,089 CIS 0040 RECEPTION valid=9174 data_rx=9163 status_hdr=2097216 state=0
+2026-12-28 20:43:09,089 CIS 0040 ARQ first_ack=8836 retry1_ack=321 retry2_ack=6 failed=3
+2026-12-28 20:43:09,089 CIS 0040 TRY retry1=329 retry2=9 expired=1 min_lead_us=363
+2026-12-28 20:43:09,089 CIS 0040 PHASE0 sent=3055 first_miss=104 failed=1 longest_run=1
+2026-12-28 20:43:09,089 CIS 0040 PHASE1 sent=3055 first_miss=111 failed=1 longest_run=1
+2026-12-28 20:43:09,089 CIS 0040 PHASE2 sent=3056 first_miss=115 failed=1 longest_run=1
+2026-12-28 20:43:09,089 CIS 0040 INPUT accepted=9167 seq_gap=7 duplicate=0 no_sdu=27
+2026-12-28 20:43:09,090 CIS 0040 QUEUE returned=9166 peak=2 age_max_us=19721 pending=1
+2026-12-28 20:43:09,090 CIS 0040 ACL age_hs=134 apto_10ms=1000 ping_tx=8 pong_rx=8
+2026-12-28 20:43:09,090 CIS 0040 PARENT acl=2 evt=3288 valid_evt=3288 ll_rx_opcode=19
+2026-12-28 20:43:09,093 CIS 0041 FLOW sdu=9158 null=42 ack=9156 last_rx=9200
+2026-12-28 20:43:09,093 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=8894
+2026-12-28 20:43:09,093 CIS 0041 RECEPTION valid=9169 data_rx=9156 status_hdr=2097216 state=0
+2026-12-28 20:43:09,093 CIS 0041 ARQ first_ack=8874 retry1_ack=280 retry2_ack=2 failed=2
+2026-12-28 20:43:09,093 CIS 0041 TRY retry1=284 retry2=4 expired=0 min_lead_us=356
+2026-12-28 20:43:09,093 CIS 0041 PHASE0 sent=3050 first_miss=98 failed=2 longest_run=1
+2026-12-28 20:43:09,093 CIS 0041 PHASE1 sent=3054 first_miss=96 failed=0 longest_run=1
+2026-12-28 20:43:09,093 CIS 0041 PHASE2 sent=3054 first_miss=90 failed=0 longest_run=1
+2026-12-28 20:43:09,093 CIS 0041 INPUT accepted=9159 seq_gap=5 duplicate=0 no_sdu=36
+2026-12-28 20:43:09,093 CIS 0041 QUEUE returned=9158 peak=2 age_max_us=19898 pending=1
+2026-12-28 20:43:09,093 CIS 0041 ACL age_hs=55 apto_10ms=1000 ping_tx=9 pong_rx=9
+2026-12-28 20:43:09,093 CIS 0041 PARENT acl=1 evt=3376 valid_evt=3376 ll_rx_opcode=19
+2026-12-28 20:43:09,454 SERIAL max_write_us=1101
+2026-12-28 20:43:09,954 ISO packets=18500 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:43:11,089 CIS 0040 FLOW sdu=9366 null=34 ack=9363 last_rx=9400
+2026-12-28 20:43:11,089 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=9056
+2026-12-28 20:43:11,089 CIS 0040 RECEPTION valid=9374 data_rx=9363 status_hdr=2097216 state=0
+2026-12-28 20:43:11,089 CIS 0040 ARQ first_ack=9027 retry1_ack=330 retry2_ack=6 failed=3
+2026-12-28 20:43:11,089 CIS 0040 TRY retry1=338 retry2=9 expired=1 min_lead_us=363
+2026-12-28 20:43:11,090 CIS 0040 PHASE0 sent=3122 first_miss=108 failed=1 longest_run=1
+2026-12-28 20:43:11,090 CIS 0040 PHASE1 sent=3121 first_miss=113 failed=1 longest_run=1
+2026-12-28 20:43:11,090 CIS 0040 PHASE2 sent=3123 first_miss=118 failed=1 longest_run=1
+2026-12-28 20:43:11,090 CIS 0040 INPUT accepted=9367 seq_gap=7 duplicate=0 no_sdu=27
+2026-12-28 20:43:11,090 CIS 0040 QUEUE returned=9366 peak=2 age_max_us=19721 pending=1
+2026-12-28 20:43:11,090 CIS 0040 ACL age_hs=198 apto_10ms=1000 ping_tx=9 pong_rx=9
+2026-12-28 20:43:11,090 CIS 0040 PARENT acl=2 evt=3356 valid_evt=3354 ll_rx_opcode=19
+2026-12-28 20:43:11,093 CIS 0041 FLOW sdu=9358 null=42 ack=9356 last_rx=9400
+2026-12-28 20:43:11,093 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=9089
+2026-12-28 20:43:11,093 CIS 0041 RECEPTION valid=9369 data_rx=9356 status_hdr=2097216 state=0
+2026-12-28 20:43:11,093 CIS 0041 ARQ first_ack=9069 retry1_ack=285 retry2_ack=2 failed=2
+2026-12-28 20:43:11,093 CIS 0041 TRY retry1=289 retry2=4 expired=0 min_lead_us=356
+2026-12-28 20:43:11,093 CIS 0041 PHASE0 sent=3117 first_miss=98 failed=2 longest_run=1
+2026-12-28 20:43:11,093 CIS 0041 PHASE1 sent=3120 first_miss=97 failed=0 longest_run=1
+2026-12-28 20:43:11,093 CIS 0041 PHASE2 sent=3121 first_miss=94 failed=0 longest_run=1
+2026-12-28 20:43:11,093 CIS 0041 INPUT accepted=9359 seq_gap=5 duplicate=0 no_sdu=36
+2026-12-28 20:43:11,093 CIS 0041 QUEUE returned=9358 peak=2 age_max_us=19898 pending=1
+2026-12-28 20:43:11,093 CIS 0041 ACL age_hs=119 apto_10ms=1000 ping_tx=9 pong_rx=9
+2026-12-28 20:43:11,093 CIS 0041 PARENT acl=1 evt=3442 valid_evt=3442 ll_rx_opcode=19
+2026-12-28 20:43:11,455 SERIAL max_write_us=322
+2026-12-28 20:43:12,455 ISO packets=19000 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:43:13,089 CIS 0040 FLOW sdu=9566 null=34 ack=9563 last_rx=9600
+2026-12-28 20:43:13,089 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=9250
+2026-12-28 20:43:13,089 CIS 0040 RECEPTION valid=9574 data_rx=9563 status_hdr=2097216 state=0
+2026-12-28 20:43:13,089 CIS 0040 ARQ first_ack=9221 retry1_ack=336 retry2_ack=6 failed=3
+2026-12-28 20:43:13,089 CIS 0040 TRY retry1=344 retry2=9 expired=1 min_lead_us=363
+2026-12-28 20:43:13,089 CIS 0040 PHASE0 sent=3188 first_miss=110 failed=1 longest_run=1
+2026-12-28 20:43:13,090 CIS 0040 PHASE1 sent=3188 first_miss=116 failed=1 longest_run=1
+2026-12-28 20:43:13,090 CIS 0040 PHASE2 sent=3190 first_miss=119 failed=1 longest_run=1
+2026-12-28 20:43:13,090 CIS 0040 INPUT accepted=9567 seq_gap=7 duplicate=0 no_sdu=27
+2026-12-28 20:43:13,090 CIS 0040 QUEUE returned=9566 peak=2 age_max_us=19721 pending=1
+2026-12-28 20:43:13,090 CIS 0040 ACL age_hs=70 apto_10ms=1000 ping_tx=9 pong_rx=9
+2026-12-28 20:43:13,090 CIS 0040 PARENT acl=2 evt=3422 valid_evt=3422 ll_rx_opcode=19
+2026-12-28 20:43:13,093 CIS 0041 FLOW sdu=9558 null=42 ack=9556 last_rx=9600
+2026-12-28 20:43:13,093 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=9281
+2026-12-28 20:43:13,093 CIS 0041 RECEPTION valid=9569 data_rx=9556 status_hdr=2097216 state=0
+2026-12-28 20:43:13,093 CIS 0041 ARQ first_ack=9260 retry1_ack=294 retry2_ack=2 failed=2
+2026-12-28 20:43:13,093 CIS 0041 TRY retry1=298 retry2=4 expired=0 min_lead_us=356
+2026-12-28 20:43:13,093 CIS 0041 PHASE0 sent=3183 first_miss=101 failed=2 longest_run=1
+2026-12-28 20:43:13,093 CIS 0041 PHASE1 sent=3187 first_miss=100 failed=0 longest_run=1
+2026-12-28 20:43:13,093 CIS 0041 PHASE2 sent=3188 first_miss=97 failed=0 longest_run=1
+2026-12-28 20:43:13,093 CIS 0041 INPUT accepted=9559 seq_gap=5 duplicate=0 no_sdu=36
+2026-12-28 20:43:13,094 CIS 0041 QUEUE returned=9558 peak=2 age_max_us=19898 pending=1
+2026-12-28 20:43:13,094 CIS 0041 ACL age_hs=183 apto_10ms=1000 ping_tx=9 pong_rx=9
+2026-12-28 20:43:13,094 CIS 0041 PARENT acl=1 evt=3508 valid_evt=3508 ll_rx_opcode=19
+2026-12-28 20:43:13,460 SERIAL max_write_us=330
+2026-12-28 20:43:14,954 ISO packets=19500 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:43:15,089 CIS 0040 FLOW sdu=9766 null=34 ack=9763 last_rx=9800
+2026-12-28 20:43:15,089 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=9445
+2026-12-28 20:43:15,089 CIS 0040 RECEPTION valid=9774 data_rx=9763 status_hdr=2097216 state=0
+2026-12-28 20:43:15,089 CIS 0040 ARQ first_ack=9416 retry1_ack=341 retry2_ack=6 failed=3
+2026-12-28 20:43:15,090 CIS 0040 TRY retry1=349 retry2=9 expired=1 min_lead_us=363
+2026-12-28 20:43:15,090 CIS 0040 PHASE0 sent=3255 first_miss=111 failed=1 longest_run=1
+2026-12-28 20:43:15,090 CIS 0040 PHASE1 sent=3255 first_miss=116 failed=1 longest_run=1
+2026-12-28 20:43:15,090 CIS 0040 PHASE2 sent=3256 first_miss=123 failed=1 longest_run=1
+2026-12-28 20:43:15,090 CIS 0040 INPUT accepted=9767 seq_gap=7 duplicate=0 no_sdu=27
+2026-12-28 20:43:15,090 CIS 0040 QUEUE returned=9766 peak=2 age_max_us=19721 pending=1
+2026-12-28 20:43:15,090 CIS 0040 ACL age_hs=134 apto_10ms=1000 ping_tx=9 pong_rx=9
+2026-12-28 20:43:15,090 CIS 0040 PARENT acl=2 evt=3488 valid_evt=3488 ll_rx_opcode=19
+2026-12-28 20:43:15,095 CIS 0041 FLOW sdu=9758 null=42 ack=9756 last_rx=9800
+2026-12-28 20:43:15,095 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=9474
+2026-12-28 20:43:15,095 CIS 0041 RECEPTION valid=9769 data_rx=9756 status_hdr=65616 state=16384
+2026-12-28 20:43:15,095 CIS 0041 ARQ first_ack=9452 retry1_ack=302 retry2_ack=2 failed=2
+2026-12-28 20:43:15,095 CIS 0041 TRY retry1=306 retry2=4 expired=0 min_lead_us=356
+2026-12-28 20:43:15,095 CIS 0041 PHASE0 sent=3250 first_miss=104 failed=2 longest_run=1
+2026-12-28 20:43:15,095 CIS 0041 PHASE1 sent=3254 first_miss=105 failed=0 longest_run=1
+2026-12-28 20:43:15,095 CIS 0041 PHASE2 sent=3254 first_miss=97 failed=0 longest_run=1
+2026-12-28 20:43:15,095 CIS 0041 INPUT accepted=9759 seq_gap=5 duplicate=0 no_sdu=36
+2026-12-28 20:43:15,095 CIS 0041 QUEUE returned=9758 peak=2 age_max_us=19898 pending=1
+2026-12-28 20:43:15,095 CIS 0041 ACL age_hs=60 apto_10ms=1000 ping_tx=9 pong_rx=9
+2026-12-28 20:43:15,095 CIS 0041 PARENT acl=1 evt=3576 valid_evt=3576 ll_rx_opcode=19
+2026-12-28 20:43:15,459 SERIAL max_write_us=898
+2026-12-28 20:43:17,089 CIS 0040 FLOW sdu=9964 null=36 ack=9961 last_rx=10000
+2026-12-28 20:43:17,089 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=9634
+2026-12-28 20:43:17,089 CIS 0040 RECEPTION valid=9973 data_rx=9961 status_hdr=2097216 state=0
+2026-12-28 20:43:17,089 CIS 0040 ARQ first_ack=9604 retry1_ack=351 retry2_ack=6 failed=3
+2026-12-28 20:43:17,089 CIS 0040 TRY retry1=359 retry2=9 expired=1 min_lead_us=363
+2026-12-28 20:43:17,089 CIS 0040 PHASE0 sent=3321 first_miss=115 failed=1 longest_run=1
+2026-12-28 20:43:17,089 CIS 0040 PHASE1 sent=3320 first_miss=119 failed=1 longest_run=1
+2026-12-28 20:43:17,089 CIS 0040 PHASE2 sent=3323 first_miss=126 failed=1 longest_run=1
+2026-12-28 20:43:17,090 CIS 0040 INPUT accepted=9965 seq_gap=7 duplicate=0 no_sdu=29
+2026-12-28 20:43:17,090 CIS 0040 QUEUE returned=9964 peak=2 age_max_us=19721 pending=1
+2026-12-28 20:43:17,090 CIS 0040 ACL age_hs=6 apto_10ms=1000 ping_tx=9 pong_rx=9
+2026-12-28 20:43:17,090 CIS 0040 PARENT acl=2 evt=3556 valid_evt=3556 ll_rx_opcode=19
+2026-12-28 20:43:17,093 CIS 0041 FLOW sdu=9956 null=44 ack=9954 last_rx=10000
+2026-12-28 20:43:17,093 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=9665
+2026-12-28 20:43:17,093 CIS 0041 RECEPTION valid=9968 data_rx=9954 status_hdr=2097216 state=0
+2026-12-28 20:43:17,093 CIS 0041 ARQ first_ack=9643 retry1_ack=309 retry2_ack=2 failed=2
+2026-12-28 20:43:17,093 CIS 0041 TRY retry1=313 retry2=4 expired=0 min_lead_us=356
+2026-12-28 20:43:17,094 CIS 0041 PHASE0 sent=3316 first_miss=104 failed=2 longest_run=1
+2026-12-28 20:43:17,094 CIS 0041 PHASE1 sent=3320 first_miss=107 failed=0 longest_run=1
+2026-12-28 20:43:17,094 CIS 0041 PHASE2 sent=3320 first_miss=102 failed=0 longest_run=1
+2026-12-28 20:43:17,094 CIS 0041 INPUT accepted=9957 seq_gap=5 duplicate=0 no_sdu=38
+2026-12-28 20:43:17,094 CIS 0041 QUEUE returned=9956 peak=2 age_max_us=19898 pending=1
+2026-12-28 20:43:17,094 CIS 0041 ACL age_hs=119 apto_10ms=1000 ping_tx=9 pong_rx=9
+2026-12-28 20:43:17,094 CIS 0041 PARENT acl=1 evt=3642 valid_evt=3642 ll_rx_opcode=19
+2026-12-28 20:43:17,474 ISO packets=20000 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:43:17,474 SERIAL max_write_us=306
+2026-12-28 20:43:19,089 CIS 0040 FLOW sdu=10164 null=36 ack=10161 last_rx=10200
+2026-12-28 20:43:19,089 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=9827
+2026-12-28 20:43:19,089 CIS 0040 RECEPTION valid=10173 data_rx=10161 status_hdr=2097216 state=0
+2026-12-28 20:43:19,089 CIS 0040 ARQ first_ack=9797 retry1_ack=358 retry2_ack=6 failed=3
+2026-12-28 20:43:19,089 CIS 0040 TRY retry1=366 retry2=9 expired=1 min_lead_us=363
+2026-12-28 20:43:19,089 CIS 0040 PHASE0 sent=3387 first_miss=117 failed=1 longest_run=1
+2026-12-28 20:43:19,090 CIS 0040 PHASE1 sent=3387 first_miss=121 failed=1 longest_run=1
+2026-12-28 20:43:19,090 CIS 0040 PHASE2 sent=3390 first_miss=129 failed=1 longest_run=1
+2026-12-28 20:43:19,090 CIS 0040 INPUT accepted=10165 seq_gap=7 duplicate=0 no_sdu=29
+2026-12-28 20:43:19,090 CIS 0040 QUEUE returned=10164 peak=2 age_max_us=19721 pending=1
+2026-12-28 20:43:19,090 CIS 0040 ACL age_hs=70 apto_10ms=1000 ping_tx=9 pong_rx=9
+2026-12-28 20:43:19,090 CIS 0040 PARENT acl=2 evt=3622 valid_evt=3622 ll_rx_opcode=19
+2026-12-28 20:43:19,093 CIS 0041 FLOW sdu=10156 null=44 ack=10154 last_rx=10200
+2026-12-28 20:43:19,093 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=9858
+2026-12-28 20:43:19,093 CIS 0041 RECEPTION valid=10168 data_rx=10154 status_hdr=2097216 state=0
+2026-12-28 20:43:19,093 CIS 0041 ARQ first_ack=9836 retry1_ack=316 retry2_ack=2 failed=2
+2026-12-28 20:43:19,093 CIS 0041 TRY retry1=320 retry2=4 expired=0 min_lead_us=356
+2026-12-28 20:43:19,093 CIS 0041 PHASE0 sent=3382 first_miss=107 failed=2 longest_run=1
+2026-12-28 20:43:19,094 CIS 0041 PHASE1 sent=3387 first_miss=110 failed=0 longest_run=1
+2026-12-28 20:43:19,094 CIS 0041 PHASE2 sent=3387 first_miss=103 failed=0 longest_run=1
+2026-12-28 20:43:19,094 CIS 0041 INPUT accepted=10157 seq_gap=5 duplicate=0 no_sdu=38
+2026-12-28 20:43:19,094 CIS 0041 QUEUE returned=10156 peak=2 age_max_us=19898 pending=1
+2026-12-28 20:43:19,094 CIS 0041 ACL age_hs=183 apto_10ms=1000 ping_tx=10 pong_rx=10
+2026-12-28 20:43:19,094 CIS 0041 PARENT acl=1 evt=3708 valid_evt=3708 ll_rx_opcode=19
+2026-12-28 20:43:19,475 SERIAL max_write_us=312
+2026-12-28 20:43:19,975 ISO packets=20500 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:43:21,089 CIS 0040 FLOW sdu=10364 null=36 ack=10361 last_rx=10400
+2026-12-28 20:43:21,089 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=10020
+2026-12-28 20:43:21,089 CIS 0040 RECEPTION valid=10373 data_rx=10361 status_hdr=2097216 state=0
+2026-12-28 20:43:21,090 CIS 0040 ARQ first_ack=9990 retry1_ack=364 retry2_ack=7 failed=3
+2026-12-28 20:43:21,090 CIS 0040 TRY retry1=373 retry2=10 expired=1 min_lead_us=363
+2026-12-28 20:43:21,090 CIS 0040 PHASE0 sent=3454 first_miss=119 failed=1 longest_run=1
+2026-12-28 20:43:21,090 CIS 0040 PHASE1 sent=3454 first_miss=124 failed=1 longest_run=1
+2026-12-28 20:43:21,090 CIS 0040 PHASE2 sent=3456 first_miss=131 failed=1 longest_run=1
+2026-12-28 20:43:21,090 CIS 0040 INPUT accepted=10365 seq_gap=7 duplicate=0 no_sdu=29
+2026-12-28 20:43:21,090 CIS 0040 QUEUE returned=10364 peak=2 age_max_us=19721 pending=1
+2026-12-28 20:43:21,090 CIS 0040 ACL age_hs=134 apto_10ms=1000 ping_tx=10 pong_rx=10
+2026-12-28 20:43:21,090 CIS 0040 PARENT acl=2 evt=3688 valid_evt=3688 ll_rx_opcode=19
+2026-12-28 20:43:21,093 CIS 0041 FLOW sdu=10356 null=44 ack=10354 last_rx=10400
+2026-12-28 20:43:21,093 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=10055
+2026-12-28 20:43:21,093 CIS 0041 RECEPTION valid=10368 data_rx=10354 status_hdr=2097216 state=0
+2026-12-28 20:43:21,093 CIS 0041 ARQ first_ack=10033 retry1_ack=319 retry2_ack=2 failed=2
+2026-12-28 20:43:21,093 CIS 0041 TRY retry1=323 retry2=4 expired=0 min_lead_us=356
+2026-12-28 20:43:21,093 CIS 0041 PHASE0 sent=3449 first_miss=108 failed=2 longest_run=1
+2026-12-28 20:43:21,094 CIS 0041 PHASE1 sent=3454 first_miss=110 failed=0 longest_run=1
+2026-12-28 20:43:21,094 CIS 0041 PHASE2 sent=3453 first_miss=105 failed=0 longest_run=1
+2026-12-28 20:43:21,094 CIS 0041 INPUT accepted=10357 seq_gap=5 duplicate=0 no_sdu=38
+2026-12-28 20:43:21,094 CIS 0041 QUEUE returned=10356 peak=2 age_max_us=19898 pending=1
+2026-12-28 20:43:21,094 CIS 0041 ACL age_hs=55 apto_10ms=1000 ping_tx=10 pong_rx=10
+2026-12-28 20:43:21,094 CIS 0041 PARENT acl=1 evt=3776 valid_evt=3776 ll_rx_opcode=19
+2026-12-28 20:43:21,475 SERIAL max_write_us=892
+2026-12-28 20:43:22,475 ISO packets=21000 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:43:23,091 CIS 0040 FLOW sdu=10563 null=37 ack=10560 last_rx=10600
+2026-12-28 20:43:23,091 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=10211
+2026-12-28 20:43:23,091 CIS 0040 RECEPTION valid=10572 data_rx=10560 status_hdr=65616 state=16384
+2026-12-28 20:43:23,091 CIS 0040 ARQ first_ack=10180 retry1_ack=373 retry2_ack=7 failed=3
+2026-12-28 20:43:23,091 CIS 0040 TRY retry1=382 retry2=10 expired=1 min_lead_us=363
+2026-12-28 20:43:23,091 CIS 0040 PHASE0 sent=3520 first_miss=123 failed=1 longest_run=1
+2026-12-28 20:43:23,091 CIS 0040 PHASE1 sent=3520 first_miss=125 failed=1 longest_run=1
+2026-12-28 20:43:23,091 CIS 0040 PHASE2 sent=3523 first_miss=135 failed=1 longest_run=1
+2026-12-28 20:43:23,091 CIS 0040 INPUT accepted=10564 seq_gap=8 duplicate=0 no_sdu=30
+2026-12-28 20:43:23,091 CIS 0040 QUEUE returned=10563 peak=2 age_max_us=19721 pending=1
+2026-12-28 20:43:23,092 CIS 0040 ACL age_hs=11 apto_10ms=1000 ping_tx=10 pong_rx=10
+2026-12-28 20:43:23,092 CIS 0040 PARENT acl=2 evt=3756 valid_evt=3756 ll_rx_opcode=19
+2026-12-28 20:43:23,094 CIS 0041 FLOW sdu=10556 null=44 ack=10554 last_rx=10600
+2026-12-28 20:43:23,094 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=10247
+2026-12-28 20:43:23,094 CIS 0041 RECEPTION valid=10568 data_rx=10554 status_hdr=65600 state=0
+2026-12-28 20:43:23,094 CIS 0041 ARQ first_ack=10225 retry1_ack=327 retry2_ack=2 failed=2
+2026-12-28 20:43:23,094 CIS 0041 TRY retry1=331 retry2=4 expired=0 min_lead_us=356
+2026-12-28 20:43:23,094 CIS 0041 PHASE0 sent=3516 first_miss=109 failed=2 longest_run=1
+2026-12-28 20:43:23,094 CIS 0041 PHASE1 sent=3520 first_miss=114 failed=0 longest_run=1
+2026-12-28 20:43:23,094 CIS 0041 PHASE2 sent=3520 first_miss=108 failed=0 longest_run=1
+2026-12-28 20:43:23,094 CIS 0041 INPUT accepted=10557 seq_gap=6 duplicate=0 no_sdu=38
+2026-12-28 20:43:23,094 CIS 0041 QUEUE returned=10556 peak=2 age_max_us=19898 pending=1
+2026-12-28 20:43:23,094 CIS 0041 ACL age_hs=120 apto_10ms=1000 ping_tx=10 pong_rx=10
+2026-12-28 20:43:23,094 CIS 0041 PARENT acl=1 evt=3842 valid_evt=3842 ll_rx_opcode=19
+2026-12-28 20:43:23,481 SERIAL max_write_us=391
+2026-12-28 20:43:24,981 ISO packets=21500 handle=0040 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:43:25,089 CIS 0040 FLOW sdu=10763 null=37 ack=10760 last_rx=10800
+2026-12-28 20:43:25,090 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=10400
+2026-12-28 20:43:25,090 CIS 0040 RECEPTION valid=10772 data_rx=10760 status_hdr=2097216 state=0
+2026-12-28 20:43:25,090 CIS 0040 ARQ first_ack=10370 retry1_ack=383 retry2_ack=7 failed=3
+2026-12-28 20:43:25,090 CIS 0040 TRY retry1=392 retry2=10 expired=1 min_lead_us=363
+2026-12-28 20:43:25,090 CIS 0040 PHASE0 sent=3586 first_miss=128 failed=1 longest_run=1
+2026-12-28 20:43:25,090 CIS 0040 PHASE1 sent=3587 first_miss=127 failed=1 longest_run=1
+2026-12-28 20:43:25,090 CIS 0040 PHASE2 sent=3590 first_miss=138 failed=1 longest_run=1
+2026-12-28 20:43:25,090 CIS 0040 INPUT accepted=10764 seq_gap=8 duplicate=0 no_sdu=30
+2026-12-28 20:43:25,090 CIS 0040 QUEUE returned=10763 peak=2 age_max_us=19721 pending=1
+2026-12-28 20:43:25,090 CIS 0040 ACL age_hs=70 apto_10ms=1000 ping_tx=10 pong_rx=10
+2026-12-28 20:43:25,090 CIS 0040 PARENT acl=2 evt=3822 valid_evt=3822 ll_rx_opcode=19
+2026-12-28 20:43:25,093 CIS 0041 FLOW sdu=10756 null=44 ack=10754 last_rx=10800
+2026-12-28 20:43:25,094 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=10440
+2026-12-28 20:43:25,094 CIS 0041 RECEPTION valid=10768 data_rx=10754 status_hdr=2097216 state=0
+2026-12-28 20:43:25,094 CIS 0041 ARQ first_ack=10417 retry1_ack=335 retry2_ack=2 failed=2
+2026-12-28 20:43:25,094 CIS 0041 TRY retry1=339 retry2=4 expired=0 min_lead_us=356
+2026-12-28 20:43:25,094 CIS 0041 PHASE0 sent=3582 first_miss=114 failed=2 longest_run=1
+2026-12-28 20:43:25,094 CIS 0041 PHASE1 sent=3587 first_miss=116 failed=0 longest_run=1
+2026-12-28 20:43:25,094 CIS 0041 PHASE2 sent=3587 first_miss=109 failed=0 longest_run=1
+2026-12-28 20:43:25,094 CIS 0041 INPUT accepted=10757 seq_gap=6 duplicate=0 no_sdu=38
+2026-12-28 20:43:25,094 CIS 0041 QUEUE returned=10756 peak=2 age_max_us=19898 pending=1
+2026-12-28 20:43:25,094 CIS 0041 ACL age_hs=183 apto_10ms=1000 ping_tx=10 pong_rx=10
+2026-12-28 20:43:25,094 CIS 0041 PARENT acl=1 evt=3908 valid_evt=3908 ll_rx_opcode=19
+2026-12-28 20:43:25,491 SERIAL max_write_us=323
+2026-12-28 20:43:27,089 CIS 0040 FLOW sdu=10962 null=38 ack=10959 last_rx=11000
+2026-12-28 20:43:27,090 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=10589
+2026-12-28 20:43:27,090 CIS 0040 RECEPTION valid=10971 data_rx=10959 status_hdr=2097216 state=0
+2026-12-28 20:43:27,090 CIS 0040 ARQ first_ack=10559 retry1_ack=392 retry2_ack=8 failed=3
+2026-12-28 20:43:27,090 CIS 0040 TRY retry1=402 retry2=11 expired=1 min_lead_us=363
+2026-12-28 20:43:27,090 CIS 0040 PHASE0 sent=3653 first_miss=131 failed=1 longest_run=1
+2026-12-28 20:43:27,090 CIS 0040 PHASE1 sent=3653 first_miss=132 failed=1 longest_run=1
+2026-12-28 20:43:27,090 CIS 0040 PHASE2 sent=3656 first_miss=140 failed=1 longest_run=1
+2026-12-28 20:43:27,090 CIS 0040 INPUT accepted=10963 seq_gap=8 duplicate=0 no_sdu=31
+2026-12-28 20:43:27,090 CIS 0040 QUEUE returned=10962 peak=2 age_max_us=19721 pending=1
+2026-12-28 20:43:27,090 CIS 0040 ACL age_hs=134 apto_10ms=1000 ping_tx=10 pong_rx=10
+2026-12-28 20:43:27,090 CIS 0040 PARENT acl=2 evt=3888 valid_evt=3888 ll_rx_opcode=19
+2026-12-28 20:43:27,093 CIS 0041 FLOW sdu=10955 null=45 ack=10953 last_rx=11000
+2026-12-28 20:43:27,094 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=10635
+2026-12-28 20:43:27,094 CIS 0041 RECEPTION valid=10967 data_rx=10953 status_hdr=2097216 state=0
+2026-12-28 20:43:27,094 CIS 0041 ARQ first_ack=10611 retry1_ack=340 retry2_ack=2 failed=2
+2026-12-28 20:43:27,094 CIS 0041 TRY retry1=344 retry2=4 expired=0 min_lead_us=356
+2026-12-28 20:43:27,094 CIS 0041 PHASE0 sent=3649 first_miss=116 failed=2 longest_run=1
+2026-12-28 20:43:27,094 CIS 0041 PHASE1 sent=3653 first_miss=117 failed=0 longest_run=1
+2026-12-28 20:43:27,094 CIS 0041 PHASE2 sent=3653 first_miss=111 failed=0 longest_run=1
+2026-12-28 20:43:27,094 CIS 0041 INPUT accepted=10956 seq_gap=6 duplicate=0 no_sdu=39
+2026-12-28 20:43:27,094 CIS 0041 QUEUE returned=10955 peak=2 age_max_us=19898 pending=1
+2026-12-28 20:43:27,094 CIS 0041 ACL age_hs=55 apto_10ms=1000 ping_tx=10 pong_rx=10
+2026-12-28 20:43:27,094 CIS 0041 PARENT acl=1 evt=3976 valid_evt=3976 ll_rx_opcode=19
+2026-12-28 20:43:27,491 ISO packets=22000 handle=0040 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:43:27,492 SERIAL max_write_us=325
+2026-12-28 20:43:29,089 CIS 0040 FLOW sdu=11159 null=41 ack=11156 last_rx=11200
+2026-12-28 20:43:29,090 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=10779
+2026-12-28 20:43:29,090 CIS 0040 RECEPTION valid=11170 data_rx=11156 status_hdr=2097216 state=0
+2026-12-28 20:43:29,090 CIS 0040 ARQ first_ack=10747 retry1_ack=401 retry2_ack=8 failed=3
+2026-12-28 20:43:29,090 CIS 0040 TRY retry1=411 retry2=11 expired=1 min_lead_us=363
+2026-12-28 20:43:29,090 CIS 0040 PHASE0 sent=3719 first_miss=134 failed=1 longest_run=1
+2026-12-28 20:43:29,090 CIS 0040 PHASE1 sent=3718 first_miss=136 failed=1 longest_run=1
+2026-12-28 20:43:29,090 CIS 0040 PHASE2 sent=3722 first_miss=142 failed=1 longest_run=1
+2026-12-28 20:43:29,090 CIS 0040 INPUT accepted=11160 seq_gap=8 duplicate=0 no_sdu=34
+2026-12-28 20:43:29,090 CIS 0040 QUEUE returned=11159 peak=2 age_max_us=19721 pending=1
+2026-12-28 20:43:29,090 CIS 0040 ACL age_hs=6 apto_10ms=1000 ping_tx=10 pong_rx=10
+2026-12-28 20:43:29,090 CIS 0040 PARENT acl=2 evt=3956 valid_evt=3956 ll_rx_opcode=19
+2026-12-28 20:43:29,093 CIS 0041 FLOW sdu=11152 null=48 ack=11150 last_rx=11200
+2026-12-28 20:43:29,094 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=10830
+2026-12-28 20:43:29,094 CIS 0041 RECEPTION valid=11166 data_rx=11150 status_hdr=2097216 state=0
+2026-12-28 20:43:29,094 CIS 0041 ARQ first_ack=10804 retry1_ack=344 retry2_ack=2 failed=2
+2026-12-28 20:43:29,094 CIS 0041 TRY retry1=348 retry2=4 expired=0 min_lead_us=356
+2026-12-28 20:43:29,094 CIS 0041 PHASE0 sent=3715 first_miss=118 failed=2 longest_run=1
+2026-12-28 20:43:29,094 CIS 0041 PHASE1 sent=3718 first_miss=118 failed=0 longest_run=1
+2026-12-28 20:43:29,094 CIS 0041 PHASE2 sent=3719 first_miss=112 failed=0 longest_run=1
+2026-12-28 20:43:29,094 CIS 0041 INPUT accepted=11153 seq_gap=6 duplicate=0 no_sdu=42
+2026-12-28 20:43:29,094 CIS 0041 QUEUE returned=11152 peak=2 age_max_us=19898 pending=1
+2026-12-28 20:43:29,094 CIS 0041 ACL age_hs=119 apto_10ms=1000 ping_tx=11 pong_rx=11
+2026-12-28 20:43:29,094 CIS 0041 PARENT acl=1 evt=4042 valid_evt=4042 ll_rx_opcode=19
+2026-12-28 20:43:29,520 SERIAL max_write_us=343
+2026-12-28 20:43:30,020 ISO packets=22500 handle=0040 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:43:31,090 CIS 0040 FLOW sdu=11359 null=41 ack=11356 last_rx=11400
+2026-12-28 20:43:31,090 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=10977
+2026-12-28 20:43:31,090 CIS 0040 RECEPTION valid=11370 data_rx=11356 status_hdr=2097216 state=0
+2026-12-28 20:43:31,090 CIS 0040 ARQ first_ack=10945 retry1_ack=403 retry2_ack=8 failed=3
+2026-12-28 20:43:31,090 CIS 0040 TRY retry1=413 retry2=11 expired=1 min_lead_us=363
+2026-12-28 20:43:31,090 CIS 0040 PHASE0 sent=3785 first_miss=134 failed=1 longest_run=1
+2026-12-28 20:43:31,090 CIS 0040 PHASE1 sent=3785 first_miss=136 failed=1 longest_run=1
+2026-12-28 20:43:31,090 CIS 0040 PHASE2 sent=3789 first_miss=144 failed=1 longest_run=1
+2026-12-28 20:43:31,090 CIS 0040 INPUT accepted=11360 seq_gap=8 duplicate=0 no_sdu=34
+2026-12-28 20:43:31,090 CIS 0040 QUEUE returned=11359 peak=2 age_max_us=19721 pending=1
+2026-12-28 20:43:31,090 CIS 0040 ACL age_hs=70 apto_10ms=1000 ping_tx=11 pong_rx=11
+2026-12-28 20:43:31,090 CIS 0040 PARENT acl=2 evt=4022 valid_evt=4022 ll_rx_opcode=19
+2026-12-28 20:43:31,093 CIS 0041 FLOW sdu=11352 null=48 ack=11350 last_rx=11400
+2026-12-28 20:43:31,094 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=11023
+2026-12-28 20:43:31,094 CIS 0041 RECEPTION valid=11366 data_rx=11350 status_hdr=2097216 state=0
+2026-12-28 20:43:31,094 CIS 0041 ARQ first_ack=10997 retry1_ack=351 retry2_ack=2 failed=2
+2026-12-28 20:43:31,094 CIS 0041 TRY retry1=355 retry2=4 expired=0 min_lead_us=356
+2026-12-28 20:43:31,094 CIS 0041 PHASE0 sent=3781 first_miss=120 failed=2 longest_run=1
+2026-12-28 20:43:31,094 CIS 0041 PHASE1 sent=3785 first_miss=119 failed=0 longest_run=1
+2026-12-28 20:43:31,094 CIS 0041 PHASE2 sent=3786 first_miss=116 failed=0 longest_run=1
+2026-12-28 20:43:31,094 CIS 0041 INPUT accepted=11353 seq_gap=6 duplicate=0 no_sdu=42
+2026-12-28 20:43:31,094 CIS 0041 QUEUE returned=11352 peak=2 age_max_us=19898 pending=1
+2026-12-28 20:43:31,094 CIS 0041 ACL age_hs=183 apto_10ms=1000 ping_tx=11 pong_rx=11
+2026-12-28 20:43:31,094 CIS 0041 PARENT acl=1 evt=4108 valid_evt=4108 ll_rx_opcode=19
+2026-12-28 20:43:31,521 SERIAL max_write_us=514
+2026-12-28 20:43:32,521 ISO packets=23000 handle=0040 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:43:33,090 CIS 0040 FLOW sdu=11557 null=43 ack=11554 last_rx=11600
+2026-12-28 20:43:33,090 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=11166
+2026-12-28 20:43:33,090 CIS 0040 RECEPTION valid=11568 data_rx=11554 status_hdr=2097216 state=0
+2026-12-28 20:43:33,090 CIS 0040 ARQ first_ack=11133 retry1_ack=413 retry2_ack=8 failed=3
+2026-12-28 20:43:33,090 CIS 0040 TRY retry1=423 retry2=11 expired=1 min_lead_us=363
+2026-12-28 20:43:33,090 CIS 0040 PHASE0 sent=3851 first_miss=139 failed=1 longest_run=1
+2026-12-28 20:43:33,090 CIS 0040 PHASE1 sent=3851 first_miss=139 failed=1 longest_run=1
+2026-12-28 20:43:33,090 CIS 0040 PHASE2 sent=3855 first_miss=146 failed=1 longest_run=1
+2026-12-28 20:43:33,090 CIS 0040 INPUT accepted=11558 seq_gap=8 duplicate=0 no_sdu=36
+2026-12-28 20:43:33,090 CIS 0040 QUEUE returned=11557 peak=2 age_max_us=19721 pending=1
+2026-12-28 20:43:33,090 CIS 0040 ACL age_hs=134 apto_10ms=1000 ping_tx=11 pong_rx=11
+2026-12-28 20:43:33,090 CIS 0040 PARENT acl=2 evt=4088 valid_evt=4088 ll_rx_opcode=19
+2026-12-28 20:43:33,094 CIS 0041 FLOW sdu=11551 null=49 ack=11549 last_rx=11600
+2026-12-28 20:43:33,094 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=11219
+2026-12-28 20:43:33,094 CIS 0041 RECEPTION valid=11565 data_rx=11549 status_hdr=2097216 state=0
+2026-12-28 20:43:33,094 CIS 0041 ARQ first_ack=11193 retry1_ack=354 retry2_ack=2 failed=2
+2026-12-28 20:43:33,094 CIS 0041 TRY retry1=358 retry2=4 expired=0 min_lead_us=356
+2026-12-28 20:43:33,094 CIS 0041 PHASE0 sent=3848 first_miss=120 failed=2 longest_run=1
+2026-12-28 20:43:33,094 CIS 0041 PHASE1 sent=3851 first_miss=121 failed=0 longest_run=1
+2026-12-28 20:43:33,094 CIS 0041 PHASE2 sent=3852 first_miss=117 failed=0 longest_run=1
+2026-12-28 20:43:33,094 CIS 0041 INPUT accepted=11552 seq_gap=6 duplicate=0 no_sdu=43
+2026-12-28 20:43:33,094 CIS 0041 QUEUE returned=11551 peak=2 age_max_us=19898 pending=1
+2026-12-28 20:43:33,094 CIS 0041 ACL age_hs=55 apto_10ms=1000 ping_tx=11 pong_rx=11
+2026-12-28 20:43:33,094 CIS 0041 PARENT acl=1 evt=4176 valid_evt=4176 ll_rx_opcode=19
+2026-12-28 20:43:33,576 SERIAL max_write_us=343
+2026-12-28 20:43:35,081 ISO packets=23500 handle=0040 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:43:35,090 CIS 0040 FLOW sdu=11752 null=48 ack=11749 last_rx=11800
+2026-12-28 20:43:35,090 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=11353
+2026-12-28 20:43:35,090 CIS 0040 RECEPTION valid=11764 data_rx=11749 status_hdr=2097216 state=0
+2026-12-28 20:43:35,090 CIS 0040 ARQ first_ack=11318 retry1_ack=423 retry2_ack=8 failed=3
+2026-12-28 20:43:35,090 CIS 0040 TRY retry1=433 retry2=11 expired=1 min_lead_us=363
+2026-12-28 20:43:35,090 CIS 0040 PHASE0 sent=3916 first_miss=140 failed=1 longest_run=1
+2026-12-28 20:43:35,090 CIS 0040 PHASE1 sent=3916 first_miss=142 failed=1 longest_run=1
+2026-12-28 20:43:35,090 CIS 0040 PHASE2 sent=3920 first_miss=152 failed=1 longest_run=1
+2026-12-28 20:43:35,090 CIS 0040 INPUT accepted=11753 seq_gap=12 duplicate=0 no_sdu=41
+2026-12-28 20:43:35,090 CIS 0040 QUEUE returned=11752 peak=2 age_max_us=19721 pending=1
+2026-12-28 20:43:35,090 CIS 0040 ACL age_hs=6 apto_10ms=1000 ping_tx=11 pong_rx=11
+2026-12-28 20:43:35,090 CIS 0040 PARENT acl=2 evt=4156 valid_evt=4156 ll_rx_opcode=19
+2026-12-28 20:43:35,094 CIS 0041 FLOW sdu=11747 null=53 ack=11745 last_rx=11800
+2026-12-28 20:43:35,094 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=11406
+2026-12-28 20:43:35,094 CIS 0041 RECEPTION valid=11761 data_rx=11745 status_hdr=2097216 state=0
+2026-12-28 20:43:35,094 CIS 0041 ARQ first_ack=11380 retry1_ack=363 retry2_ack=2 failed=2
+2026-12-28 20:43:35,094 CIS 0041 TRY retry1=367 retry2=4 expired=0 min_lead_us=356
+2026-12-28 20:43:35,094 CIS 0041 PHASE0 sent=3914 first_miss=123 failed=2 longest_run=1
+2026-12-28 20:43:35,094 CIS 0041 PHASE1 sent=3916 first_miss=124 failed=0 longest_run=1
+2026-12-28 20:43:35,094 CIS 0041 PHASE2 sent=3917 first_miss=120 failed=0 longest_run=1
+2026-12-28 20:43:35,094 CIS 0041 INPUT accepted=11748 seq_gap=7 duplicate=0 no_sdu=47
+2026-12-28 20:43:35,094 CIS 0041 QUEUE returned=11747 peak=2 age_max_us=19898 pending=1
+2026-12-28 20:43:35,094 CIS 0041 ACL age_hs=119 apto_10ms=1000 ping_tx=11 pong_rx=11
+2026-12-28 20:43:35,094 CIS 0041 PARENT acl=1 evt=4242 valid_evt=4242 ll_rx_opcode=19
+2026-12-28 20:43:35,581 SERIAL max_write_us=1028
+2026-12-28 20:43:37,090 CIS 0040 FLOW sdu=11952 null=48 ack=11949 last_rx=12000
+2026-12-28 20:43:37,090 CIS 0040 TIME late=0 skipped=0 max_ccm_us=178 tx_irq=11549
+2026-12-28 20:43:37,090 CIS 0040 RECEPTION valid=11964 data_rx=11949 status_hdr=2097216 state=0
+2026-12-28 20:43:37,090 CIS 0040 ARQ first_ack=11514 retry1_ack=427 retry2_ack=8 failed=3
+2026-12-28 20:43:37,090 CIS 0040 TRY retry1=437 retry2=11 expired=1 min_lead_us=363
+2026-12-28 20:43:37,090 CIS 0040 PHASE0 sent=3982 first_miss=141 failed=1 longest_run=1
+2026-12-28 20:43:37,090 CIS 0040 PHASE1 sent=3983 first_miss=144 failed=1 longest_run=1
+2026-12-28 20:43:37,090 CIS 0040 PHASE2 sent=3987 first_miss=153 failed=1 longest_run=1
+2026-12-28 20:43:37,090 CIS 0040 INPUT accepted=11953 seq_gap=12 duplicate=0 no_sdu=41
+2026-12-28 20:43:37,090 CIS 0040 QUEUE returned=11952 peak=2 age_max_us=19721 pending=1
+2026-12-28 20:43:37,090 CIS 0040 ACL age_hs=70 apto_10ms=1000 ping_tx=11 pong_rx=11
+2026-12-28 20:43:37,090 CIS 0040 PARENT acl=2 evt=4222 valid_evt=4222 ll_rx_opcode=19
+2026-12-28 20:43:37,094 CIS 0041 FLOW sdu=11946 null=54 ack=11944 last_rx=12000
+2026-12-28 20:43:37,094 CIS 0041 TIME late=0 skipped=0 max_ccm_us=164 tx_irq=11598
+2026-12-28 20:43:37,094 CIS 0041 RECEPTION valid=11960 data_rx=11944 status_hdr=2097216 state=0
+2026-12-28 20:43:37,094 CIS 0041 ARQ first_ack=11572 retry1_ack=370 retry2_ack=2 failed=2
+2026-12-28 20:43:37,094 CIS 0041 TRY retry1=374 retry2=4 expired=0 min_lead_us=356
+2026-12-28 20:43:37,094 CIS 0041 PHASE0 sent=3979 first_miss=124 failed=2 longest_run=1
+2026-12-28 20:43:37,094 CIS 0041 PHASE1 sent=3983 first_miss=126 failed=0 longest_run=1
+2026-12-28 20:43:37,094 CIS 0041 PHASE2 sent=3984 first_miss=124 failed=0 longest_run=1
+2026-12-28 20:43:37,094 CIS 0041 INPUT accepted=11947 seq_gap=8 duplicate=0 no_sdu=48
+2026-12-28 20:43:37,094 CIS 0041 QUEUE returned=11946 peak=2 age_max_us=19898 pending=1
+2026-12-28 20:43:37,094 CIS 0041 ACL age_hs=183 apto_10ms=1000 ping_tx=11 pong_rx=11
+2026-12-28 20:43:37,094 CIS 0041 PARENT acl=1 evt=4308 valid_evt=4308 ll_rx_opcode=19
+2026-12-28 20:43:37,587 ISO packets=24000 handle=0041 HCI_len=159 pb=2 sdu_len=155
+2026-12-28 20:43:37,587 SERIAL max_write_us=1365
+--- Windows local-usb.log ---
+2026-12-28 20:41:38,640 LAT us out_gap=21972 credit_gap=19748 in_wait=68 stalls=3 refill=17044 slow=1
+2026-12-28 20:41:40,650 LAT us out_gap=30843 credit_gap=30585 in_wait=480 stalls=4 refill=1887 slow=0
+2026-12-28 20:41:42,659 LAT us out_gap=30024 credit_gap=29858 in_wait=375 stalls=6 refill=2219 slow=0
+2026-12-28 20:41:44,660 LAT us out_gap=23722 credit_gap=23740 in_wait=81 stalls=9 refill=2840 slow=0
+2026-12-28 20:41:46,670 LAT us out_gap=32344 credit_gap=28670 in_wait=83 stalls=4 refill=23710 slow=1
+2026-12-28 20:41:48,680 LAT us out_gap=32442 credit_gap=28443 in_wait=100 stalls=3 refill=23611 slow=1
+2026-12-28 20:41:50,680 LAT us out_gap=22459 credit_gap=22363 in_wait=95 stalls=4 refill=2023 slow=0
+2026-12-28 20:41:52,699 LAT us out_gap=23809 credit_gap=27072 in_wait=233 stalls=25 refill=7212 slow=0
+2026-12-28 20:41:54,690 LAT us out_gap=22914 credit_gap=22813 in_wait=75 stalls=6 refill=2727 slow=0
+2026-12-28 20:41:56,695 LAT us out_gap=26978 credit_gap=26751 in_wait=363 stalls=5 refill=2521 slow=0
+2026-12-28 20:41:58,709 LAT us out_gap=37318 credit_gap=39779 in_wait=102 stalls=3 refill=28374 slow=2
+2026-12-28 20:42:00,710 LAT us out_gap=22927 credit_gap=18661 in_wait=141 stalls=3 refill=13902 slow=1
+2026-12-28 20:42:02,720 LAT us out_gap=29689 credit_gap=29638 in_wait=390 stalls=14 refill=15014 slow=1
+2026-12-28 20:42:04,743 LAT us out_gap=28241 credit_gap=28079 in_wait=244 stalls=20 refill=2043 slow=0
+2026-12-28 20:42:06,740 LAT us out_gap=31355 credit_gap=23279 in_wait=287 stalls=8 refill=11624 slow=1
+2026-12-28 20:42:08,740 LAT us out_gap=21071 credit_gap=20450 in_wait=115 stalls=3 refill=2634 slow=0
+2026-12-28 20:42:10,739 LAT us out_gap=23000 credit_gap=22799 in_wait=137 stalls=14 refill=2649 slow=0
+2026-12-28 20:42:12,740 LAT us out_gap=20115 credit_gap=20168 in_wait=123 stalls=1 refill=1944 slow=0
+2026-12-28 20:42:14,740 LAT us out_gap=20510 credit_gap=20188 in_wait=136 stalls=3 refill=1867 slow=0
+2026-12-28 20:42:16,746 LAT us out_gap=30110 credit_gap=29781 in_wait=672 stalls=2 refill=2278 slow=0
+2026-12-28 20:42:18,756 LAT us out_gap=30766 credit_gap=30392 in_wait=655 stalls=6 refill=2267 slow=0
+2026-12-28 20:42:20,760 LAT us out_gap=28910 credit_gap=28700 in_wait=601 stalls=12 refill=2988 slow=0
+2026-12-28 20:42:22,766 LAT us out_gap=26409 credit_gap=26621 in_wait=310 stalls=10 refill=2177 slow=0
+2026-12-28 20:42:24,779 LAT us out_gap=29217 credit_gap=29042 in_wait=557 stalls=9 refill=1788 slow=0
+2026-12-28 20:42:26,780 LAT us out_gap=24868 credit_gap=24741 in_wait=218 stalls=4 refill=2623 slow=0
+2026-12-28 20:42:28,810 LAT us out_gap=41502 credit_gap=39572 in_wait=624 stalls=6 refill=36911 slow=2
+2026-12-28 20:42:30,849 LAT us out_gap=49697 credit_gap=51135 in_wait=260 stalls=15 refill=3371 slow=0
+2026-12-28 20:42:32,869 LAT us out_gap=29367 credit_gap=28923 in_wait=868 stalls=33 refill=1247 slow=0
+2026-12-28 20:42:34,880 LAT us out_gap=32504 credit_gap=32241 in_wait=255 stalls=9 refill=1682 slow=0
+2026-12-28 20:42:36,880 LAT us out_gap=14126 credit_gap=14269 in_wait=81 stalls=0 refill=3683 slow=0
+2026-12-28 20:42:38,880 LAT us out_gap=19150 credit_gap=19292 in_wait=446 stalls=2 refill=2007 slow=0
+2026-12-28 20:42:40,887 LAT us out_gap=27109 credit_gap=27071 in_wait=973 stalls=5 refill=3732 slow=0
+2026-12-28 20:42:42,889 LAT us out_gap=23149 credit_gap=23454 in_wait=229 stalls=14 refill=1949 slow=0
+2026-12-28 20:42:44,889 LAT us out_gap=16176 credit_gap=16115 in_wait=137 stalls=5 refill=2346 slow=0
+2026-12-28 20:42:46,890 LAT us out_gap=15014 credit_gap=15027 in_wait=86 stalls=1 refill=1843 slow=0
+2026-12-28 20:42:48,889 LAT us out_gap=21904 credit_gap=21593 in_wait=330 stalls=5 refill=2182 slow=0
+2026-12-28 20:42:50,896 LAT us out_gap=27480 credit_gap=27277 in_wait=232 stalls=2 refill=1488 slow=0
+2026-12-28 20:42:52,907 LAT us out_gap=31108 credit_gap=30619 in_wait=746 stalls=3 refill=2781 slow=0
+2026-12-28 20:42:54,906 LAT us out_gap=25391 credit_gap=25204 in_wait=143 stalls=21 refill=2750 slow=0
+2026-12-28 20:42:56,910 LAT us out_gap=29189 credit_gap=17579 in_wait=444 stalls=6 refill=12100 slow=2
+2026-12-28 20:42:58,932 LAT us out_gap=43024 credit_gap=30373 in_wait=100 stalls=4 refill=34128 slow=2
+2026-12-28 20:43:00,941 LAT us out_gap=27829 credit_gap=28880 in_wait=550 stalls=4 refill=2452 slow=0
+2026-12-28 20:43:02,941 LAT us out_gap=21756 credit_gap=21643 in_wait=285 stalls=4 refill=2251 slow=0
+2026-12-28 20:43:04,940 LAT us out_gap=18121 credit_gap=18384 in_wait=129 stalls=4 refill=2170 slow=0
+2026-12-28 20:43:06,950 LAT us out_gap=28854 credit_gap=28690 in_wait=704 stalls=3 refill=2317 slow=0
+2026-12-28 20:43:08,950 LAT us out_gap=22560 credit_gap=22820 in_wait=66 stalls=13 refill=2282 slow=0
+2026-12-28 20:43:10,950 LAT us out_gap=25373 credit_gap=25348 in_wait=251 stalls=5 refill=1273 slow=0
+2026-12-28 20:43:12,956 LAT us out_gap=20717 credit_gap=19630 in_wait=232 stalls=8 refill=4123 slow=0
+2026-12-28 20:43:14,955 LAT us out_gap=23030 credit_gap=22660 in_wait=82 stalls=6 refill=2459 slow=0
+2026-12-28 20:43:16,970 LAT us out_gap=43661 credit_gap=43346 in_wait=344 stalls=7 refill=2100 slow=0
+2026-12-28 20:43:18,971 LAT us out_gap=17394 credit_gap=17446 in_wait=149 stalls=1 refill=1992 slow=0
+2026-12-28 20:43:20,970 LAT us out_gap=22319 credit_gap=22189 in_wait=104 stalls=5 refill=2546 slow=0
+2026-12-28 20:43:22,976 LAT us out_gap=29368 credit_gap=29183 in_wait=321 stalls=5 refill=1736 slow=0
+2026-12-28 20:43:24,987 LAT us out_gap=30899 credit_gap=30576 in_wait=670 stalls=7 refill=2655 slow=0
+2026-12-28 20:43:26,987 LAT us out_gap=21138 credit_gap=21029 in_wait=69 stalls=4 refill=2094 slow=0
+2026-12-28 20:43:29,016 LAT us out_gap=50320 credit_gap=39791 in_wait=274 stalls=10 refill=41531 slow=2
+2026-12-28 20:43:31,016 LAT us out_gap=22327 credit_gap=22173 in_wait=66 stalls=8 refill=1131 slow=0
+2026-12-28 20:43:33,071 LAT us out_gap=35195 credit_gap=35096 in_wait=820 stalls=26 refill=2474 slow=0
+2026-12-28 20:43:35,076 LAT us out_gap=30859 credit_gap=30924 in_wait=267 stalls=19 refill=11572 slow=1
+2026-12-28 20:43:37,082 LAT us out_gap=30705 credit_gap=30727 in_wait=236 stalls=18 refill=1035 slow=0
+
+--- Windows BlueCaster core.log ---
+2026-12-28 20:41:35.694  INFO bt_host::le::bap: LE Audio: starting unicast stream: LC3 48 kHz 10 ms 155 octets (124 kbps/ch), 2 ch over 2 CIS, 48_6_2
+2026-12-28 20:41:35.829  INFO bt_host::le::bap: LE Audio: CIG 1 created, 2 CIS
+2026-12-28 20:41:36.604  INFO bt_host::le::iso_send: LE Audio: CIS 0x0040 parameters: NSE 3, BN 1 / 0, FT 1 / 1, max PDU 155 / 0, ISO interval 10.00 ms, transport latency 8.0 / 8.0 ms, PHY 2M / 2M (C->P / P->C)
+2026-12-28 20:41:36.608  INFO bt_host::le::iso_send: LE Audio: CIS 0x0041 parameters: NSE 3, BN 1 / 0, FT 1 / 1, max PDU 155 / 0, ISO interval 10.00 ms, transport latency 8.0 / 8.0 ms, PHY 2M / 2M (C->P / P->C)
+2026-12-28 20:41:36.622  INFO bt_host::le::bap: LE Audio: 02:00:00:00:00:01 ASE 1 (sink): Streaming
+2026-12-28 20:41:36.653  INFO bt_host::le::bap: LE Audio: 02:00:00:00:00:02 ASE 1 (sink): Streaming
+2026-12-28 20:41:36.653  INFO bt_host::le::iso_send: LE Audio: sending ISO SDUs on 2 CIS (queue 2)
+2026-12-28 20:41:36.653  INFO bt_host::le::api: LE Audio: streaming: LC3 48 kHz 10 ms 155 octets (124 kbps/ch), 2 ch over 2 CIS, 48_6_2
+2026-12-28 20:41:36.674  INFO bluecaster_core::service: state Streaming: Connected: both
+2026-12-28 20:41:36.674  INFO bluecaster_core::le_stream: LE Audio streaming: LC3 48 kHz 10 ms 155 octets (124 kbps/ch), 2 ch over 2 CIS, 48_6_2
+2026-12-28 20:41:46.654  INFO bt_host::le::iso_send: LE stream health: CIS 0x0040: 99.8 SDUs/s, 0 late, completion p50 20 ms p90 21 ms, queue peak 2 of 2 | CIS 0x0041: 99.8 SDUs/s, 0 late, completion p50 20 ms p90 21 ms, queue peak 2 of 2 | 10 silence set(s), 0 underrun(s), 0 jitter buffer overflow(s), 0 send error(s)
+2026-12-28 20:41:56.654  INFO bt_host::le::iso_send: LE stream health: CIS 0x0040: 99.8 SDUs/s, 0 late, completion p50 20 ms p90 21 ms, queue peak 2 of 2 | CIS 0x0041: 99.7 SDUs/s, 0 late, completion p50 20 ms p90 21 ms, queue peak 2 of 2 | 10 silence set(s), 0 underrun(s), 0 jitter buffer overflow(s), 0 send error(s)
+2026-12-28 20:42:02.685  INFO bt_host::le::iso_send: LE Audio: at least 8 SDUs stood in the controller or waited per CIS (the stream needs 4): 4 SDU(s) left out on every CIS, 40 ms less delay (1 of 3)
+2026-12-28 20:42:06.664  INFO bt_host::le::iso_send: LE stream health: CIS 0x0040: 99.7 SDUs/s, 0 late, completion p50 20 ms p90 21 ms, queue peak 2 of 2 | CIS 0x0041: 99.4 SDUs/s, 0 late, completion p50 20 ms p90 21 ms, queue peak 2 of 2 | 10 silence set(s), 0 underrun(s), 0 jitter buffer overflow(s), 0 send error(s)
+2026-12-28 20:42:16.664  INFO bt_host::le::iso_send: LE stream health: CIS 0x0040: 100.0 SDUs/s, 0 late, completion p50 20 ms p90 21 ms, queue peak 2 of 2 | CIS 0x0041: 99.9 SDUs/s, 0 late, completion p50 20 ms p90 21 ms, queue peak 2 of 2 | 10 silence set(s), 0 underrun(s), 0 jitter buffer overflow(s), 0 send error(s)
+2026-12-28 20:42:22.713  INFO bt_host::le::iso_send: LE Audio: at least 7 SDUs stood in the controller or waited per CIS (the stream needs 4): 3 SDU(s) left out on every CIS, 30 ms less delay (2 of 3)
+2026-12-28 20:42:26.675  INFO bt_host::le::iso_send: LE stream health: CIS 0x0040: 99.7 SDUs/s, 0 late, completion p50 20 ms p90 21 ms, queue peak 2 of 2 | CIS 0x0041: 99.6 SDUs/s, 0 late, completion p50 20 ms p90 21 ms, queue peak 2 of 2 | 10 silence set(s), 0 underrun(s), 0 jitter buffer overflow(s), 0 send error(s)
+2026-12-28 20:42:32.723  INFO bt_host::le::iso_send: LE Audio: at least 12 SDUs stood in the controller or waited per CIS (the stream needs 4): 8 SDU(s) left out on every CIS, 80 ms less delay (3 of 3)
+2026-12-28 20:42:36.683  INFO bt_host::le::iso_send: LE stream health: CIS 0x0040: 99.0 SDUs/s, 2 late, completion p50 20 ms p90 21 ms, queue peak 2 of 2 | CIS 0x0041: 99.0 SDUs/s, 0 late, completion p50 20 ms p90 22 ms, queue peak 2 of 2 | 10 silence set(s), 0 underrun(s), 0 jitter buffer overflow(s), 0 send error(s)
+2026-12-28 20:42:46.684  INFO bt_host::le::iso_send: LE stream health: CIS 0x0040: 99.9 SDUs/s, 0 late, completion p50 20 ms p90 21 ms, queue peak 2 of 2 | CIS 0x0041: 99.9 SDUs/s, 0 late, completion p50 20 ms p90 21 ms, queue peak 2 of 2 | 10 silence set(s), 0 underrun(s), 0 jitter buffer overflow(s), 0 send error(s)
+2026-12-28 20:42:46.753  INFO bt_host::le::iso_send: LE Audio: at least 7 SDUs stood in the controller or waited per CIS (the stream needs 4): 3 SDU(s) left out on every CIS, 30 ms less delay (1 of 3)
+2026-12-28 20:42:56.694  INFO bt_host::le::iso_send: LE stream health: CIS 0x0040: 99.9 SDUs/s, 0 late, completion p50 20 ms p90 21 ms, queue peak 2 of 2 | CIS 0x0041: 99.7 SDUs/s, 0 late, completion p50 20 ms p90 21 ms, queue peak 2 of 2 | 10 silence set(s), 0 underrun(s), 0 jitter buffer overflow(s), 0 send error(s)
+2026-12-28 20:43:02.763  INFO bt_host::le::iso_send: LE Audio: at least 8 SDUs stood in the controller or waited per CIS (the stream needs 4): 4 SDU(s) left out on every CIS, 40 ms less delay (2 of 3)
+2026-12-28 20:43:06.704  INFO bt_host::le::iso_send: LE stream health: CIS 0x0040: 99.6 SDUs/s, 0 late, completion p50 20 ms p90 21 ms, queue peak 2 of 2 | CIS 0x0041: 99.6 SDUs/s, 0 late, completion p50 20 ms p90 21 ms, queue peak 2 of 2 | 10 silence set(s), 0 underrun(s), 0 jitter buffer overflow(s), 0 send error(s)
+2026-12-28 20:43:16.704  INFO bt_host::le::iso_send: LE stream health: CIS 0x0040: 99.8 SDUs/s, 0 late, completion p50 20 ms p90 21 ms, queue peak 2 of 2 | CIS 0x0041: 99.8 SDUs/s, 0 late, completion p50 20 ms p90 21 ms, queue peak 2 of 2 | 10 silence set(s), 0 underrun(s), 0 jitter buffer overflow(s), 0 send error(s)
+2026-12-28 20:43:20.793  INFO bt_host::le::iso_send: LE Audio: at least 7 SDUs stood in the controller or waited per CIS (the stream needs 4): 3 SDU(s) left out on every CIS, 30 ms less delay (3 of 3)
+2026-12-28 20:43:26.713  INFO bt_host::le::iso_send: LE stream health: CIS 0x0040: 99.8 SDUs/s, 0 late, completion p50 20 ms p90 21 ms, queue peak 2 of 2 | CIS 0x0041: 99.9 SDUs/s, 0 late, completion p50 20 ms p90 21 ms, queue peak 2 of 2 | 10 silence set(s), 0 underrun(s), 0 jitter buffer overflow(s), 0 send error(s)
+2026-12-28 20:43:36.714  INFO bt_host::le::iso_send: LE stream health: CIS 0x0040: 99.0 SDUs/s, 4 late, completion p50 20 ms p90 22 ms, queue peak 2 of 2 | CIS 0x0041: 99.1 SDUs/s, 2 late, completion p50 20 ms p90 22 ms, queue peak 2 of 2 | 10 silence set(s), 0 underrun(s), 0 jitter buffer overflow(s), 0 send error(s)

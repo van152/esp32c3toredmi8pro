@@ -1,0 +1,37 @@
+C3P LL hooks tx=1 rx=1 et=1 task=1
+C3P RADIO rc=0
+C3P SCAN
+C3P SCAN reports=1 audio=0 matched=0
+C3P SCAN reports=501 audio=0 matched=0
+C3P SCAN reports=1001 audio=0 matched=0
+C3P SCAN reports=1501 audio=0 matched=0
+C3P SCAN reports=2001 audio=0 matched=0
+C3P SCAN reports=2501 audio=0 matched=0
+C3P SCAN reports=3001 audio=0 matched=0
+C3P SCAN reports=3501 audio=0 matched=0
+C3P SCAN reports=4001 audio=0 matched=0
+C3P SCAN reports=4501 audio=0 matched=0
+C3P SCAN reports=5001 audio=0 matched=0
+C3P SCAN reports=5501 audio=0 matched=0
+C3P SCAN reports=6001 audio=0 matched=0
+C3P SCAN reports=6501 audio=0 matched=0
+C3P SCAN reports=7001 audio=0 matched=0
+C3P SCAN reports=7501 audio=0 matched=0
+C3P SCAN reports=8001 audio=0 matched=0
+C3P SCAN reports=8501 audio=0 matched=0
+C3P SCAN reports=9001 audio=0 matched=0
+C3P SCAN reports=9501 audio=0 matched=0
+C3P SCAN reports=10001 audio=0 matched=0
+C3P SCAN reports=10501 audio=0 matched=0
+C3P SCAN reports=11001 audio=0 matched=0
+C3P SCAN reports=11501 audio=0 matched=0
+C3P SCAN reports=12001 audio=0 matched=0
+C3P SCAN reports=12501 audio=0 matched=0
+C3P SCAN reports=13001 audio=0 matched=0
+C3P SCAN reports=13501 audio=0 matched=0
+C3P SCAN reports=14001 audio=0 matched=0
+C3P SCAN reports=14501 audio=0 matched=0
+C3P SCAN reports=15001 audio=0 matched=0
+C3P SCAN reports=15501 audio=0 matched=0
+C3P FOUND reports=15964 eligible=0 weak=0 partial=0 ambiguous=0 rssi=-128
+C3P END result=-21 attempts=0 links=0 completed=0 closed=0 dropped=0 down=0 deinit=0

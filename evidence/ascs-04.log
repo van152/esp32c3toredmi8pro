@@ -1,0 +1,12 @@
+C3P RADIO rc=0
+C3P SCAN
+C3P SCAN reports=1 audio=0 matched=0
+C3P SCAN reports=251 audio=0 matched=0
+C3P SCAN reports=501 audio=0 matched=0
+C3P SCAN reports=751 audio=0 matched=0
+C3P SCAN reports=1001 audio=0 matched=0
+C3P SCAN reports=1251 audio=0 matched=0
+C3P SCAN reports=1501 audio=0 matched=0
+C3P SCAN reports=1751 audio=0 matched=0
+C3P FOUND reports=1812 eligible=0 weak=0 partial=0 ambiguous=0 rssi=-128
+C3P END result=-21 attempts=0 links=0 completed=0 closed=0 dropped=0 down=0 deinit=0

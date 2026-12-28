@@ -1,0 +1,49 @@
+C3P LL hooks tx=1 rx=1 et=1 task=1
+C3P RADIO rc=0
+C3P HCI> n=4 01091000
+C3P HCI< n=13 040e0a05091000030000000002
+C3P HCI> n=4 01032000
+C3P HCI< n=15 040e0c05032000fff9010800000000
+C3P LOCAL dle=1 phy2m=1 cis_central=0
+C3P HCI> n=4 012f2000
+C3P HCI< n=15 040e0c052f2000fb009042fb009042
+C3P HCI> n=12 01010c0890e0000000000020
+C3P HCI< n=7 040e0405010c00
+C3P HCI> n=12 01012008491a000000000000
+C3P HCI< n=7 040e0405012000
+C3P HCI> n=17 0141200d00000501500050000150005000
+C3P HCI< n=7 040e0405412000
+C3P HCI> n=10 01422006010000000000
+C3P HCI< n=7 040e0405422000
+C3P SCAN
+C3P SCAN reports=0 extended=0 connectable=0 audio=0 matched=0
+C3P SCAN reports=400 extended=4 connectable=394 audio=0 matched=0
+C3P SCAN reports=800 extended=6 connectable=789 audio=0 matched=0
+C3P SCAN reports=1200 extended=8 connectable=1182 audio=0 matched=0
+C3P SCAN reports=1600 extended=12 connectable=1576 audio=0 matched=0
+C3P SCAN reports=2000 extended=18 connectable=1971 audio=0 matched=0
+C3P SCAN reports=2400 extended=23 connectable=2365 audio=0 matched=0
+C3P SCAN reports=2800 extended=27 connectable=2762 audio=0 matched=0
+C3P SCAN reports=3200 extended=29 connectable=3157 audio=0 matched=0
+C3P SCAN reports=3600 extended=32 connectable=3550 audio=0 matched=0
+C3P SCAN reports=4000 extended=37 connectable=3944 audio=0 matched=0
+C3P SCAN reports=4400 extended=42 connectable=4340 audio=0 matched=0
+C3P SCAN reports=4800 extended=46 connectable=4734 audio=0 matched=0
+C3P SCAN reports=5200 extended=52 connectable=5124 audio=0 matched=0
+C3P SCAN reports=5600 extended=57 connectable=5496 audio=0 matched=0
+C3P SCAN reports=6000 extended=62 connectable=5891 audio=0 matched=0
+C3P SCAN reports=6400 extended=67 connectable=6283 audio=0 matched=0
+C3P SCAN reports=6800 extended=71 connectable=6677 audio=0 matched=0
+C3P SCAN reports=7200 extended=74 connectable=7074 audio=0 matched=0
+C3P SCAN reports=7600 extended=80 connectable=7469 audio=0 matched=0
+C3P SCAN reports=8000 extended=85 connectable=7865 audio=0 matched=0
+C3P SCAN reports=8400 extended=88 connectable=8263 audio=0 matched=0
+C3P SCAN reports=8800 extended=93 connectable=8659 audio=0 matched=0
+C3P SCAN reports=9200 extended=99 connectable=9055 audio=0 matched=0
+C3P SCAN reports=9600 extended=102 connectable=9448 audio=0 matched=0
+C3P SCAN reports=10000 extended=106 connectable=9842 audio=0 matched=0
+C3P SCAN reports=10400 extended=111 connectable=10234 audio=0 matched=0
+C3P SCAN reports=10800 extended=116 connectable=10630 audio=0 matched=0
+C3P SCAN reports=11200 extended=120 connectable=11026 audio=0 matched=0
+C3P SCAN reports=11600 extended=121 connectable=11423 audio=0 matched=0
+C3P SCAN reports=12000 extended=123 connectable=11817 audio=0 matched=0

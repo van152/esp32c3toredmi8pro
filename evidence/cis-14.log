@@ -1,0 +1,44 @@
+C3P FLASH init=0 free=80232
+C3P RXD hook=1
+C3P ACL_EM free_hook=1 alloc=40000b40 free=40000b48
+C3P LL dispatch lower=1 feature=1
+C3P LL hooks tx=1 rx=1 et=1 task=1
+C3P RADIO rc=0
+C3P HCI> n=4 01091000
+C3P HCI< n=13 040e0a05091000030000000002
+C3P HCI> n=4 01032000
+C3P HCI< n=15 040e0c05032000fff9010800000000
+C3P LOCAL dle=1 phy2m=1 cis_central=0
+C3P HCI> n=4 012f2000
+C3P HCI< n=15 040e0c052f2000fb009042fb009042
+C3P HCI> n=6 017420022001
+C3P HCI< n=7 040e0405742001
+C3P NATIVE LE Set Host Feature bit32 rc=1
+C3P LL_SOFTWARE_FEATURES n=8 fff9011801000000
+C3P HCI> n=12 01010c0890e0000000000020
+C3P HCI< n=7 040e0405010c00
+C3P HCI> n=12 010120084d1a000000000000
+C3P HCI< n=7 040e0405012000
+C3P FLASH store=7000 used=0 capacity=64
+C3P BOND load ear=0 addr=02:00:00:00:00:02 valid=0 rc=105
+C3P BOND load ear=1 addr=02:00:00:00:00:01 valid=0 rc=105
+C3P HCI> n=17 0141200d00000501500050000150005000
+C3P HCI< n=7 040e0405412000
+C3P HCI> n=10 01422006010000000000
+C3P HCI< n=7 040e0405422000
+C3P SCAN
+C3P SCAN reports=1 extended=0 connectable=1 audio=0 matched=0
+C3P SCAN reports=401 extended=4 connectable=392 audio=0 matched=0
+C3P SCAN reports=801 extended=12 connectable=785 audio=0 matched=0
+C3P SCAN reports=1201 extended=16 connectable=1181 audio=0 matched=0
+C3P SCAN reports=1601 extended=21 connectable=1576 audio=0 matched=0
+C3P SCAN reports=2001 extended=22 connectable=1969 audio=0 matched=0
+C3P SCAN reports=2401 extended=26 connectable=2360 audio=0 matched=0
+C3P SCAN reports=2801 extended=31 connectable=2750 audio=0 matched=0
+C3P SCAN reports=3201 extended=40 connectable=3144 audio=0 matched=0
+C3P SCAN reports=3601 extended=45 connectable=3534 audio=0 matched=0
+C3P SCAN reports=4001 extended=50 connectable=3925 audio=0 matched=0
+C3P SCAN reports=4401 extended=56 connectable=4319 audio=0 matched=0
+C3P SCAN reports=4801 extended=69 connectable=4708 audio=0 matched=0
+C3P SCAN reports=5201 extended=78 connectable=5103 audio=0 matched=0
+3A eot=61etne=4cnetbe59 ui= ace=

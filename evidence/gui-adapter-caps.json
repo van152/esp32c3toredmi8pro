@@ -1,0 +1,15 @@
+{
+  "USB\\VID_303A&PID_F0C3\\C3AIR020000000005": {
+    "address": "02:00:00:00:00:03"
+  },
+  "02:00:00:00:00:03": {
+    "le_audio": true,
+    "hci_version": 11,
+    "company": 741
+  },
+  "303A:F0C3": {
+    "le_audio": true,
+    "hci_version": 11,
+    "company": 741
+  }
+}

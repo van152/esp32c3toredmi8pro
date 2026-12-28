@@ -1,0 +1,56 @@
+C3P LL hooks tx=1 rx=1 et=1 task=1
+C3P RADIO rc=0
+C3P HCI> n=4 01091000
+C3P HCI< n=13 040e0a05091000030000000002
+C3P HCI> n=12 01010c0890e0000000000020
+C3P HCI< n=7 040e0405010c00
+C3P HCI> n=12 010120080912000000000000
+C3P HCI< n=7 040e0405012000
+C3P HCI> n=17 0141200d00000501500050000150005000
+C3P HCI< n=7 040e0405412000
+C3P HCI> n=10 01422006010000000000
+C3P HCI< n=7 040e0405422000
+C3P SCAN
+C3P SCAN reports=1 extended=0 connectable=1 audio=0 matched=0
+C3P SCAN reports=401 extended=0 connectable=397 audio=0 matched=0
+C3P SCAN reports=801 extended=4 connectable=794 audio=0 matched=0
+C3P SCAN reports=1201 extended=7 connectable=1188 audio=0 matched=0
+C3P SCAN reports=1601 extended=11 connectable=1586 audio=0 matched=0
+C3P SCAN reports=2001 extended=13 connectable=1981 audio=0 matched=0
+C3P SCAN reports=2401 extended=16 connectable=2376 audio=0 matched=0
+C3P SCAN reports=2801 extended=18 connectable=2770 audio=0 matched=0
+C3P SCAN reports=3201 extended=19 connectable=3167 audio=0 matched=0
+C3P SCAN reports=3601 extended=20 connectable=3548 audio=0 matched=0
+C3P SCAN reports=4001 extended=23 connectable=3915 audio=0 matched=0
+C3P SCAN reports=4401 extended=23 connectable=4274 audio=0 matched=0
+C3P SCAN reports=4801 extended=23 connectable=4663 audio=0 matched=0
+C3P SCAN reports=5201 extended=24 connectable=5056 audio=0 matched=0
+C3P SCAN reports=5601 extended=26 connectable=5452 audio=0 matched=0
+C3P SCAN reports=6001 extended=28 connectable=5847 audio=0 matched=0
+C3P SCAN reports=6401 extended=30 connectable=6243 audio=0 matched=0
+C3P SCAN reports=6801 extended=34 connectable=6640 audio=0 matched=0
+C3P SCAN reports=7201 extended=38 connectable=7036 audio=0 matched=0
+C3P SCAN reports=7601 extended=40 connectable=7430 audio=0 matched=0
+C3P HCI> n=10 01422006000000000000
+C3P HCI< n=7 040e0405422000
+C3P FOUND reports=7866 eligible=0 extended=41 audio=0 ambiguous=0 rssi=-128
+C3P DIRECT cis-03 public addresses
+C3P CAND id=0 seen=0 peak=-128 services=0
+C3P ADDR 02:00:00:00:00:02 type=0
+C3P CAND id=1 seen=0 peak=-128 services=0
+C3P ADDR 02:00:00:00:00:01 type=0
+C3P BEGIN id=0
+C3P HCI> n=30 0143201a0000000200000000020140004000180018000000900100000000
+C3P HCI< n=7 040f0400054320
+C3P HCI> n=4 010e2000
+C3P HCI< n=7 040e04050e2000
+C3P HCI< n=34 043e1f0a020000000000000000000000000000000000000000000000000000000000
+C3P DONE id=0 result=-34 link=0 features=0 tx=0 rx=0 ended=0 reason=0
+C3P BEGIN id=1
+C3P HCI> n=30 0143201a0000000100000000020140004000180018000000900100000000
+C3P HCI< n=7 040f0400054320
+C3P HCI> n=4 010e2000
+C3P HCI< n=7 040e04050e2000
+C3P HCI< n=34 043e1f0a020000000000000000000000000000000000000000000000000000000000
+C3P DONE id=1 result=-34 link=0 features=0 tx=0 rx=0 ended=0 reason=0
+C3P END result=-34 attempts=2 links=0 completed=0 closed=0 dropped=0 down=0 deinit=0

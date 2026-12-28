@@ -1,0 +1,72 @@
+C3P checked
+C3P SCAN
+C3P FOUND reports=163 eligible=79 weak=1 partial=0 ambiguous=0 rssi=-24
+C3P CAND id=0 seen=41 peak=-24 services=7
+C3P CAND id=1 seen=38 peak=-25 services=7
+C3P BEGIN id=0
+C3P CONNECTED central=1 match=1 interval_units=24 latency=0 timeout=400
+C3P REMOTE cis_peripheral=1 features=ff7f01f7ff190000
+C3P RSSI -25
+C3P PAIR sc=1 mitm=0 bondflag=1 keysize=16
+C3P ENCRYPT status=0 enabled=1
+C3P SECURE result=0 encrypted=1
+C3P RANGE uuid=1850 lo=20480 hi=20735
+C3P RANGE uuid=184e lo=19968 hi=20223
+C3P CHAR svc=1850 uuid=2bcd handle=20482 properties=12
+C3P VALUE uuid=2bcd handle=20482 total=4 offset=0 data=ff1fff1f
+C3P CHAR svc=1850 uuid=2bce handle=20485 properties=12
+C3P VALUE uuid=2bce handle=20485 total=4 offset=0 data=ff1fff1f
+C3P CHAR svc=1850 uuid=2bca handle=20488 properties=1a
+C3P VALUE uuid=2bca handle=20488 total=4 offset=0 data=02080000
+C3P CHAR svc=1850 uuid=2bcc handle=20491 properties=1a
+C3P VALUE uuid=2bcc handle=20491 total=4 offset=0 data=02080000
+C3P CHAR svc=1850 uuid=2bc9 handle=20494 properties=12
+C3P VALUE uuid=2bc9 handle=20494 total=37 offset=0 data=0106000000000d0301b40002020305041a009b001003010600010509ff8f03010001000000
+C3P CHAR svc=1850 uuid=2bcb handle=20497 properties=12
+C3P VALUE uuid=2bcb handle=20497 total=37 offset=0 data=0106000000000d0301a40002020305041a009b001003010600010509ff8f03010001000000
+C3P CHAR svc=184e uuid=2bc6 handle=19970 properties=1c
+C3P CHAR svc=184e uuid=2bc4 handle=19973 properties=12
+C3P VALUE uuid=2bc4 handle=19973 total=2 offset=0 data=0100
+C3P CHAR svc=184e uuid=2bc4 handle=19976 properties=12
+C3P VALUE uuid=2bc4 handle=19976 total=2 offset=0 data=0200
+C3P CHAR svc=184e uuid=2bc5 handle=19979 properties=12
+C3P VALUE uuid=2bc5 handle=19979 total=2 offset=0 data=0300
+C3P CHAR svc=184e uuid=2bc5 handle=19982 properties=12
+C3P VALUE uuid=2bc5 handle=19982 total=2 offset=0 data=0400
+C3P READ pacs=0 ascs=0 read=10 errors=0 sink_pac=1 sink_ase=2 smp=5
+C3P DONE id=0 result=0 link=1 features=1 tx=21 rx=20 ended=1 reason=22
+C3P BEGIN id=1
+C3P CONNECTED central=1 match=1 interval_units=24 latency=0 timeout=400
+C3P REMOTE cis_peripheral=1 features=ff7f01f7ff190000
+C3P RSSI -26
+C3P PAIR sc=1 mitm=0 bondflag=1 keysize=16
+C3P ENCRYPT status=0 enabled=1
+C3P SECURE result=0 encrypted=1
+C3P RANGE uuid=1850 lo=20480 hi=20735
+C3P RANGE uuid=184e lo=19968 hi=20223
+C3P CHAR svc=1850 uuid=2bcd handle=20482 properties=12
+C3P VALUE uuid=2bcd handle=20482 total=4 offset=0 data=ff1fff1f
+C3P CHAR svc=1850 uuid=2bce handle=20485 properties=12
+C3P VALUE uuid=2bce handle=20485 total=4 offset=0 data=ff1fff1f
+C3P CHAR svc=1850 uuid=2bca handle=20488 properties=1a
+C3P VALUE uuid=2bca handle=20488 total=4 offset=0 data=01040000
+C3P CHAR svc=1850 uuid=2bcc handle=20491 properties=1a
+C3P VALUE uuid=2bcc handle=20491 total=4 offset=0 data=01040000
+C3P CHAR svc=1850 uuid=2bc9 handle=20494 properties=12
+C3P VALUE uuid=2bc9 handle=20494 total=37 offset=0 data=0106000000000d0301b40002020305041a009b001003010600010509ff8f03010001000000
+C3P CHAR svc=1850 uuid=2bcb handle=20497 properties=12
+C3P VALUE uuid=2bcb handle=20497 total=37 offset=0 data=0106000000000d0301a40002020305041a009b001003010600010509ff8f03010001000000
+C3P CHAR svc=184e uuid=2bc6 handle=19970 properties=1c
+C3P CHAR svc=184e uuid=2bc4 handle=19973 properties=12
+C3P VALUE uuid=2bc4 handle=19973 total=2 offset=0 data=0100
+C3P CHAR svc=184e uuid=2bc4 handle=19976 properties=12
+C3P VALUE uuid=2bc4 handle=19976 total=2 offset=0 data=0200
+C3P CHAR svc=184e uuid=2bc5 handle=19979 properties=12
+C3P VALUE uuid=2bc5 handle=19979 total=2 offset=0 data=0300
+C3P CHAR svc=184e uuid=2bc5 handle=19982 properties=12
+C3P VALUE uuid=2bc5 handle=19982 total=2 offset=0 data=0400
+C3P READ pacs=0 ascs=0 read=10 errors=0 sink_pac=1 sink_ase=2 smp=5
+C3P DONE id=1 result=0 link=1 features=1 tx=21 rx=20 ended=1 reason=22
+C3P END result=0 attempts=2 links=2 reads=2 closed=2 dropped=0 down=0 deinit=0
+BOOT SPI_FAST_FLASH_BOOT
+ACL restored released

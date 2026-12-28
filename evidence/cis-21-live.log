@@ -1,0 +1,240 @@
+C3P HCI> n=17 0141200d00000501500050000150005000
+C3P HCI< n=7 040e0405412000
+C3P HCI> n=10 01422006010000000000
+C3P HCI< n=7 040e0405422000
+C3P SCAN
+C3P SCAN reports=1 extended=0 connectable=1 audio=0 matched=0
+C3P SCAN reports=401 extended=2 connectable=397 audio=0 matched=0
+C3P SCAN reports=801 extended=8 connectable=792 audio=0 matched=0
+C3P SCAN reports=1201 extended=10 connectable=1185 audio=0 matched=0
+C3P SCAN reports=1601 extended=15 connectable=1579 audio=0 matched=0
+C3P SCAN reports=2001 extended=19 connectable=1972 audio=0 matched=0
+C3P HCI> n=10 01422006000000000000
+C3P HCI< n=7 040e0405422000
+C3P FOUND reports=2049 eligible=0 extended=20 audio=0 ambiguous=0 rssi=-128
+C3P DIRECT retry bonded public addresses
+C3P CAND id=0 seen=0 peak=-128 services=0
+C3P ADDR 02:00:00:00:00:02 type=0
+C3P CAND id=1 seen=0 peak=-128 services=0
+C3P ADDR 02:00:00:00:00:01 type=0
+C3P BEGIN id=0 test=C ear=0
+C3P HCI> n=30 0143201a0000000200000000020140004000180018000000900100000000
+C3P HCI< n=7 040f0400054320
+C3P HCI> n=4 010e2000
+C3P HCI< n=7 040e04050e2000
+C3P HCI< n=34 043e1f0a020000000000000000000000000000000000000000000000000000000000
+C3P ACL_RX total=0 cap=128
+C3P LLD_RX total=0 during_cis=0 last_op=00 last_n=0 last_evt=0
+C3P LLCP_RX total=0 lost=0
+C3P DONE id=0 result=-34 link=0 features=0 tx=0 rx=0 ended=0 reason=0
+C3P BEGIN id=1 test=C ear=1
+C3P HCI> n=30 0143201a0000000100000000020140004000180018000000900100000000
+C3P HCI< n=7 040f0400054320
+C3P HCI> n=4 010e2000
+C3P HCI< n=7 040e04050e2000
+C3P HCI< n=34 043e1f0a020000000000000000000000000000000000000000000000000000000000
+C3P ACL_RX total=0 cap=128
+C3P LLD_RX total=0 during_cis=0 last_op=00 last_n=0 last_evt=0
+C3P LLCP_RX total=0 lost=0
+C3P DONE id=1 result=-34 link=0 features=0 tx=0 rx=0 ended=0 reason=0
+C3P HCI> n=17 0141200d00000501500050000150005000
+C3P HCI< n=7 040e0405412000
+C3P HCI> n=10 01422006010000000000
+C3P HCI< n=7 040e0405422000
+C3P SCAN
+C3P SCAN reports=1 extended=0 connectable=1 audio=0 matched=0
+C3P SCAN reports=401 extended=2 connectable=400 audio=0 matched=0
+C3P SCAN reports=801 extended=8 connectable=796 audio=0 matched=0
+C3P SCAN reports=1201 extended=9 connectable=1192 audio=0 matched=0
+C3P SCAN reports=1601 extended=16 connectable=1585 audio=0 matched=0
+C3P SCAN reports=2001 extended=19 connectable=1983 audio=0 matched=0
+C3P SCAN reports=2401 extended=21 connectable=2376 audio=0 matched=0
+C3P HCI> n=10 01422006000000000000
+C3P HCI< n=7 040e0405422000
+C3P FOUND reports=2512 eligible=0 extended=21 audio=0 ambiguous=0 rssi=-128
+C3P DIRECT retry bonded public addresses
+C3P CAND id=0 seen=0 peak=-128 services=0
+C3P ADDR 02:00:00:00:00:02 type=0
+C3P CAND id=1 seen=0 peak=-128 services=0
+C3P ADDR 02:00:00:00:00:01 type=0
+C3P BEGIN id=0 test=C ear=0
+C3P HCI> n=30 0143201a0000000200000000020140004000180018000000900100000000
+C3P HCI< n=7 040f0400054320
+C3P HCI> n=4 010e2000
+C3P HCI< n=7 040e04050e2000
+C3P HCI< n=34 043e1f0a020000000000000000000000000000000000000000000000000000000000
+C3P ACL_RX total=0 cap=128
+C3P LLD_RX total=0 during_cis=0 last_op=00 last_n=0 last_evt=0
+C3P LLCP_RX total=0 lost=0
+C3P DONE id=0 result=-34 link=0 features=0 tx=0 rx=0 ended=0 reason=0
+C3P BEGIN id=1 test=C ear=1
+C3P HCI> n=30 0143201a0000000100000000020140004000180018000000900100000000
+C3P HCI< n=7 040f0400054320
+C3P HCI> n=4 010e2000
+C3P HCI< n=7 040e04050e2000
+C3P HCI< n=34 043e1f0a020000000000000000000000000000000000000000000000000000000000
+C3P ACL_RX total=0 cap=128
+C3P LLD_RX total=0 during_cis=0 last_op=00 last_n=0 last_evt=0
+C3P LLCP_RX total=0 lost=0
+C3P DONE id=1 result=-34 link=0 features=0 tx=0 rx=0 ended=0 reason=0
+C3P HCI> n=17 0141200d00000501500050000150005000
+C3P HCI< n=7 040e0405412000
+C3P HCI> n=10 01422006010000000000
+C3P HCI< n=7 040e0405422000
+C3P SCAN
+C3P SCAN reports=1 extended=0 connectable=1 audio=0 matched=0
+C3P SCAN reports=401 extended=0 connectable=398 audio=0 matched=0
+C3P SCAN reports=801 extended=1 connectable=795 audio=0 matched=0
+C3P SCAN reports=1201 extended=3 connectable=1194 audio=0 matched=0
+C3P SCAN reports=1601 extended=6 connectable=1592 audio=0 matched=0
+C3P SCAN reports=2001 extended=10 connectable=1989 audio=0 matched=0
+C3P SCAN reports=2401 extended=11 connectable=2382 audio=0 matched=0
+C3P HCI> n=10 01422006000000000000
+C3P HCI< n=7 040e0405422000
+C3P FOUND reports=2460 eligible=0 extended=11 audio=0 ambiguous=0 rssi=-128
+C3P DIRECT retry bonded public addresses
+C3P CAND id=0 seen=0 peak=-128 services=0
+C3P ADDR 02:00:00:00:00:02 type=0
+C3P CAND id=1 seen=0 peak=-128 services=0
+C3P ADDR 02:00:00:00:00:01 type=0
+C3P BEGIN id=0 test=C ear=0
+C3P HCI> n=30 0143201a0000000200000000020140004000180018000000900100000000
+C3P HCI< n=7 040f0400054320
+C3P HCI> n=4 010e2000
+C3P HCI< n=7 040e04050e2000
+C3P HCI< n=34 043e1f0a020000000000000000000000000000000000000000000000000000000000
+C3P ACL_RX total=0 cap=128
+C3P LLD_RX total=0 during_cis=0 last_op=00 last_n=0 last_evt=0
+C3P LLCP_RX total=0 lost=0
+C3P DONE id=0 result=-34 link=0 features=0 tx=0 rx=0 ended=0 reason=0
+C3P BEGIN id=1 test=C ear=1
+C3P HCI> n=30 0143201a0000000100000000020140004000180018000000900100000000
+C3P HCI< n=7 040f0400054320
+C3P HCI> n=4 010e2000
+C3P HCI< n=7 040e04050e2000
+C3P HCI< n=34 043e1f0a020000000000000000000000000000000000000000000000000000000000
+C3P ACL_RX total=0 cap=128
+C3P LLD_RX total=0 during_cis=0 last_op=00 last_n=0 last_evt=0
+C3P LLCP_RX total=0 lost=0
+C3P DONE id=1 result=-34 link=0 features=0 tx=0 rx=0 ended=0 reason=0
+C3P HCI> n=17 0141200d00000501500050000150005000
+C3P HCI< n=7 040e0405412000
+C3P HCI> n=10 01422006010000000000
+C3P HCI< n=7 040e0405422000
+C3P SCAN
+C3P SCAN reports=1 extended=0 connectable=1 audio=0 matched=0
+C3P SCAN reports=401 extended=3 connectable=399 audio=0 matched=0
+C3P SCAN reports=801 extended=3 connectable=790 audio=0 matched=0
+C3P SCAN reports=1201 extended=4 connectable=1185 audio=0 matched=0
+C3P SCAN reports=1601 extended=6 connectable=1579 audio=0 matched=0
+C3P SCAN reports=2001 extended=7 connectable=1976 audio=0 matched=0
+C3P SCAN reports=2401 extended=7 connectable=2371 audio=0 matched=0
+C3P HCI> n=10 01422006000000000000
+C3P HCI< n=7 040e0405422000
+C3P FOUND reports=2528 eligible=0 extended=7 audio=0 ambiguous=0 rssi=-128
+C3P DIRECT retry bonded public addresses
+C3P CAND id=0 seen=0 peak=-128 services=0
+C3P ADDR 02:00:00:00:00:02 type=0
+C3P CAND id=1 seen=0 peak=-128 services=0
+C3P ADDR 02:00:00:00:00:01 type=0
+C3P BEGIN id=0 test=C ear=0
+C3P HCI> n=30 0143201a0000000200000000020140004000180018000000900100000000
+C3P HCI< n=7 040f0400054320
+C3P HCI> n=4 010e2000
+C3P HCI< n=7 040e04050e2000
+C3P HCI< n=34 043e1f0a020000000000000000000000000000000000000000000000000000000000
+C3P ACL_RX total=0 cap=128
+C3P LLD_RX total=0 during_cis=0 last_op=00 last_n=0 last_evt=0
+C3P LLCP_RX total=0 lost=0
+C3P DONE id=0 result=-34 link=0 features=0 tx=0 rx=0 ended=0 reason=0
+C3P BEGIN id=1 test=C ear=1
+C3P HCI> n=30 0143201a0000000100000000020140004000180018000000900100000000
+C3P HCI< n=7 040f0400054320
+C3P HCI> n=4 010e2000
+C3P HCI< n=7 040e04050e2000
+C3P HCI< n=34 043e1f0a020000000000000000000000000000000000000000000000000000000000
+C3P ACL_RX total=0 cap=128
+C3P LLD_RX total=0 during_cis=0 last_op=00 last_n=0 last_evt=0
+C3P LLCP_RX total=0 lost=0
+C3P DONE id=1 result=-34 link=0 features=0 tx=0 rx=0 ended=0 reason=0
+C3P HCI> n=17 0141200d00000501500050000150005000
+C3P HCI< n=7 040e0405412000
+C3P HCI> n=10 01422006010000000000
+C3P HCI< n=7 040e0405422000
+C3P SCAN
+C3P SCAN reports=1 extended=0 connectable=1 audio=0 matched=0
+C3P SCAN reports=401 extended=2 connectable=396 audio=0 matched=0
+C3P SCAN reports=801 extended=4 connectable=793 audio=0 matched=0
+C3P SCAN reports=1201 extended=8 connectable=1191 audio=0 matched=0
+C3P SCAN reports=1601 extended=8 connectable=1588 audio=0 matched=0
+C3P SCAN reports=2001 extended=10 connectable=1984 audio=0 matched=0
+C3P SCAN reports=2401 extended=11 connectable=2380 audio=0 matched=0
+C3P HCI> n=10 01422006000000000000
+C3P HCI< n=7 040e0405422000
+C3P FOUND reports=2740 eligible=0 extended=14 audio=0 ambiguous=0 rssi=-128
+C3P DIRECT retry bonded public addresses
+C3P CAND id=0 seen=0 peak=-128 services=0
+C3P ADDR 02:00:00:00:00:02 type=0
+C3P CAND id=1 seen=0 peak=-128 services=0
+C3P ADDR 02:00:00:00:00:01 type=0
+C3P BEGIN id=0 test=C ear=0
+C3P HCI> n=30 0143201a0000000200000000020140004000180018000000900100000000
+C3P HCI< n=7 040f0400054320
+C3P HCI> n=4 010e2000
+C3P HCI< n=7 040e04050e2000
+C3P HCI< n=34 043e1f0a020000000000000000000000000000000000000000000000000000000000
+C3P ACL_RX total=0 cap=128
+C3P LLD_RX total=0 during_cis=0 last_op=00 last_n=0 last_evt=0
+C3P LLCP_RX total=0 lost=0
+C3P DONE id=0 result=-34 link=0 features=0 tx=0 rx=0 ended=0 reason=0
+C3P BEGIN id=1 test=C ear=1
+C3P HCI> n=30 0143201a0000000100000000020140004000180018000000900100000000
+C3P HCI< n=7 040f0400054320
+C3P HCI> n=4 010e2000
+C3P HCI< n=7 040e04050e2000
+C3P HCI< n=34 043e1f0a020000000000000000000000000000000000000000000000000000000000
+C3P ACL_RX total=0 cap=128
+C3P LLD_RX total=0 during_cis=0 last_op=00 last_n=0 last_evt=0
+C3P LLCP_RX total=0 lost=0
+C3P DONE id=1 result=-34 link=0 features=0 tx=0 rx=0 ended=0 reason=0
+C3P HCI> n=17 0141200d00000501500050000150005000
+C3P HCI< n=7 040e0405412000
+C3P HCI> n=10 01422006010000000000
+C3P HCI< n=7 040e0405422000
+C3P SCAN
+C3P SCAN reports=1 extended=0 connectable=1 audio=0 matched=0
+C3P SCAN reports=401 extended=3 connectable=395 audio=0 matched=0
+C3P SCAN reports=801 extended=6 connectable=795 audio=0 matched=0
+C3P SCAN reports=1201 extended=9 connectable=1193 audio=0 matched=0
+C3P SCAN reports=1601 extended=11 connectable=1588 audio=0 matched=0
+C3P SCAN reports=2001 extended=14 connectable=1982 audio=0 matched=0
+C3P SCAN reports=2401 extended=15 connectable=2376 audio=0 matched=0
+C3P HCI> n=10 01422006000000000000
+C3P HCI< n=7 040e0405422000
+C3P FOUND reports=2691 eligible=0 extended=18 audio=0 ambiguous=0 rssi=-128
+C3P DIRECT retry bonded public addresses
+C3P CAND id=0 seen=0 peak=-128 services=0
+C3P ADDR 02:00:00:00:00:02 type=0
+C3P CAND id=1 seen=0 peak=-128 services=0
+C3P ADDR 02:00:00:00:00:01 type=0
+C3P BEGIN id=0 test=C ear=0
+C3P HCI> n=30 0143201a0000000200000000020140004000180018000000900100000000
+C3P HCI< n=7 040f0400054320
+C3P HCI> n=4 010e2000
+C3P HCI< n=7 040e04050e2000
+C3P HCI< n=34 043e1f0a020000000000000000000000000000000000000000000000000000000000
+C3P ACL_RX total=0 cap=128
+C3P LLD_RX total=0 during_cis=0 last_op=00 last_n=0 last_evt=0
+C3P LLCP_RX total=0 lost=0
+C3P DONE id=0 result=-34 link=0 features=0 tx=0 rx=0 ended=0 reason=0
+C3P BEGIN id=1 test=C ear=1
+C3P HCI> n=30 0143201a0000000100000000020140004000180018000000900100000000
+C3P HCI< n=7 040f0400054320
+C3P HCI> n=4 010e2000
+C3P HCI< n=7 040e04050e2000
+C3P HCI< n=34 043e1f0a020000000000000000000000000000000000000000000000000000000000
+C3P ACL_RX total=0 cap=128
+C3P LLD_RX total=0 during_cis=0 last_op=00 last_n=0 last_evt=0
+C3P LLCP_RX total=0 lost=0
+C3P DONE id=1 result=-34 link=0 features=0 tx=0 rx=0 ended=0 reason=0
+C3P END result=-34 attempts=20 links=0 completed=0 closed=0 dropped=0 down=0 deinit=0

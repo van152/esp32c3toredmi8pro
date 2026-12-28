@@ -1,0 +1,7 @@
+C3P LL hooks tx=1 rx=1 et=1 task=0
+C3P RADIO rc=0
+C3P SCAN
+C3P SCAN reports=1 audio=0 matched=0
+C3P SCAN reports=501 audio=0 matched=0
+C3P SCAN reports=1001 audio=0 matched=0
+C3P SCAN reports=1501 audio=0 matched=0
