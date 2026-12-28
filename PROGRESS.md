@@ -434,3 +434,10 @@ cis-19：idf.py build 后同句柄无 stub load_ram。直接 C，未完成的耳
 - 功率实验：h4.c 启动时 DEFAULT/ADV/SCAN/INIT(enhanced)=P20，iso.c 连接句柄 P20→回退 P9；实测回读 conn=15（+20 dBm）。23:00:56 双耳 Streaming（RSSI −24，贴近）：主机每 6 s 裁剪（stood 11→7），late 13–19/10 s，板端 failed 26%/29%；戴上耳机（约 23:01:28）后耳机停止回包，23:01:40 CIS 0040 Connection Timeout 0x08。→ +20 dBm 近距离饱和更差，戴耳仍掉。
 - +9 dBm 同样的戴耳掉线（22:52 那轮）。随后做了自动扫功率固件（iso_service 每 200 事件轮换 CONN_HDL1/2 功率 P20/P18/P15/P12/P9，tag25 PWRSCAN=level, failed, sent, acks；bridge 加 25 字段）并烧入；但戴耳状态下连建链都过不了：23:08:56 两 CIS REQ/RSP/IND 全通后 60 ms 内 `ISO_LOSS cause=2 last_rx=0`（两耳 0x3e），ACL 正常 → CIS 空口在戴耳位置无法建立，扫功率数据没采到。
 - 结论：两块 C3 板（合宙核心板 / C3-MINI）同样表现——只有耳机几乎贴板（RSSI −1…−5 dBm）时 CIS 才稳（旧板 +9 dBm adjacent failed 0.05–0.16%，22:13）；−24 dBm 时 7–29% 丢，戴耳（更远/遮挡）连建链都失败。功率 9/20 dBm 均不解决；剩余怀疑：环境 2.4G 干扰、耳机侧 CIS 发射/接收余量、或两块板子共享的测试摆放。待做：手机戴耳对照（手机→耳机 2–3 m 是否正常）；把测试点搬离 WiFi/PC 干扰源；或换带 IPEX/外置天线的板/焊 3.1 cm 线天线；CIS 1M PHY 需要 NSE=2（约 1.9 ms 子间隔）与时序重排，尚未实现。
+
+### 2026-12-28 23:32 — 重大突破：CIS 切 1M PHY（NSE=2, sub=2000µs）空口失败率从 40–97% 降到 0.03–1.9%
+- 23:16 第一版 1M（span 1900/duration 800+8len=2104）：双耳建立并流 13 s，板端 0040 failed 1/833、0041 9/832（此前 2M 同位置 26–97%）；随后 `ISO_LOSS cause=1`（posted job 回调丢失，duration 2104 > sub 1900 重叠）→ 13 s 后 0x08 断链；主机 83 SDUs/s、149 late。
+- 23:31 修正版：span=2000µs、NSE=2、PHY 1M、job.duration=400+8*len（1704µs）、radio_begin busy_us=(nse-1)*sub+400+8*(sdu+4)、best 初值 −1e6/接受阈值 −2000（原 best=-1 导致 23:30 的 0x3b，两路全拒）。烧 0x10000（C3-MINI，289152 B）verify 通过。
+- 23:31:42 起流双耳 Streaming：板端持续 50 s+ 无 0x08；`0040 failed 4/4696 (0.09%)`、`0041 failed 87/4679 (1.9%)`，first_ack ~95–97%，retry1 找回收余；`valid_rx 4765/4679`，`skipped=5/0`。
+- 仍存在：主机每 ~6–10 s 裁剪一次（`stood 9–12 → 5–8 SDU left out`），late 17–48/10 s，SDUs/s 95–97 —— 主机侧延迟/完成估算触发的丢帧还在；0041 失败率比 0040 高 20 倍待查（信道/相位/耳机位置）。
+- 结论：2M PHY 是今晚抖动的真正主因（灵敏度差不能解释 30–40 dB，疑似 2M 收发配置或耳机 2M 性能），1M 后空气质量已可用；下一步消除主机裁剪（credit/完成估计或 pacing）并查 0041。
