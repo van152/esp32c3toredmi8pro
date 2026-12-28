@@ -120,6 +120,8 @@ def telemetry(packet):
         20: 'PLAN nse sub_us channels acl_phase_us',
         21: 'QUEUE returned peak age_max_us pending',
         22: 'FAILRX with_rx no_rx valid_rx data_rx',
+        23: 'TXPOWER before after conn0 x',
+        24: 'RTX resend_ev recovered dropped failed',
     }.get(tag, 'OTHER a b c d').split()
     logging.info('CIS %04x %s %s', handle, fields[0],
                  ' '.join(f'{k}={v}' for k, v in zip(fields[1:], values)))

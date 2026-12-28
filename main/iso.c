@@ -14,6 +14,7 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "radio.h"
+#include "esp_bt.h"
 
 extern const uint32_t *const volatile r_ip_funcs_p;
 extern const volatile uint8_t *const volatile lld_con_env[],*const volatile p_lld_env;
@@ -40,6 +41,8 @@ typedef struct {
     unsigned accepted,gap,duplicate,starved,returned,peak,age_max;
     unsigned attempts[3],success[3],expired,min_lead,failed,run,longest;
     unsigned f_rx,f_no;
+    unsigned ft,sdu_seq,cur_sn,rq_left,rtx_ev,rtx_ok,rtx_drop;
+    bool sdu_started,resending;
     unsigned total[3],miss[3],lost[3];
     bool active,in_flight;
     volatile bool data_event,acked,posted;
@@ -65,10 +68,8 @@ int iso_data(unsigned i,const uint8_t *p,unsigned n,unsigned fragments,unsigned 
     }
     s->seq=seq;s->accepted++;
     q->arrived=(uint32_t)esp_timer_get_time();
-    q->len=n;q->credits=0;
+    q->len=n;q->credits=fragments;
     memcpy(q->data,p,n);s->write++;
-    s->returned+=fragments;
-    hci_credit(i,fragments);
     unsigned depth=s->write-s->read+(s->held!=0);
     if(s->peak<depth)s->peak=depth;
     return 0;
@@ -184,7 +185,7 @@ static void IRAM_ATTR frame(unsigned hs,unsigned context,unsigned type){
                     s->valid_rx++;
                     if(s->data_event)s->data_rx++;
                 }
-                if(s->data_event && ((h>>2)&1)!=(evt&1))s->acked=true;
+                if(s->data_event && ((h>>2)&1)!=(s->cur_sn&1))s->acked=true;
                 s->last_rx=evt+1;
             }
             IP(680,void(*)(void))();
@@ -226,10 +227,21 @@ int iso_start(unsigned i,const cis_cfg *cfg,const program_t *anchor,unsigned off
     c[1]=0x0800|slot;c[2]=(acl[2]&~15u)|5;
     c[6]=aa[0]|(aa[1]<<8);c[7]=aa[2]|(aa[3]<<8);
     c[11]=0xc000;c[12]=0;
-    s->chan_id=c[6]^c[7];s->sub=cfg->sub;s->nse=cfg->nse;
+    s->chan_id=c[6]^c[7];s->sub=cfg->sub;s->nse=cfg->nse;s->ft=cfg->ft?cfg->ft:1;
     if(!refresh_map(s) || !selectors(s))return -3;
     hci_trace(i,20,s->nse,s->sub,s->used,offset%10000);
     __sync_synchronize();s->armed=true;
+    {
+        static const esp_power_level_t lv[5]={ESP_PWR_LVL_P9,ESP_PWR_LVL_P12,ESP_PWR_LVL_P15,ESP_PWR_LVL_P18,ESP_PWR_LVL_P20};
+        int r1=-1,r2=-1,used=3;
+        for(int k=0;k<5;k++){
+            r1=esp_ble_tx_power_set(ESP_BLE_PWR_TYPE_CONN_HDL1,lv[k]);
+            r2=esp_ble_tx_power_set(ESP_BLE_PWR_TYPE_CONN_HDL2,lv[k]);
+            if(r1==0 && r2==0){used=k;break;}
+        }
+        hci_trace(i,23,(unsigned)(used*10+r1+1),(unsigned)(r2+1),
+            (unsigned)esp_ble_tx_power_get(ESP_BLE_PWR_TYPE_CONN_HDL1),(unsigned)esp_ble_tx_power_get(ESP_BLE_PWR_TYPE_CONN_HDL2));
+    }
     return 0;
 }
 // A 1-tick sleep would consume the ~375 us turnaround after a 155 B
@@ -259,31 +271,51 @@ void iso_push(unsigned i){
     IP(1736,void(*)(program_t*))(&s->job);
     __sync_synchronize();s->posted=true;
 }
+static void release_head(channel *s){
+    if(s->read==s->write)return;
+    sdu_t *q=s->queue+(s->read%ISO_QUEUE);
+    unsigned cr=q->credits;
+    s->returned+=cr;hci_credit(s->index,cr);
+    s->read++;
+    s->sdu_started=false;s->resending=false;s->rq_left=0;
+}
 static void advance(channel *s,unsigned count){
-    unsigned credits=0,n=count;
-    while(n-- && s->read!=s->write)credits+=s->queue[s->read++%ISO_QUEUE].credits;
     s->misses+=count;
-    s->payload_counter+=count;
-    s->returned+=credits;
-    hci_credit(s->index,credits);
+    while(count--){
+        if(s->read!=s->write){
+            sdu_t *q=s->queue+(s->read%ISO_QUEUE);
+            if(q->len && s->sdu_started && s->rq_left>0){
+                s->rq_left--;s->resending=true;
+            }else{
+                if(q->len){s->failed++;s->lost[s->payload_counter%3]++;}
+                release_head(s);
+            }
+        }
+        s->payload_counter++;
+    }
 }
 static void prepare(channel *s){
     if(!refresh_map(s)){hci_lost(s->index,0x1f);return;}
-    plan_hops(s,(uint16_t)s->payload_counter);
+    unsigned ev=(unsigned)s->payload_counter;
+    plan_hops(s,(uint16_t)ev);
     s->attempt=0;s->acked=false;s->len=0;s->header=0x41;
     if(s->read!=s->write){
         sdu_t *q=s->queue+(s->read%ISO_QUEUE);
+        unsigned age=(uint32_t)esp_timer_get_time()-q->arrived;
+        if(age>s->age_max)s->age_max=age;
         if(q->len){
-            s->header=(s->payload_counter&1)<<3;
+            if(!s->sdu_started){
+                s->cur_sn=s->sdu_seq&1;s->sdu_seq++;
+                s->sdu_started=true;s->resending=false;
+                s->rq_left=s->ft>1?s->ft-1:0;
+            }
+            s->header=s->cur_sn<<3;
             int64_t t=esp_timer_get_time();
-            if(seal(s,s->payload_counter,s->header,q)){hci_lost(s->index,0x1f);return;}
+            if(seal(s,ev,s->header,q)){hci_lost(s->index,0x1f);return;}
             unsigned elapsed=esp_timer_get_time()-t;
             if(elapsed>s->peak_ccm)s->peak_ccm=elapsed;
             s->len=q->len+4;
-        }
-        unsigned age=(uint32_t)esp_timer_get_time()-q->arrived;
-        if(age>s->age_max)s->age_max=age;
-        s->held=q->credits;s->read++;
+        }else release_head(s);
     }else if(s->sent)s->starved++;
     s->data_event=s->len!=0;
     s->active=true;
@@ -291,22 +323,27 @@ static void prepare(channel *s){
 static void finish(channel *s){
     unsigned phase=(unsigned)(s->payload_counter%3);
     if(s->len){
-        s->sent++;s->total[phase]++;
-        if(s->attempt || !s->acked)s->miss[phase]++;
+        s->total[phase]++;
+        if(!s->resending){
+            s->sent++;
+            if(s->attempt || !s->acked)s->miss[phase]++;
+        }else s->rtx_ev++;
         if(s->acked){
             s->acks++;s->success[s->attempt]++;s->run=0;
+            if(s->resending)s->rtx_ok++;
+            release_head(s);
+        }else if(s->rq_left>0){
+            s->rq_left--;s->resending=true;
         }else{
-            s->failed++;s->lost[phase]++;if(s->last_rx==s->payload_counter+1)s->f_rx++;else s->f_no++;
+            s->failed++;s->lost[phase]++;
+            if(s->last_rx==s->payload_counter+1)s->f_rx++;else s->f_no++;
+            if(s->resending)s->rtx_drop++;
             if(++s->run>s->longest)s->longest=s->run;
+            release_head(s);
         }
     }else s->empty++;
-    // FT=1: ACK or final expiry releases exactly one payload and its
-    // original HCI fragments. No completion, reseal or dequeue on retry.
     s->payload_counter++;
     s->active=false;
-    unsigned credits=s->held;s->held=0;
-    s->returned+=credits;
-    hci_credit(s->index,credits);
 }
 static void transmit(channel *s){
     unsigned n=(unsigned)s->payload_counter;
@@ -326,7 +363,7 @@ static void transmit(channel *s){
         volatile uint16_t *d=s->tx,*c=s->ctrl;
         d[7]=0x8000|base;d[8]=0;d[9]=0;
         // Restore TX SN on each data attempt; leave NPI to the ACL engine.
-        if(s->len)c[12]=(c[12]&~0x2000u)|((n&1)<<13);
+        if(s->len)c[12]=(c[12]&~0x2000u)|((s->cur_sn&1)<<13);
         d[1]=(s->len<<8)|s->header;d[2]=s->off;
         c[14]=base;c[40]=j?s->selector[s->hop[j]]:(uint16_t)n;
         d[0]=base+14;
@@ -348,6 +385,7 @@ static void stats(channel *s){
     hci_trace(s->index,14,s->success[0],s->success[1],s->success[2],s->failed);
     hci_trace(s->index,15,s->attempts[1],s->attempts[2],s->expired,s->min_lead);
     hci_trace(s->index,22,s->f_rx,s->f_no,s->valid_rx,s->data_rx);
+    hci_trace(s->index,24,s->rtx_ev,s->rtx_ok,s->rtx_drop,s->failed);
     for(unsigned j=0;j<3;j++)
         hci_trace(s->index,16+j,s->total[j],s->miss[j],s->lost[j],s->longest);
     hci_trace(s->index,19,s->accepted,s->gap,s->duplicate,s->starved);
