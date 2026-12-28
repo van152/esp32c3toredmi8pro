@@ -465,3 +465,9 @@ Hypothesis B: 00:55:32 Read RSSI succeeded after loss; 2042 CC then surviving CI
 A: 218767-218267=500 events. Keep anchored events running through transient fades; no change to peer timeout or establishment. Wear test pending.
 
 d5eac11 build 289328 B verified at 0x10000 on 02:00:00:00:00:04. Both Streaming 01:07:07; first 10s 100.2/100.1 SDUs/s late 0 p50 3 ms queue 2/2. 01:07:28 failed 3/1990 and 30/1989 all no_rx, pending 2/1, 1405 CC OK. No induced blackout or concurrent scan test yet. Backup build-h4/baseline-38ceb7c.bin.
+
+### 2026-12-29 01:25 — 15 s 窗口实测：戴上不再断链（但 12–17% 丢帧仍卡）；lower preset + NSE=3 试验导致板子崩
+- 01:12–01:17 用户戴上耳机：**不再断链**（15 s 恢复窗口生效，blackout 1.8–2.3 s 后自恢复，longest_run 179/227）。戴上期间增量：0040 failed +2824/22387 (12.6%)、0041 +3739/~22400 (16.7%)；retry1 分别 +2159/+3068（单次约 22–25% 失败），0040/0041 各一次 ~2 s 全静默段。脱下放桌后立即回到 ~0.1–2%。
+- BlueCaster **CLI 模式可用**（无 GUI）：`bluecaster-core.exe --cli --le-audio -d 02:00:00:00:00:01 --le-device 02:00:00:00:00:02 --le-preset <name> --duration <s>`；注意 `-u` 的 USB instance 带 `&` 必须用 PowerShell 传参。实测：`48_4_2` = 120 octets (96 kbps/ch)、`48_2_2` = 100 octets (80 kbps/ch)，两者在当前 1M NSE=2 固件上都能跑（0.2% 丢帧、0 late）。
+- 试验 h4.c：SDU≤104 时强制 NSE=3、span=1500 → PLAN 显示 `nse=3 sub_us=1500` 成功；但流起来 ~1 s 后板子再次崩溃（`session ended: unexpected H4 type 45`，同 sub=2300 那次；板子重启、earbuds ASE 卡 Streaming → CLI 无法重起）。规律：**total = sum(nse×sub) 达到 9000/9200 µs 就崩（8000 正常）**，疑似 ET/调度内部约束或断言，需抓 panic 文本（改 bridge 在未知 H4 type 时把原始字节打出来）。
+- 当前状态：已重启 GUI（默认 48_6_2=155 B → NSE=2，行为同 289328），01:22:32 起流正常（100 SDUs/s、0 late）；板内固件 289376（含 NSE=3 放宽，对 sdu>104 不生效）。

@@ -142,9 +142,12 @@ static unsigned set_group(const uint8_t *p,unsigned n,bool test){
         c->nse=test?q[1]:(q[7]>2?3:q[7]+1);
         if(!c->nse || c->nse>3)return 0x11;
         if(c->nse>2)c->nse=2;
+        // A short LC3 SDU (<=104 octets, presets like 48_2_2) leaves room for
+        // three 1M subevents: 3 * 1500 us * 2 CIS = 9000 us per interval.
+        if(!test && c->sdu<=104)c->nse=3;
         // At 2M the 155-octet exchange needs ~874 us. Leave more than
         // 400 us for the RX interrupt, descriptor rearm and ET lead.
-        unsigned span=c->sdu>208?1600:c->nse>1?2000:1250;
+        unsigned span=c->nse>2?1500:c->sdu>208?1600:c->nse>1?2000:1250;
         c->sub=c->nse==1?0:span;
         total+=span*c->nse;
     }
