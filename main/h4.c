@@ -230,6 +230,16 @@ static void host(uint8_t *b,unsigned len){
     switch(op){
     case 0x0c03:
         reset_pending=true;clear_all();break;
+    case 0x2042:
+    case 0x200c:
+        // Native scanning is not coordinated with the private CIS ET jobs.
+        // Always allow scan disable, including during teardown.
+        if(n==(op==0x2042?6:2) && p[0]==1){
+            for(unsigned k=0;k<num;k++)if(streams[k].state!=IDLE){
+                complete(op,0x0c,NULL,0);return;
+            }
+        }
+        break;
     case 0x2001:
         if(n==8)memcpy(le_mask,p,8);
         break;
