@@ -3,7 +3,7 @@
 #include <stdbool.h>
 #include <string.h>
 
-enum { STREAMS=2, FIRST_CIS=0x40, ISO_MTU=251, ISO_CREDITS=6, ACL_COUNT=6 };
+enum { STREAMS=2, FIRST_CIS=0x40, ISO_MTU=251, ISO_CREDITS=4, ISO_QUEUE=16, ACL_COUNT=6 };
 typedef struct {
     uint8_t cig,cis,nse,phy,rx_phy,ft,rx_ft;
     uint16_t acl,sdu,interval,sub,timeout;
