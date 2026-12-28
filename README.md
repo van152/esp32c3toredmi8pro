@@ -1,6 +1,5 @@
-# C3Air：在 BLE 5.0 芯片 ESP32-C3 上硬搓 BLE 5.2 双耳 LE Audio（REDMI Buds 8 Pro）项目复盘
+# C3Air：在 BLE 5.0 芯片 ESP32-C3  BLE 5.2 双耳 LE Audio（REDMI Buds 8 Pro）
 
-> **一句话结论**：在一颗 2020 年发布的纯 BLE 5.0 闭源 ROM 芯片（ESP32-C3）上，绕过 ROM 限制与硬件代差，硬搓出了**双耳 48 kHz 立体声加密 CIS（LE Audio）控制器**，并伪装成标准 USB 蓝牙 5.2 适配器（`303A:F0C3`）原生接入商业 PC 软件 **BlueCaster 3.1.6**，成功驱动市售真无线耳机 **REDMI Buds 8 Pro** 实时双耳出声。  
 > **归档状态**：实验性可播放版本封存（`65f97b9` / `firmware/h4/C3Air.bin`）。近场桌面可稳定连续播放 36 分钟，但受限于 C3 物理链路余量与耳机端拒绝 `FT > 1`，**佩戴场景下存在遮挡丢帧与偶发静音黑洞**，到此封箱，不再继续死磕调参。
 
 ---
