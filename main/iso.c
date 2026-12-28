@@ -39,6 +39,7 @@ typedef struct {
     unsigned used,nse,sub,attempt,len,header,held;
     unsigned accepted,gap,duplicate,starved,returned,peak,age_max;
     unsigned attempts[3],success[3],expired,min_lead,failed,run,longest;
+    unsigned f_rx,f_no;
     unsigned total[3],miss[3],lost[3];
     bool active,in_flight;
     volatile bool data_event,acked,posted;
@@ -47,7 +48,7 @@ typedef struct {
     struct tc_aes_key_sched_struct key;
     uint8_t session[16];
     program_t anchor,job;
-    sdu_t queue[ISO_CREDITS];
+    sdu_t queue[ISO_QUEUE];
     int64_t started_at,posted_at;
 } channel;
 static channel chans[STREAMS];
@@ -55,8 +56,8 @@ static volatile uint16_t *ring;
 
 int iso_data(unsigned i,const uint8_t *p,unsigned n,unsigned fragments,unsigned seq){
     channel *s=chans+i;
-    if(!s->armed || !s->established || s->write-s->read>=ISO_CREDITS || n>ISO_MTU)return -1;
-    sdu_t *q=s->queue+(s->write%ISO_CREDITS);
+    if(!s->armed || !s->established || s->write-s->read>=ISO_QUEUE || n>ISO_MTU)return -1;
+    sdu_t *q=s->queue+(s->write%ISO_QUEUE);
     if(s->accepted){
         uint16_t delta=seq-s->seq;
         if(!delta)s->duplicate++;
@@ -64,8 +65,10 @@ int iso_data(unsigned i,const uint8_t *p,unsigned n,unsigned fragments,unsigned 
     }
     s->seq=seq;s->accepted++;
     q->arrived=(uint32_t)esp_timer_get_time();
-    q->len=n;q->credits=fragments;
+    q->len=n;q->credits=0;
     memcpy(q->data,p,n);s->write++;
+    s->returned+=fragments;
+    hci_credit(i,fragments);
     unsigned depth=s->write-s->read+(s->held!=0);
     if(s->peak<depth)s->peak=depth;
     return 0;
@@ -73,7 +76,7 @@ int iso_data(unsigned i,const uint8_t *p,unsigned n,unsigned fragments,unsigned 
 void iso_flush(unsigned i){
     channel *s=chans+i;
     unsigned credits=s->held;s->held=0;
-    while(s->read!=s->write)credits+=s->queue[s->read++%ISO_CREDITS].credits;
+    while(s->read!=s->write)credits+=s->queue[s->read++%ISO_QUEUE].credits;
     s->returned+=credits;
     hci_credit(i,credits);
 }
@@ -258,7 +261,7 @@ void iso_push(unsigned i){
 }
 static void advance(channel *s,unsigned count){
     unsigned credits=0,n=count;
-    while(n-- && s->read!=s->write)credits+=s->queue[s->read++%ISO_CREDITS].credits;
+    while(n-- && s->read!=s->write)credits+=s->queue[s->read++%ISO_QUEUE].credits;
     s->misses+=count;
     s->payload_counter+=count;
     s->returned+=credits;
@@ -269,7 +272,7 @@ static void prepare(channel *s){
     plan_hops(s,(uint16_t)s->payload_counter);
     s->attempt=0;s->acked=false;s->len=0;s->header=0x41;
     if(s->read!=s->write){
-        sdu_t *q=s->queue+(s->read%ISO_CREDITS);
+        sdu_t *q=s->queue+(s->read%ISO_QUEUE);
         if(q->len){
             s->header=(s->payload_counter&1)<<3;
             int64_t t=esp_timer_get_time();
@@ -293,7 +296,7 @@ static void finish(channel *s){
         if(s->acked){
             s->acks++;s->success[s->attempt]++;s->run=0;
         }else{
-            s->failed++;s->lost[phase]++;
+            s->failed++;s->lost[phase]++;if(s->last_rx==s->payload_counter+1)s->f_rx++;else s->f_no++;
             if(++s->run>s->longest)s->longest=s->run;
         }
     }else s->empty++;
@@ -344,6 +347,7 @@ static void stats(channel *s){
     hci_trace(s->index,11,s->valid_rx,s->data_rx,s->last_status,s->ctrl[12]);
     hci_trace(s->index,14,s->success[0],s->success[1],s->success[2],s->failed);
     hci_trace(s->index,15,s->attempts[1],s->attempts[2],s->expired,s->min_lead);
+    hci_trace(s->index,22,s->f_rx,s->f_no,s->valid_rx,s->data_rx);
     for(unsigned j=0;j<3;j++)
         hci_trace(s->index,16+j,s->total[j],s->miss[j],s->lost[j],s->longest);
     hci_trace(s->index,19,s->accepted,s->gap,s->duplicate,s->starved);
