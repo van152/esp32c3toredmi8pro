@@ -333,7 +333,7 @@ int radio_begin(unsigned mask,const cis_cfg cfg[STREAMS]){
     }
     const program_t *base=&clk[first].cmd;
     int rel[STREAMS]={0};
-    int best=-1,when=0,locked=-1;
+    int best=-1000000,when=0,locked=-1;
     for(unsigned i=0;i<STREAMS;i++){
         if(mask&(1u<<i))
             rel[i]=time_diff(clk[i].cmd.hs,clk[i].cmd.hus,base->hs,base->hus);
@@ -362,7 +362,7 @@ int radio_begin(unsigned mask,const cis_cfg cfg[STREAMS]){
                 int gap=mod_time(start-rel[j],20000);
                 // Every subevent occupies the same radio, including retries
                 // opposite the other ear's ACL. Include the whole exchange.
-                int busy_us=(cfg[i].nse-1)*cfg[i].sub+400+4*(cfg[i].sdu+4);
+                int busy_us=(cfg[i].nse-1)*cfg[i].sub+400+8*(cfg[i].sdu+4);
                 int free_hus=gap-1600;
                 int after=20000-gap-2*busy_us;
                 if(after<free_hus)free_hus=after;
@@ -371,7 +371,7 @@ int radio_begin(unsigned mask,const cis_cfg cfg[STREAMS]){
         }
         if(score>best){best=score;when=sync;}
     }
-    if(best<0)return 0x3b;
+    if(best<-2000)return 0x3b;
     for(unsigned i=0;i<STREAMS;i++)if(mask&(1u<<i)){
         procedure *p=links+i;
         p->cfg=cfg[i];

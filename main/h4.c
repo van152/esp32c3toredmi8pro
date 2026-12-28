@@ -135,19 +135,20 @@ static unsigned set_group(const uint8_t *p,unsigned n,bool test){
         if(!c->sdu || c->sdu>ISO_MTU || get16(q+(test?4:3)))return 0x11;
         if(!(q[test?10:5]&2) || !(q[test?11:6]&2))return 0x11;
         if(test && (get16(q+6)!=c->sdu || get16(q+8) || q[12]!=1 || q[13]))return 0x11;
-        c->phy=c->rx_phy=2;c->ft=1;c->rx_ft=test?p[8]:1;
+        c->phy=c->rx_phy=1;c->ft=1;c->rx_ft=test?p[8]:1;
         c->reverse_us=get24(p+4);
         if(!c->reverse_us)c->reverse_us=10000;
         if(c->reverse_us>0xfffff)return 0x12;
         c->nse=test?q[1]:(q[7]>2?3:q[7]+1);
         if(!c->nse || c->nse>3)return 0x11;
+        if(c->nse>2)c->nse=2;
         // At 2M the 155-octet exchange needs ~874 us. Leave more than
         // 400 us for the RX interrupt, descriptor rearm and ET lead.
-        unsigned span=c->sdu>208?1600:c->nse>1?1325:1250;
+        unsigned span=c->sdu>208?1600:c->nse>1?2000:1250;
         c->sub=c->nse==1?0:span;
         total+=span*c->nse;
     }
-    if(total>8500 || (!test && total>get16(p+10)*1000u))return 0x11;
+    if(total>9000 || (!test && total>get16(p+10)*1000u))return 0x11;
     num=p[14];
     unsigned delay=total;
     for(unsigned i=0;i<num;i++){

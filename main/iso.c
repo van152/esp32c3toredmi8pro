@@ -225,7 +225,7 @@ int iso_start(unsigned i,const cis_cfg *cfg,const program_t *anchor,unsigned off
     radio_session(id,s->session,s->iv);
     for(unsigned j=0;j<4;j++)s->iv[j]^=aa[j];
     for(unsigned j=0;j<45;j++)c[j]=j<22?acl[j]:0;
-    c[1]=0x0800|slot;c[2]=(acl[2]&~15u)|5;
+    c[1]=0x0800|slot;c[2]=(acl[2]&~15u);
     c[6]=aa[0]|(aa[1]<<8);c[7]=aa[2]|(aa[3]<<8);
     c[11]=0xc000;c[12]=0;
     s->chan_id=c[6]^c[7];s->sub=cfg->sub;s->nse=cfg->nse;s->ft=cfg->ft?cfg->ft:1;
@@ -368,7 +368,7 @@ static void transmit(channel *s){
         d[1]=(s->len<<8)|s->header;d[2]=s->off;
         c[14]=base;c[40]=j?s->selector[s->hop[j]]:(uint16_t)n;
         d[0]=base+14;
-        s->job.duration=800+8*s->len;
+        s->job.duration=400+8*s->len;
         s->job.cb=frame;s->job.context=s->slot;s->job.id=s->slot;
         s->posted_at=esp_timer_get_time();
         s->posted=false;s->in_flight=true;s->busy=true;__sync_synchronize();
