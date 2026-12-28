@@ -14,6 +14,7 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "radio.h"
+#include "esp_bt.h"
 
 extern const uint32_t *const volatile r_ip_funcs_p;
 extern const volatile uint8_t *const volatile lld_con_env[],*const volatile p_lld_env;
@@ -230,6 +231,9 @@ int iso_start(unsigned i,const cis_cfg *cfg,const program_t *anchor,unsigned off
     if(!refresh_map(s) || !selectors(s))return -3;
     hci_trace(i,20,s->nse,s->sub,s->used,offset%10000);
     __sync_synchronize();s->armed=true;
+    hci_trace(i,23,(unsigned)esp_ble_tx_power_get(ESP_BLE_PWR_TYPE_DEFAULT),
+        (unsigned)esp_ble_tx_power_get(ESP_BLE_PWR_TYPE_CONN_HDL0),(unsigned)esp_ble_tx_power_get(ESP_BLE_PWR_TYPE_CONN_HDL1),
+        (unsigned)esp_ble_tx_power_get(ESP_BLE_PWR_TYPE_ADV));
     return 0;
 }
 // A 1-tick sleep would consume the ~375 us turnaround after a 155 B
