@@ -1,5 +1,5 @@
 diff --git a/bridge_h4_tcp.py b/bridge_h4_tcp.py
-index cf62ddf..8a1bd2e 100644
+index 7d62bf3..00fb5a8 100644
 --- a/bridge_h4_tcp.py
 +++ b/bridge_h4_tcp.py
 @@ -3,6 +3,7 @@
@@ -99,10 +99,10 @@ index cf62ddf..8a1bd2e 100644
  
  def open_board(args):
 diff --git a/main/h4.c b/main/h4.c
-index 67c23e5..b86d18c 100644
+index 2bc5afd..a20d15c 100644
 --- a/main/h4.c
 +++ b/main/h4.c
-@@ -116,6 +116,21 @@ void hci_lost(unsigned i,unsigned reason){
+@@ -115,6 +115,21 @@ void hci_lost(unsigned i,unsigned reason){
      uint8_t b[]={4,5,4,0,FIRST_CIS+i,0,reason};
      usb(b,sizeof b);
  }
@@ -124,7 +124,7 @@ index 67c23e5..b86d18c 100644
  static unsigned set_group(const uint8_t *p,unsigned n,bool test){
      unsigned base=15, step=test?14:9;
      if(n<base || !p[14] || p[14]>STREAMS || p[0]>0xef || n!=base+p[14]*step)return 0x12;
-@@ -146,8 +161,8 @@ static unsigned set_group(const uint8_t *p,unsigned n,bool test){
+@@ -145,8 +160,8 @@ static unsigned set_group(const uint8_t *p,unsigned n,bool test){
          // A short LC3 SDU (<=104 octets, presets like 48_2_2) leaves room for
          // three 1M subevents: 3 * 1500 us * 2 CIS = 9000 us per interval.
          if(!test && c->sdu<=104)c->nse=3;
@@ -135,7 +135,7 @@ index 67c23e5..b86d18c 100644
          unsigned span=c->nse>2?1500:c->sdu>208?1600:c->nse>1?2000:1250;
          c->sub=c->nse==1?0:span;
          total+=span*c->nse;
-@@ -287,7 +302,7 @@ static void host(uint8_t *b,unsigned len){
+@@ -286,7 +301,7 @@ static void host(uint8_t *b,unsigned len){
          if(i>=STREAMS)break;
          if(n!=3 || i>=num || streams[i].state==IDLE){status(op,2);return;}
          if(streams[i].state==OPEN){

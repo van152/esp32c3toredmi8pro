@@ -3,15 +3,25 @@ param(
     [ValidateSet('Left','Right','Stereo','Scan')]
     [string]$Mode = 'Left',
     [int]$Seconds = 0,
-    [string]$Core = '%USERPROFILE%\AppData\Local\Temp\opencode\BlueCaster-3.1.6\portable\BlueCaster-3.1.6\bluecaster-core.exe'
+    [string]$Core = $env:C3AIR_CORE
 )
 $ErrorActionPreference = 'Stop'
-if (!(Test-Path -LiteralPath $Core -PathType Leaf)) {
+. (Join-Path $PSScriptRoot 'C3Air-Link.ps1')
+$bridge = Get-C3Host
+$left = $env:C3AIR_LEFT
+$right = $env:C3AIR_RIGHT
+$address = '^(?:[0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}$'
+if ($Mode -in @('Left','Stereo') -and (!$left -or $left -notmatch $address)) {
+    throw 'Set C3AIR_LEFT to the left earbud address (XX:XX:XX:XX:XX:XX).'
+}
+if ($Mode -in @('Right','Stereo') -and (!$right -or $right -notmatch $address)) {
+    throw 'Set C3AIR_RIGHT to the right earbud address (XX:XX:XX:XX:XX:XX).'
+}
+if (!$Core -or !(Test-Path -LiteralPath $Core -PathType Leaf)) {
     throw 'Set -Core to your bluecaster-core.exe path.'
 }
 $remote = @'
 set -e
-cd ~/esp_dev/project/a
 if ! ss -H -ltn 'sport = :9000' | awk 'NF {ok=1} END {exit !ok}'; then
     source ~/esp_dev/activate.sh >/dev/null 2>&1
     test -w /dev/ttyACM0 || esp-usb --grant
@@ -22,14 +32,11 @@ if ! ss -H -ltn 'sport = :9000' | awk 'NF {ok=1} END {exit !ok}'; then
 fi
 ss -H -ltnp 'sport = :9000'
 '@
-$cmd = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($remote.Replace([string][char]13,'')))
-$listener = ssh -o BatchMode=yes -o ConnectTimeout=8 c3air-host "echo $cmd | base64 -d | bash"
-if ($LASTEXITCODE -ne 0 -or -not ($listener -match '9000')) {
+$listener = Invoke-C3Bridge -Script $remote -Timeout 8
+if (!($listener -match '9000')) {
     throw 'H4 bridge not ready; check the board and evidence/h4-bridge.log.'
 }
-$bc = @('--cli','--hci-tcp','192.0.2.10:9000')
-$left = '02:00:00:00:00:01'
-$right = '02:00:00:00:00:02'
+$bc = @('--cli','--hci-tcp',"${bridge}:9000")
 if ($Mode -eq 'Scan') {
     if ($Seconds -le 0) { $Seconds = 8 }
     $bc += @('--le-scan',"$Seconds")

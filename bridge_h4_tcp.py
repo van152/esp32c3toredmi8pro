@@ -3,6 +3,7 @@
 import argparse
 import collections
 import logging
+import os
 import re
 import select
 import socket
@@ -243,7 +244,7 @@ def main():
     p.add_argument("--port", default="/dev/ttyACM0")
     p.add_argument("--listen", default="0.0.0.0")
     p.add_argument("--tcp", type=int, default=9000)
-    p.add_argument("--allow", default="192.0.2.20")
+    p.add_argument("--allow", default=os.environ.get("C3AIR_CLIENT", "127.0.0.1"))
     p.add_argument("--ram", help="load a RAM image on the same serial handle")
     args = p.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")

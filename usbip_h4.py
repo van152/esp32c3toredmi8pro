@@ -5,6 +5,7 @@ import asyncio as aio
 import collections
 import contextlib
 import logging
+import os
 import socket
 import struct
 import time
@@ -330,7 +331,7 @@ async def close(writer):
 async def main(args):
     busy = False
     released = aio.Event()
-    host = '192.0.2.10' if args.local_usb else '127.0.0.1'
+    host = os.environ.get("C3AIR_HOST", "127.0.0.1") if args.local_usb else "127.0.0.1"
 
     async def accept(reader, writer):
         nonlocal busy
@@ -401,8 +402,8 @@ async def main(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--listen",default="192.0.2.10")
-    parser.add_argument("--allow",default="192.0.2.20")
+    parser.add_argument("--listen", default=os.environ.get("C3AIR_HOST", "127.0.0.1"))
+    parser.add_argument("--allow", default=os.environ.get("C3AIR_CLIENT", "127.0.0.1"))
     parser.add_argument("--debug",action="store_true")
     parser.add_argument("--local-usb", action="store_true",
                         help="One Windows loopback import, using the dedicated Ubuntu H4 link")

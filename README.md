@@ -1,10 +1,10 @@
 # C3Air：在 BLE 5.0 芯片 ESP32-C3  BLE 5.2 双耳 LE Audio（REDMI Buds 8 Pro）
 
-> **归档状态**：实验性可播放版本封存（`65f97b9` / `firmware/h4/C3Air.bin`）。近场桌面可稳定连续播放 36 分钟，但受限于 C3 物理链路余量与耳机端拒绝 `FT > 1`，**佩戴场景下存在遮挡丢帧与偶发静音黑洞**，到此封箱，不再继续死磕调参。
+> **归档状态**：以下数据来自原实验固件（源码基线 `65f97b9`），不是公开重编版的实测结果。近场桌面可稳定连续播放 36 分钟，但受限于 C3 物理链路余量与耳机端拒绝 `FT > 1`，**佩戴场景下存在遮挡丢帧与偶发静音黑洞**，到此封箱，不再继续死磕调参。
+
+本项目原创内容采用 [MIT + NO CLAUDE（MITNC-1.0）](LICENSE)，第 2 条明确排除 Anthropic 及该条定义的相关方。第三方组件与资料遵循各自许可。
 
 ---
-
-
 
 ### 1. 项目背景与挑战
 
@@ -63,8 +63,10 @@ flowchart LR
 - `main/radio.c` / `main/radio.h`：ROM 钩子、CS4/CS5 与 ACL 避让调度器
 - `bridge_h4_tcp.py` / `usbip_h4.py`：Ubuntu 串口桥与虚拟 USB/IP 蓝牙控制器（`303A:F0C3`）
 - `BlueCaster-USB.ps1` / `启动 BlueCaster USB.cmd`：Windows 一键启动脚本
-- `firmware/h4/C3Air.bin`：已实测封存固件（ESP32-C3-MINI rev 0.4，290048 B，基线 `65f97b9`）
+- `firmware/h4/C3Air.bin`：公开重编版（ESP-IDF v6.1.1，289904 B），使用本板蓝牙地址，未烧录实测。更换地址后可能需要重新配对。
 - `HANDOFF.md` / `PROGRESS.md`：完整实验记录、构建命令与取证日志索引
+
+启动前按 [HANDOFF.md](HANDOFF.md) 设置 Ubuntu 地址、SSH 目标和 BlueCaster 路径。文档、日志及早期实验源码中的示例地址不是设备配置。
 
 ```bash
 # 重新构建（ESP-IDF v6.1.1，不烧录）

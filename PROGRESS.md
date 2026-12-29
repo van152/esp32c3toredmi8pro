@@ -1,5 +1,7 @@
 # ESP32-C3 / REDMI Buds 8 Pro：真实 CIS 实验
 
+> 公开版说明：以下为原实验记录，设备标识、地址和路径已替换。记录中的镜像大小、校验值及测量结果属于当时的构建；含原板地址的文件不再公开。当前启动方式与重编镜像见 [HANDOFF.md](HANDOFF.md)。
+
 ## 起点
 - Ubuntu 项目 `~/esp_dev/project/a`，`source ~/esp_dev/activate.sh`（ESP-IDF v6.1.1）；`esp-usb --grant` 后 `esptool --chip esp32c3 -p /dev/ttyACM0 --no-stub chip-id` 确认 revision v0.3、USB Serial/JTAG。
 - 旧日志 evidence/prior-encrypted-pacs-ascs.log 仅证明双耳加密 ACL 和读服务，非本轮写入。Sink PAC 0x00b4 / 0x03 / 26..155；选择 LC3 16_2_1（16 kHz、10 ms、40 octets），单声道按耳机 Location 选择，CIG=0、CIS=0。

@@ -9,9 +9,15 @@ __pycache__/
 
 # Only curated images under firmware/ are part of the archive.
 !/firmware/h4/*.bin
-!/firmware/h4/C3Air.elf
 !/firmware/history/*.bin
 !/firmware/history/old-layout/*.bin
+
+# Keep local paths, pairing data and Windows shortcuts private.
+.env
+.env.*
+*.lnk
+*.pklg
+*.local.json
 
 # Services append here. Committed snapshots live in evidence/2026-12-29/.
 /evidence/h4-bridge.log

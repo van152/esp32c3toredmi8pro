@@ -3,11 +3,14 @@ param(
     [switch]$Detach,
     [switch]$Interactive,
     [switch]$LocalUsb = $true,
-    [string]$Gui = '%USERPROFILE%\AppData\Local\Temp\opencode\BlueCaster-3.1.6\portable\BlueCaster-3.1.6\bluecaster.exe'
+    [string]$Gui = $env:C3AIR_GUI
 )
 $ErrorActionPreference = 'Stop'
 $usbip = Join-Path $env:ProgramFiles 'USBip\usbip.exe'
-$server = if ($LocalUsb) { '127.0.0.1' } else { '192.0.2.10' }
+. (Join-Path $PSScriptRoot 'C3Air-Link.ps1')
+$bridge = if (!$Detach -or !$LocalUsb -or $env:C3AIR_HOST) { Get-C3Host } else { '127.0.0.1' }
+$server = if ($LocalUsb) { '127.0.0.1' } else { $bridge }
+$portPattern = '(?im)^\s*->\s*usbip://(?:' + [regex]::Escape($bridge) + '|127\.0\.0\.1):3240/1-3\s*$'
 $bus = '1-3'
 $instance = 'USB\VID_303A&PID_F0C3\C3AIR020000000005'
 
@@ -15,7 +18,7 @@ function Get-C3Port {
     $ports = (& $usbip port 2>&1 | Out-String)
     if ($LASTEXITCODE) { throw "usbip port: $ports" }
     foreach ($block in ($ports -split '(?m)(?=^Port\s+\d+:)')) {
-        if ($block -match '(?im)^\s*->\s*usbip://(?:192\.0\.2\.10|127\.0\.0\.1):3240/1-3\s*$' -and
+        if ($block -match $portPattern -and
             $block -match '(?i)303a:f0c3' -and $block -match '^Port\s+(\d+):') {
             return [int]$Matches[1]
         }
@@ -69,7 +72,6 @@ function Repair-StaleC3 {
 function Start-C3Server {
     $remote = @'
 set -eo pipefail
-cd ~/esp_dev/project/a
 listening() { ss -H -ltn "sport = :$1" | awk 'NF {ok=1} END {exit !ok}'; }
 start() {
     port=$1
@@ -95,9 +97,7 @@ fi
 start 9000 bridge_h4_tcp.py evidence/h4-bridge.log
 start 3240 usbip_h4.py evidence/usbip-h4.log
 '@
-    $b64 = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($remote.Replace([string][char]13,'')))
-    ssh -o BatchMode=yes -o ConnectTimeout=7 c3air-host "echo $b64 | base64 -d | bash"
-    if ($LASTEXITCODE) { throw 'Ubuntu bridge startup failed. Check ssh c3air-host and USB.' }
+    Invoke-C3Bridge -Script $remote -Timeout 7
 }
 
 try {
@@ -115,7 +115,7 @@ try {
         Write-Host 'C3Air USB/IP detached.'
         exit 0
     }
-    if (!(Test-Path -LiteralPath $Gui -PathType Leaf)) { throw 'BlueCaster was moved. Specify -Gui with the path to bluecaster.exe.' }
+    if (!$Gui -or !(Test-Path -LiteralPath $Gui -PathType Leaf)) { throw 'BlueCaster was moved. Specify -Gui with the path to bluecaster.exe.' }
     Start-C3Server
     if (!$port) {
         if ($LocalUsb) {
