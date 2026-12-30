@@ -1,0 +1,3 @@
+[submodule "projects/xiaomi-lightbar"]
+	path = projects/xiaomi-lightbar
+	url = https://github.com/van152/esp32c3-xiaomi-lightbar.git

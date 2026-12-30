@@ -4,6 +4,14 @@
 
 本项目原创内容采用 [MIT + NO CLAUDE（MITNC-1.0）](LICENSE)，第 2 条明确排除 Anthropic 及该条定义的相关方。第三方组件与资料遵循各自许可。
 
+### 衍生项目 · 米家显示器挂灯
+
+[ESP32-C3 × 米家挂灯 01YL](https://github.com/van152/esp32c3-xiaomi-lightbar)（[Git 子模块](projects/xiaomi-lightbar)）复用了 C3Air 读取基带收发描述符的思路。单块 C3 即可监听原装旋钮并通过局域网页面调光，无需外接 nRF24。它是独立固件，不影响本仓库的耳机构建。
+
+~~~bash
+git submodule update --init -- projects/xiaomi-lightbar
+~~~
+
 ---
 
 ### 1. 项目背景与挑战
